@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Linux Commands &amp; Shell Essentials Reference Sheet</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 12.5px;
+    line-height: 1.38;
+    color: #1e293b;
+    background-color: #f8fafc;
+    margin: 0;
+    padding: 18px;
+  }
+  .container {
+    max-width: 1260px;
+    margin: 0 auto;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 18px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+  }
+  .header {
+    background-color: #0f172a;
+    color: #ffffff;
+    padding: 12px 18px;
+    border-radius: 6px;
+    margin-bottom: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .header h1 { margin: 0; font-size: 18px; letter-spacing: 0.4px; }
+  .header span { font-size: 11.5px; color: #94a3b8; }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+  }
+  @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+  .card {
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    overflow: hidden;
+    background: #ffffff;
+    margin-bottom: 14px;
+  }
+  .card-title {
+    background-color: #f1f5f9;
+    color: #0f172a;
+    font-weight: 700;
+    font-size: 11.5px;
+    padding: 7px 10px;
+    border-bottom: 1px solid #e2e8f0;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+  }
+  .card-body { padding: 8px 10px; }
+  table { width: 100%; border-collapse: collapse; margin-bottom: 4px; }
+  td { padding: 3.5px 4px; border-bottom: 1px solid #f1f5f9; vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  code {
+    font-family: "Courier New", Courier, monospace;
+    background-color: #fef2f2;
+    color: #b91c1c;
+    padding: 1px 4px;
+    border-radius: 3px;
+    font-size: 11.5px;
+    font-weight: 600;
+  }
+  .note { font-size: 11px; color: #64748b; margin-top: 5px; }
+  .footer {
+    margin-top: 6px;
+    padding-top: 10px;
+    border-top: 1px solid #e2e8f0;
+    text-align: center;
+    font-size: 11.5px;
+    color: #475569;
+  }
+  @media print {
+    @page { size: landscape; margin: 8mm; }
+    body { background: #fff; padding: 0; }
+    .container { border: none; box-shadow: none; padding: 0; max-width: 100%; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <h1>LINUX COMMANDS &amp; SHELL ESSENTIALS REFERENCE SHEET</h1>
+    <span>Files, Permissions, Text Streams, Processes, Archives &amp; Networking</span>
+  </div>
+
+  <div class="grid">
+    <!-- COLUMN 1 -->
+    <div>
+      <div class="card">
+        <div class="card-title">1. Directory &amp; File Operations</div>
+        <div class="card-body">
+          <table>
+            <tr><td><code>pwd</code> / <code>cd dir</code></td><td>Print working directory / change directory</td></tr>
+            <tr><td><code>ls -la</code></td><td>List all files (including hidden) with permissions</td></tr>
+            <tr><td><code>mkdir -p a/b</code></td><td>Create nested directories recursively</td></tr>
+            <tr><td><code>cp -r src dst</code></td><td>Copy files or directories recursively</td></tr>
+            <tr><td><code>mv old new</code></td><td>Move or rename files and directories</td></tr>
+            <tr><td><code>rm -rf dir</code></td><td>Force-remove directory and contents</td></tr>
+            <tr><td><code>ln -s target link</code></td><td>Create a symbolic (soft) link</td></tr>
+            <tr><td><code>touch file</code></td><td>Create empty file or update timestamp</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">2. Permissions &amp; Ownership</div>
+        <div class="card-body">
+          <table>
+            <tr><td><code>chmod 755 file</code></td><td>Set <code>rwxr-xr-x</code> (owner full, group/other read+exec)</td></tr>
+            <tr><td><code>chmod 644 file</code></td><td>Set <code>rw-r--r--</code> (standard file permissions)</td></tr>
+            <tr><td><code>chmod +x script.sh</code></td><td>Make shell script executable</td></tr>
+            <tr><td><code>chown user:grp f</code></td><td>Change file owner and group</td></tr>
+            <tr><td><code>sudo cmd</code></td><td>Execute command with superuser privileges</td></tr>
+          </table>
+          <div class="note">Octal math: <code>4</code> = Read (r), <code>2</code> = Write (w), <code>1</code> = Execute (x).</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- COLUMN 2 -->
+    <div>
+      <div class="card">
+        <div class="card-title">3. Viewing, Searching &amp; Text Pipes</div>
+        <div class="card-body">
+          <table>
+            <tr><td><code>cat file</code> / <code>less file</code></td><td>Print full file / scrollable page viewer</td></tr>
+            <tr><td><code>head -n 20</code> / <code>tail -f</code></td><td>First 20 lines / follow live log output</td></tr>
+            <tr><td><code>grep -rn "str" .</code></td><td>Recursive search with line numbers</td></tr>
+            <tr><td><code>find . -name "*.html"</code></td><td>Find files matching pattern in tree</td></tr>
+            <tr><td><code>wc -l file</code></td><td>Count lines, words, and bytes</td></tr>
+            <tr><td><code>sort</code> / <code>uniq -c</code></td><td>Sort lines &amp; count unique occurrences</td></tr>
+            <tr><td><code>awk '{print $1}'</code></td><td>Extract whitespace-delimited columns</td></tr>
+            <tr><td><code>sed 's/old/new/g'</code></td><td>Stream find-and-replace text filter</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">4. Archives, Raw Bytes &amp; Disks</div>
+        <div class="card-body">
+          <table>
+            <tr><td><code>tar -czvf a.tar.gz dir</code></td><td>Create gzip-compressed tar archive</td></tr>
+            <tr><td><code>tar -xzvf a.tar.gz</code></td><td>Extract gzip-compressed tar archive</td></tr>
+            <tr><td><code>xxd file | head</code></td><td>Hex &amp; ASCII dump of binary/sector bytes</td></tr>
+            <tr><td><code>dd if=in of=out bs=2352</code></td><td>Raw block/sector byte copy utility</td></tr>
+            <tr><td><code>df -h</code> / <code>du -sh *</code></td><td>Free disk space &amp; folder sizes (human-readable)</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- COLUMN 3 -->
+    <div>
+      <div class="card">
+        <div class="card-title">5. Processes &amp; System Info</div>
+        <div class="card-body">
+          <table>
+            <tr><td><code>ps aux</code> / <code>top</code> / <code>htop</code></td><td>List running processes &amp; live CPU/RAM monitor</td></tr>
+            <tr><td><code>kill -9 PID</code></td><td>Force-terminate process by Process ID</td></tr>
+            <tr><td><code>uname -a</code></td><td>Kernel version &amp; hardware architecture</td></tr>
+            <tr><td><code>free -h</code> / <code>uptime</code></td><td>Available RAM/swap &amp; system load average</td></tr>
+            <tr><td><code>man cmd</code> / <code>which cmd</code></td><td>Open manual page / locate binary path</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">6. Networking &amp; Transfers</div>
+        <div class="card-body">
+          <table>
+            <tr><td><code>ip a</code> / <code>ip r</code></td><td>Show network interfaces &amp; routing table</td></tr>
+            <tr><td><code>ss -tulnp</code></td><td>List open listening TCP/UDP ports &amp; PIDs</td></tr>
+            <tr><td><code>ping -c 4 host</code></td><td>Test ICMP round-trip connectivity</td></tr>
+            <tr><td><code>curl -I url</code></td><td>Fetch HTTP response headers</td></tr>
+            <tr><td><code>scp file user@host:/dir</code></td><td>Securely copy files over SSH</td></tr>
+            <tr><td><code>rsync -avz src/ dst/</code></td><td>Fast incremental local or remote folder sync</td></tr>
+          </table>
+          <div class="note">Reference: RapidTables Linux Commands &amp; ASCII/Web Tools (rapidtables.com)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    Linux Commands &amp; Shell Essentials Reference &mdash; Paired with VI/Vim Sheet &mdash; Standalone Offline Archive
+  </div>
+</div>
+</body>
+</html>
