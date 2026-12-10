@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>MooTools Core Standard JavaScript Reference Sheet</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 12.5px;
+    line-height: 1.38;
+    color: #1e293b;
+    background-color: #f8fafc;
+    margin: 0;
+    padding: 18px;
+  }
+  .container {
+    max-width: 1260px;
+    margin: 0 auto;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 18px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+  }
+  .header {
+    background-color: #0f172a;
+    color: #ffffff;
+    padding: 12px 18px;
+    border-radius: 6px;
+    margin-bottom: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .header h1 { margin: 0; font-size: 18px; letter-spacing: 0.4px; }
+  .header span { font-size: 11.5px; color: #94a3b8; }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+  }
+  @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+  .card {
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    overflow: hidden;
+    background: #ffffff;
+    margin-bottom: 14px;
+  }
+  .card-title {
+    background-color: #f1f5f9;
+    color: #0f172a;
+    font-weight: 700;
+    font-size: 11.5px;
+    padding: 7px 10px;
+    border-bottom: 1px solid #e2e8f0;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+  }
+  .card-body { padding: 8px 10px; }
+  table { width: 100%; border-collapse: collapse; margin-bottom: 4px; }
+  td { padding: 3.5px 4px; border-bottom: 1px solid #f1f5f9; vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  code {
+    font-family: "Courier New", Courier, monospace;
+    background-color: #fef2f2;
+    color: #b91c1c;
+    padding: 1px 4px;
+    border-radius: 3px;
+    font-size: 11.5px;
+    font-weight: 600;
+  }
+  pre {
+    font-family: "Courier New", Courier, monospace;
+    background-color: #0f172a;
+    color: #f8fafc;
+    padding: 8px 10px;
+    border-radius: 5px;
+    font-size: 11px;
+    line-height: 1.35;
+    margin: 6px 0 0 0;
+    overflow-x: auto;
+  }
+  .note { font-size: 11px; color: #64748b; margin-top: 5px; }
+  .footer {
+    margin-top: 6px;
+    padding-top: 10px;
+    border-top: 1px solid #e2e8f0;
+    text-align: center;
+    font-size: 11.5px;
+    color: #475569;
+  }
+  @media print {
+    @page { size: landscape; margin: 8mm; }
+    body { background: #fff; padding: 0; }
+    .container { border: none; box-shadow: none; padding: 0; max-width: 100%; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <h1>MOOTOOLS CORE JAVASCRIPT REFERENCE SHEET</h1>
+    <span>DOM Selectors, Class OOP, Fx.Tween / Fx.Morph Transitions &amp; Events</span>
+  </div>
+
+  <div class="grid">
+    <!-- COLUMN 1 -->
+    <div>
+      <div class="card">
+        <div class="card-title">1. Setup &amp; DOM Selectors</div>
+        <div class="card-body">
+          <table>
+            <tr><td><code>window.addEvent('domready', fn)</code></td><td>Run script as soon as DOM tree is ready</td></tr>
+            <tr><td><code>$('panel')</code> / <code>document.id('panel')</code></td><td>Select single element by ID</td></tr>
+            <tr><td><code>$$('.card, table tr')</code></td><td>Select array of elements via CSS selector</td></tr>
+            <tr><td><code>el.getElement('.title')</code></td><td>Find first matching child inside <code>el</code></td></tr>
+            <tr><td><code>el.getElements('td')</code></td><td>Find all matching children inside <code>el</code></td></tr>
+            <tr><td><code>el.getParent()</code> / <code>el.getSiblings()</code></td><td>Traverse upward or across sibling nodes</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">2. Creating &amp; Styling Elements</div>
+        <div class="card-body">
+<pre>const box = new Element('div', {
+  id: 'inspector',
+  'class': 'card active',
+  html: '&lt;strong&gt;Sector 00:02:00&lt;/strong&gt;',
+  styles: { opacity: 0.95, padding: '8px' },
+  events: { click: () =&gt; box.toggleClass('active') }
+}).inject($('workspace'));</pre>
+          <div class="note"><code>.inject(target, 'top'|'bottom'|'after'|'before')</code> places elements cleanly.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- COLUMN 2 -->
+    <div>
+      <div class="card">
+        <div class="card-title">3. Fx.Tween &amp; Fx.Morph Animations</div>
+        <div class="card-body">
+<pre>// Single-property smooth tween
+$('box').set('tween', {
+  duration: 450,
+  transition: Fx.Transitions.Cubic.easeOut
+}).tween('opacity', 0.2, 1);
+
+// Multi-property CSS morph
+$('box').set('morph', { duration: 500 }).morph({
+  'background-color': '#0f172a',
+  'color': '#ffffff',
+  'width': 320
+});</pre>
+          <div class="note">Built-in physics curves: <code>Sine</code>, <code>Quad</code>, <code>Cubic</code>, <code>Expo</code>, <code>Elastic</code>, <code>Bounce</code>.</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">4. Events &amp; Delegation</div>
+        <div class="card-body">
+          <table>
+            <tr><td><code>el.addEvent('click', fn)</code></td><td>Attach single event listener</td></tr>
+            <tr><td><code>el.addEvents({ mouseenter, mouseleave })</code></td><td>Attach multiple listeners at once</td></tr>
+            <tr><td><code>el.fireEvent('click')</code></td><td>Trigger an event programmatically</td></tr>
+            <tr><td><code>parent.addEvent('click:relay(td)', fn)</code></td><td>Event delegation for dynamic table cells</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- COLUMN 3 -->
+    <div>
+      <div class="card">
+        <div class="card-title">5. MooTools Object-Oriented <code>Class</code></div>
+        <div class="card-body">
+<pre>const SectorInspector = new Class({
+  Implements: [Options, Events],
+  options: { fps: 75, mode: 1 },
+  initialize: function(el, options) {
+    this.setOptions(options);
+    this.el = document.id(el);
+  },
+  inspect: function(lba) {
+    this.fireEvent('select', lba);
+  }
+});</pre>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">6. Native Extensions &amp; Request</div>
+        <div class="card-body">
+          <table>
+            <tr><td><code>[1, 2, 3].each(fn)</code></td><td>Iterate over arrays cleanly</td></tr>
+            <tr><td><code>(5).times(i =&gt; ...)</code></td><td>Repeat action <code>N</code> times</td></tr>
+            <tr><td><code>'  hi  '.clean()</code></td><td>Trim and collapse extra whitespace</td></tr>
+            <tr><td><code>new Request.JSON({ url, onSuccess }).get()</code></td><td>Fetch local JSON data asynchronously</td></tr>
+            <tr><td><code>new Fx.Scroll(window).toElement(el)</code></td><td>Smooth-scroll viewport to target element</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    MooTools Core Standard JavaScript Reference &mdash; Offline Local Workspace Edition
+  </div>
+</div>
+</body>
+</html>
