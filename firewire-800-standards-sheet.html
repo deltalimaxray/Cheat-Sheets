@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>IEEE 1394b FireWire 800 Hardware Standards Sheet</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 12.5px;
+    line-height: 1.38;
+    color: #1e293b;
+    background-color: #f8fafc;
+    margin: 0;
+    padding: 18px;
+  }
+  .container {
+    max-width: 1260px;
+    margin: 0 auto;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 18px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+  }
+  .header {
+    background-color: #0f172a;
+    color: #ffffff;
+    padding: 12px 18px;
+    border-radius: 6px;
+    margin-bottom: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .header h1 { margin: 0; font-size: 18px; letter-spacing: 0.4px; }
+  .header span { font-size: 11.5px; color: #94a3b8; }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+  }
+  @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+  .card {
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    overflow: hidden;
+    background: #ffffff;
+    margin-bottom: 14px;
+  }
+  .card-title {
+    background-color: #f1f5f9;
+    color: #0f172a;
+    font-weight: 700;
+    font-size: 11.5px;
+    padding: 7px 10px;
+    border-bottom: 1px solid #e2e8f0;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+  }
+  .card-body { padding: 8px 10px; }
+  table { width: 100%; border-collapse: collapse; margin-bottom: 4px; }
+  td { padding: 3.5px 4px; border-bottom: 1px solid #f1f5f9; vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  code {
+    font-family: "Courier New", Courier, monospace;
+    background-color: #fef2f2;
+    color: #b91c1c;
+    padding: 1px 4px;
+    border-radius: 3px;
+    font-size: 11.5px;
+    font-weight: 600;
+  }
+  .diagram-box {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    padding: 8px;
+    text-align: center;
+    margin-bottom: 6px;
+  }
+  .note { font-size: 11px; color: #64748b; margin-top: 5px; }
+  .footer {
+    margin-top: 6px;
+    padding-top: 10px;
+    border-top: 1px solid #e2e8f0;
+    text-align: center;
+    font-size: 11.5px;
+    color: #475569;
+  }
+  @media print {
+    @page { size: landscape; margin: 8mm; }
+    body { background: #fff; padding: 0; }
+    .container { border: none; box-shadow: none; padding: 0; max-width: 100%; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <h1>IEEE 1394B FIREWIRE 800 STANDARDS SHEET</h1>
+    <span>9-Pin Beta / Bilingual Pinouts, 8b/10b Signaling, Long-Haul Media &amp; S1600/S3200</span>
+  </div>
+
+  <div class="grid">
+    <div>
+      <div class="card">
+        <div class="card-title">1. IEEE 1394b &amp; 1394-2008 Speed Tiers</div>
+        <div class="card-body">
+          <table>
+            <tr><td><strong>S800 (FireWire 800)</strong></td><td>786.432 Mbps nominal full-duplex data rate (2002)</td></tr>
+            <tr><td><strong>S1600</strong></td><td>1,572.864 Mbps (1.6 Gbps) over 9-pin Beta cables (2008)</td></tr>
+            <tr><td><strong>S3200</strong></td><td>3,145.728 Mbps (3.2 Gbps) over 9-pin Beta cables (2008)</td></tr>
+            <tr><td><strong>Bilingual Mode</strong></td><td>Auto-negotiates 8b/10b Beta mode or legacy 1394a DS mode</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">2. Key Architectural Improvements</div>
+        <div class="card-body">
+          <table>
+            <tr><td><strong>8b/10b Line Coding</strong></td><td>Replaces Data-Strobe with self-clocking 8b/10b encoding (eliminates clock skew)</td></tr>
+            <tr><td><strong>BOSS Arbitration</strong></td><td>Bus Owner / Supervisor / Selector overlaps arbitration with packet transmission</td></tr>
+            <tr><td><strong>Full-Duplex Links</strong></td><td>Simultaneous bidirectional signaling boosts real-world sustained throughput</td></tr>
+            <tr><td><strong>Bus Power</strong></td><td>8V to 30V DC up to 1.5A (45W) maintained on 9-pin ports</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="card">
+        <div class="card-title">3. 9-Pin Beta / Bilingual Connector Pinout</div>
+        <div class="card-body">
+          <div class="diagram-box">
+            <svg width="260" height="86" viewBox="0 0 260 86" xmlns="http://w3.org">
+              <path d="M 40 20 L 220 20 L 220 56 L 204 68 L 56 68 L 40 56 Z" fill="#e2e8f0" stroke="#0f172a" stroke-width="2.5"/>
+              <rect x="56" y="29" width="20" height="7" fill="#0284c7"/>
+              <rect x="88" y="29" width="20" height="7" fill="#0284c7"/>
+              <rect x="120" y="29" width="20" height="7" fill="#0d9488"/>
+              <rect x="152" y="29" width="20" height="7" fill="#0d9488"/>
+              <rect x="184" y="29" width="20" height="7" fill="#64748b"/>
+              <rect x="72" y="50" width="20" height="7" fill="#b91c1c"/>
+              <rect x="104" y="50" width="20" height="7" fill="#64748b"/>
+              <rect x="136" y="50" width="20" height="7" fill="#0f172a"/>
+              <rect x="168" y="50" width="20" height="7" fill="#64748b"/>
+              <text x="66" y="13" font-size="9.5" font-family="monospace" text-anchor="middle" fill="#0284c7" font-weight="bold">1:TPB-</text>
+              <text x="98" y="13" font-size="9.5" font-family="monospace" text-anchor="middle" fill="#0284c7" font-weight="bold">2:TPB+</text>
+              <text x="130" y="13" font-size="9.5" font-family="monospace" text-anchor="middle" fill="#0d9488" font-weight="bold">3:TPA-</text>
+              <text x="162" y="13" font-size="9.5" font-family="monospace" text-anchor="middle" fill="#0d9488" font-weight="bold">4:TPA+</text>
+              <text x="194" y="13" font-size="9.5" font-family="monospace" text-anchor="middle" fill="#64748b" font-weight="bold">5:TPA(R)</text>
+              <text x="82" y="81" font-size="9.5" font-family="monospace" text-anchor="middle" fill="#b91c1c" font-weight="bold">6:VG</text>
+              <text x="114" y="81" font-size="9.5" font-family="monospace" text-anchor="middle" fill="#64748b" font-weight="bold">7:NC</text>
+              <text x="146" y="81" font-size="9.5" font-family="monospace" text-anchor="middle" fill="#0f172a" font-weight="bold">8:VP</text>
+              <text x="178" y="81" font-size="9.5" font-family="monospace" text-anchor="middle" fill="#64748b" font-weight="bold">9:TPB(R)</text>
+            </svg>
+          </div>
+          <table>
+            <tr><td><code>Pin 1</code> / <code>Pin 2</code></td><td><code>TPB-</code> / <code>TPB+</code> (Transmit / Pair B differential)</td></tr>
+            <tr><td><code>Pin 3</code> / <code>Pin 4</code></td><td><code>TPA-</code> / <code>TPA+</code> (Receive / Pair A differential)</td></tr>
+            <tr><td><code>Pin 5</code> / <code>Pin 9</code></td><td><code>TPA(R)</code> &amp; <code>TPB(R)</code> dedicated pair reference shields</td></tr>
+            <tr><td><code>Pin 6 (VG)</code> / <code>Pin 8 (VP)</code></td><td>DC Ground &amp; Bus Power (<code>Pin 7</code> Reserved / NC)</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="card">
+        <div class="card-title">4. Connector Keying &amp; Compatibility</div>
+        <div class="card-body">
+          <table>
+            <tr><td><strong>Beta-Only Port</strong></td><td>Rectangular shell with rounded bottom corners; accepts 9-pin Beta plugs only</td></tr>
+            <tr><td><strong>Bilingual Port</strong></td><td>Includes top mechanical notch; accepts both Beta and Bilingual 9-pin plugs</td></tr>
+            <tr><td><strong>9-Pin to 6-Pin Cable</strong></td><td>Connects FireWire 800 hosts directly to legacy FireWire 400 drives &amp; audio interfaces (drops bus speed to S400)</td></tr>
+            <tr><td><strong>9-Pin to 4-Pin Cable</strong></td><td>Connects FireWire 800 ports to MiniDV camcorders (data only)</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">5. Extended Distance &amp; Media Support</div>
+        <div class="card-body">
+          <table>
+            <tr><td><strong>Shielded Copper</strong></td><td>4.5 meters per hop at S800 / S1600 / S3200</td></tr>
+            <tr><td><strong>Cat5 / Cat6 UTP</strong></td><td>Up to 100 meters at S100 using 1394b Ethernet-cable transceivers</td></tr>
+            <tr><td><strong>Plastic Optical Fiber</strong></td><td>Up to 50 meters (POF) or 100 meters (HPCF) at S400/S800</td></tr>
+            <tr><td><strong>Glass Optical Fiber</strong></td><td>Up to 100 meters at S800 with zero electrical ground loops</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    IEEE 1394b FireWire 800 Hardware Standards Reference &mdash; Standalone Offline Sheet
+  </div>
+</div>
+</body>
+</html>
