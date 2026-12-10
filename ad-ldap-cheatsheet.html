@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Windows Active Directory, DCPROMO / DCDIAG &amp; LDAP Reference Sheet</title>
+<!-- Standalone offline Windows Active Directory & LDAP wall-reference sheet -->
+<style>
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 12.5px;
+    line-height: 1.38;
+    color: #1e293b;
+    background-color: #f8fafc;
+    margin: 0;
+    padding: 18px;
+  }
+  .container {
+    max-width: 1260px;
+    margin: 0 auto;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 18px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+  }
+  .header {
+    background-color: #0f172a;
+    color: #ffffff;
+    padding: 12px 18px;
+    border-radius: 6px;
+    margin-bottom: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .header h1 { margin: 0; font-size: 18px; letter-spacing: 0.4px; }
+  .header span { font-size: 11.5px; color: #94a3b8; }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+  }
+  @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+  .card {
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    overflow: hidden;
+    background: #ffffff;
+    margin-bottom: 14px;
+  }
+  .card-title {
+    background-color: #f1f5f9;
+    color: #0f172a;
+    font-weight: 700;
+    font-size: 11.5px;
+    padding: 7px 10px;
+    border-bottom: 1px solid #e2e8f0;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+  }
+  .card-body { padding: 8px 10px; }
+  table { width: 100%; border-collapse: collapse; margin-bottom: 4px; }
+  td { padding: 3.5px 4px; border-bottom: 1px solid #f1f5f9; vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  code {
+    font-family: "Courier New", Courier, monospace;
+    background-color: #fef2f2;
+    color: #b91c1c;
+    padding: 1px 4px;
+    border-radius: 3px;
+    font-size: 11.5px;
+    font-weight: 600;
+  }
+  pre {
+    font-family: "Courier New", Courier, monospace;
+    background-color: #0f172a;
+    color: #f8fafc;
+    padding: 8px 10px;
+    border-radius: 5px;
+    font-size: 11px;
+    line-height: 1.35;
+    margin: 6px 0 0 0;
+    overflow-x: auto;
+  }
+  .note { font-size: 11px; color: #64748b; margin-top: 5px; }
+  .footer {
+    margin-top: 6px;
+    padding-top: 10px;
+    border-top: 1px solid #e2e8f0;
+    text-align: center;
+    font-size: 11.5px;
+    color: #475569;
+  }
+  @media print {
+    @page { size: landscape; margin: 8mm; }
+    body { background: #fff; padding: 0; }
+    .container { border: none; box-shadow: none; padding: 0; max-width: 100%; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <h1>WINDOWS ACTIVE DIRECTORY, DCPROMO / DCDIAG &amp; LDAP CHEAT SHEET</h1>
+    <span>Domain Users, AGDLP Group Scopes, AD DS / AD LDS (ADAM) &amp; RFC 4511 LDAP</span>
+  </div>
+
+  <div class="grid">
+    <!-- COLUMN 1 -->
+    <div>
+      <div class="card">
+        <div class="card-title">1. Domain Promotion &amp; Diagnostics CLI</div>
+        <div class="card-body">
+          <table>
+            <tr><td><code>dcpromo</code></td><td>Classic AD Domain Controller wizard (Win 2000&ndash;2008 R2)</td></tr>
+            <tr><td><code>Install-ADDSForest</code></td><td>PowerShell replacement for <code>dcpromo</code> (Server 2012+)</td></tr>
+            <tr><td><code>dcdiag /v /c /e</code></td><td>Domain Controller health, DNS &amp; replication diagnostics</td></tr>
+            <tr><td><code>repadmin /replsummary</code></td><td>Check AD replication status across controllers</td></tr>
+            <tr><td><code>nltest /dclist:domain</code></td><td>List Domain Controllers &amp; secure channel status</td></tr>
+            <tr><td><code>ntdsutil</code></td><td>FSMO role transfer, metadata cleanup &amp; DB maintenance</td></tr>
+            <tr><td><code>gpupdate /force</code></td><td>Refresh Group Policy Objects immediately</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">2. Classic DS &amp; Net User/Group Commands</div>
+        <div class="card-body">
+          <table>
+            <tr><td><code>net user /domain</code></td><td>List or inspect domain user accounts</td></tr>
+            <tr><td><code>net group /domain</code></td><td>List global security groups in domain</td></tr>
+            <tr><td><code>dsquery user</code></td><td>Query AD user Distinguished Names (DNs)</td></tr>
+            <tr><td><code>dsadd</code> / <code>dsmod</code> / <code>dsrm</code></td><td>Create, modify &amp; delete AD objects via CLI</td></tr>
+            <tr><td><code>whoami /groups</code></td><td>Display current user SID &amp; security token groups</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- COLUMN 2 -->
+    <div>
+      <div class="card">
+        <div class="card-title">3. AD Group Scopes &amp; Best Practice (AGDLP)</div>
+        <div class="card-body">
+          <table>
+            <tr><td><strong>AGDLP Rule</strong></td><td><strong>A</strong>ccounts &rarr; <strong>G</strong>lobal &rarr; <strong>D</strong>omain <strong>L</strong>ocal &rarr; <strong>P</strong>ermissions</td></tr>
+            <tr><td><strong>Global Group</strong></td><td>Holds user accounts from the same domain</td></tr>
+            <tr><td><strong>Domain Local</strong></td><td>Assigned direct ACL permissions to local resources</td></tr>
+            <tr><td><strong>Universal Group</strong></td><td>Spans multiple domains across a forest (stored in GC)</td></tr>
+            <tr><td><strong>Security vs Dist.</strong></td><td>Security groups have SIDs for ACLs; Distribution = email only</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">4. Built-In Privileged Groups &amp; AD LDS (ADAM)</div>
+        <div class="card-body">
+          <table>
+            <tr><td><strong>Domain Admins</strong></td><td>Full administrative control over a single domain</td></tr>
+            <tr><td><strong>Enterprise Admins</strong></td><td>Forest-wide schema &amp; root configuration authority</td></tr>
+            <tr><td><strong>Schema Admins</strong></td><td>Controls object classes &amp; attributes in AD schema</td></tr>
+            <tr><td><strong>AD LDS (ADAM)</strong></td><td>Active Directory Lightweight Directory Services (formerly <em>ADAM</em> &mdash; Active Directory Application Mode): standalone LDAP directory without full OS domain join</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- COLUMN 3 -->
+    <div>
+      <div class="card">
+        <div class="card-title">5. LDAP Naming &amp; Ports (RFC 4511 / 4514)</div>
+        <div class="card-body">
+          <table>
+            <tr><td><code>CN=</code> / <code>OU=</code> / <code>DC=</code></td><td>Common Name, Organizational Unit, Domain Component</td></tr>
+            <tr><td><strong>Distinguished Name</strong></td><td><code>CN=Alex,OU=Staff,DC=example,DC=local</code></td></tr>
+            <tr><td><code>389</code> / <code>636</code></td><td>Standard LDAP (StartTLS) &amp; LDAPS (TLS encrypted)</td></tr>
+            <tr><td><code>3268</code> / <code>3269</code></td><td>Global Catalog (GC) read-only forest-wide LDAP ports</td></tr>
+            <tr><td><code>sAMAccountName</code></td><td>Pre-Win2000 logon name (e.g., <code>DOMAIN\alex</code>)</td></tr>
+            <tr><td><code>userPrincipalName</code></td><td>UPN logon format (e.g., <code>alex@example.local</code>)</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">6. Standard LDAP Search Filters (RFC 4515)</div>
+        <div class="card-body">
+<pre>(&amp;(objectCategory=person)(objectClass=user))
+(|(department=Audio)(department=Design))
+(!(userAccountControl:1.2.840.113556.1.4.803:=2))
+(memberOf:1.2.840.113556.1.4.1941:=CN=Team,DC=ex,DC=local)</pre>
+          <div class="note"><strong>Filter Operators:</strong> <code>&amp;</code> (AND), <code>|</code> (OR), <code>!</code> (NOT). OID <code>...803:=2</code> filters out disabled accounts; <code>...1941:</code> resolves nested group membership.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    Windows Active Directory, DCPROMO / DCDIAG &amp; Open LDAP Standards (RFC 4511) &mdash; Standalone Offline Reference
+  </div>
+</div>
+</body>
+</html>
