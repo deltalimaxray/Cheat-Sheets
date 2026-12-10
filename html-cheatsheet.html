@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>HTML5 Standard Structure &amp; Tags Cheat Sheet</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 13px;
+    line-height: 1.4;
+    color: #1e293b;
+    background-color: #f8fafc;
+    margin: 0;
+    padding: 20px;
+  }
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+  }
+  .header {
+    background-color: #0f172a;
+    color: #ffffff;
+    padding: 14px 20px;
+    border-radius: 6px;
+    margin-bottom: 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .header h1 { margin: 0; font-size: 20px; letter-spacing: 0.5px; }
+  .header span { font-size: 12px; color: #94a3b8; }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+  @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+  .card {
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    overflow: hidden;
+    background: #ffffff;
+    margin-bottom: 16px;
+  }
+  .card-title {
+    background-color: #f1f5f9;
+    color: #0f172a;
+    font-weight: 700;
+    font-size: 12px;
+    padding: 8px 12px;
+    border-bottom: 1px solid #e2e8f0;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .card-body { padding: 10px 12px; }
+  table { width: 100%; border-collapse: collapse; margin-bottom: 6px; }
+  td { padding: 4px 4px; border-bottom: 1px solid #f1f5f9; vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  code {
+    font-family: "Courier New", Courier, monospace;
+    background-color: #fef2f2;
+    color: #b91c1c;
+    padding: 1px 4px;
+    border-radius: 3px;
+    font-size: 12px;
+  }
+  pre {
+    font-family: "Courier New", Courier, monospace;
+    background-color: #0f172a;
+    color: #f8fafc;
+    padding: 10px;
+    border-radius: 5px;
+    font-size: 11.5px;
+    line-height: 1.35;
+    margin: 6px 0 0 0;
+    overflow-x: auto;
+  }
+  .note { font-size: 11.5px; color: #64748b; margin-top: 6px; }
+  .footer {
+    margin-top: 8px;
+    padding-top: 12px;
+    border-top: 1px solid #e2e8f0;
+    text-align: center;
+    font-size: 12px;
+    color: #475569;
+  }
+  .footer a {
+    color: #0284c7;
+    text-decoration: none;
+    font-weight: 600;
+  }
+  .footer a:hover { text-decoration: underline; }
+  @media print {
+    @page { size: landscape; margin: 10mm; }
+    body { background: #fff; padding: 0; }
+    .container { border: none; box-shadow: none; padding: 0; max-width: 100%; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <h1>HTML5 STANDARD STRUCTURE &amp; TAGS CHEAT SHEET</h1>
+    <span>Quick Wall-Reference for Web &amp; Game Workspace</span>
+  </div>
+
+  <div class="grid">
+    <!-- COLUMN 1 -->
+    <div>
+      <div class="card">
+        <div class="card-title">1. Standard Boilerplate Skeleton</div>
+        <div class="card-body">
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+  &lt;title&gt;Page Title&lt;/title&gt;
+  &lt;link rel="stylesheet" href="style.css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;!-- Visible Page Content --&gt;
+  &lt;script src="game.js"&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">2. Head, Metadata &amp; Scripts</div>
+        <div class="card-body">
+          <table>
+            <tr><td><code>&lt;!DOCTYPE html&gt;</code></td><td>Declares HTML5 document standard</td></tr>
+            <tr><td><code>&lt;html lang="en"&gt;</code></td><td>Root wrapper &amp; page language</td></tr>
+            <tr><td><code>&lt;head&gt;...&lt;/head&gt;</code></td><td>Invisible metadata, styles &amp; title</td></tr>
+            <tr><td><code>&lt;meta charset="UTF-8"&gt;</code></td><td>Standard UTF-8 character encoding</td></tr>
+            <tr><td><code>&lt;title&gt;...&lt;/title&gt;</code></td><td>Browser tab text</td></tr>
+            <tr><td><code>&lt;style&gt;...&lt;/style&gt;</code></td><td>Embedded internal CSS block</td></tr>
+            <tr><td><code>&lt;link rel="stylesheet"&gt;</code></td><td>Links external CSS file</td></tr>
+            <tr><td><code>&lt;script src="..."&gt;</code></td><td>Loads external JavaScript file</td></tr>
+            <tr><td><code>&lt;script&gt;...&lt;/script&gt;</code></td><td>Inline JS (place right before <code>&lt;/body&gt;</code>)</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- COLUMN 2 -->
+    <div>
+      <div class="card">
+        <div class="card-title">3. Body &amp; Semantic Containers</div>
+        <div class="card-body">
+          <table>
+            <tr><td><code>&lt;body&gt;...&lt;/body&gt;</code></td><td>All visible page elements live here</td></tr>
+            <tr><td><code>&lt;div&gt;...&lt;/div&gt;</code></td><td>Generic block-level container</td></tr>
+            <tr><td><code>&lt;span&gt;...&lt;/span&gt;</code></td><td>Generic inline text wrapper</td></tr>
+            <tr><td><code>&lt;header&gt;</code> / <code>&lt;footer&gt;</code></td><td>Top banner &amp; bottom page sections</td></tr>
+            <tr><td><code>&lt;nav&gt;</code> / <code>&lt;main&gt;</code></td><td>Navigation links &amp; primary content</td></tr>
+            <tr><td><code>&lt;section&gt;</code> / <code>&lt;article&gt;</code></td><td>Grouped block &amp; standalone post</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">4. Text, Headings &amp; Lists</div>
+        <div class="card-body">
+          <table>
+            <tr><td><code>&lt;h1&gt;</code> to <code>&lt;h6&gt;</code></td><td>Headings (largest to smallest)</td></tr>
+            <tr><td><code>&lt;p&gt;...&lt;/p&gt;</code></td><td>Paragraph text block</td></tr>
+            <tr><td><code>&lt;strong&gt;</code> / <code>&lt;em&gt;</code></td><td>Bold importance &amp; italic emphasis</td></tr>
+            <tr><td><code>&lt;br&gt;</code> / <code>&lt;hr&gt;</code></td><td>Line break &amp; horizontal divider line</td></tr>
+            <tr><td><code>&lt;ul&gt;</code> / <code>&lt;ol&gt;</code> / <code>&lt;li&gt;</code></td><td>Bullet list, numbered list, list item</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">5. Links &amp; Core Attributes</div>
+        <div class="card-body">
+          <table>
+            <tr><td><code>&lt;a href="url"&gt;</code></td><td>Link (add <code>target="_blank"</code> for new tab)</td></tr>
+            <tr><td><code>id="gameCanvas"</code></td><td>Unique ID hook for JS <code>getElementById()</code></td></tr>
+            <tr><td><code>class="btn primary"</code></td><td>Reusable CSS styling group</td></tr>
+            <tr><td><code>&lt;!-- comment --&gt;</code></td><td>Hidden note in HTML source</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- COLUMN 3 -->
+    <div>
+      <div class="card">
+        <div class="card-title">6. Media, Canvas &amp; Graphics</div>
+        <div class="card-body">
+          <table>
+            <tr><td><code>&lt;img src="a.png" alt="txt"&gt;</code></td><td>Embed image with fallback text</td></tr>
+            <tr><td><code>&lt;canvas id="game"&gt;&lt;/canvas&gt;</code></td><td>2D/3D drawable pixel surface for JS</td></tr>
+            <tr><td><code>&lt;audio src="s.mp3" controls&gt;</code></td><td>Sound effects or music player</td></tr>
+            <tr><td><code>&lt;video src="v.mp4" controls&gt;</code></td><td>Embedded video playback</td></tr>
+          </table>
+          <div class="note">Game Dev Tip: Set <code>width="800" height="600"</code> directly on <code>&lt;canvas&gt;</code> attributes rather than CSS so pixels stay sharp.</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">7. Interactive Controls &amp; Forms</div>
+        <div class="card-body">
+          <table>
+            <tr><td><code>&lt;button type="button"&gt;</code></td><td>Clickable UI trigger button</td></tr>
+            <tr><td><code>&lt;input type="text"&gt;</code></td><td>Single-line text input field</td></tr>
+            <tr><td><code>&lt;input type="range"&gt;</code></td><td>Slider control (great for volume/speed)</td></tr>
+            <tr><td><code>&lt;input type="checkbox"&gt;</code></td><td>Boolean toggle switch</td></tr>
+            <tr><td><code>&lt;select&gt;&lt;option&gt;</code></td><td>Dropdown selection menu</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">8. Tables</div>
+        <div class="card-body">
+          <table>
+            <tr><td><code>&lt;table&gt;</code> / <code>&lt;tr&gt;</code></td><td>Table container &amp; table row</td></tr>
+            <tr><td><code>&lt;th&gt;</code> / <code>&lt;td&gt;</code></td><td>Header cell &amp; standard data cell</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    Classic External Reference: <a href="https://www.gosquared.com/resources/html-cheat-sheet/" target="_blank">https://www.gosquared.com/resources/html-cheat-sheet/</a> &mdash; GoSquared HTML Help Sheet
+  </div>
+</div>
+</body>
+</html>
