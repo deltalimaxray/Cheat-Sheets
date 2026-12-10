@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Optical Media Release Tier Specification (CD-99 / DVD / Retail BD)</title>
+<script src="mootools-more+core-1.6.0.js"></script>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 12.5px;
+    line-height: 1.38;
+    color: #1e293b;
+    background-color: #f8fafc;
+    margin: 0;
+    padding: 18px;
+  }
+  .container {
+    max-width: 1260px;
+    margin: 0 auto;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 18px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+  }
+  .header {
+    background-color: #0f172a;
+    color: #ffffff;
+    padding: 12px 18px;
+    border-radius: 6px;
+    margin-bottom: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .header h1 { margin: 0; font-size: 18px; letter-spacing: 0.4px; }
+  .header span { font-size: 11.5px; color: #94a3b8; }
+
+  /* Interactive Spec & Bitrate Calculator */
+  .calc-panel {
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    background: #f8fafc;
+    padding: 10px 14px;
+    margin-bottom: 14px;
+  }
+  .calc-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+  }
+  .calc-controls label { font-weight: 700; font-size: 11.5px; color: #0f172a; }
+  .calc-controls input, .calc-controls select {
+    padding: 4px 7px;
+    border: 1px solid #94a3b8;
+    border-radius: 4px;
+    font-family: "Courier New", Courier, monospace;
+    font-size: 12px;
+    font-weight: 700;
+    background: #ffffff;
+  }
+  .calc-controls input { width: 72px; }
+  .preset-btn {
+    background: #ffffff;
+    border: 1px solid #94a3b8;
+    border-radius: 4px;
+    padding: 4px 8px;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .preset-btn:hover { background: #e2e8f0; }
+  .spec-banner {
+    background: #0f172a;
+    color: #f8fafc;
+    padding: 8px 12px;
+    border-radius: 5px;
+    font-family: "Courier New", Courier, monospace;
+    font-size: 11.5px;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+  .spec-banner strong { color: #38bdf8; }
+  .cmd-out {
+    background: #1e293b;
+    color: #e2e8f0;
+    padding: 7px 10px;
+    border-radius: 4px;
+    font-family: "Courier New", Courier, monospace;
+    font-size: 11px;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+  }
+  @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+  .card {
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    overflow: hidden;
+    background: #ffffff;
+    margin-bottom: 14px;
+  }
+  .card-title {
+    background-color: #f1f5f9;
+    color: #0f172a;
+    font-weight: 700;
+    font-size: 11.5px;
+    padding: 7px 10px;
+    border-bottom: 1px solid #e2e8f0;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+  }
+  .card-body { padding: 8px 10px; }
+  table { width: 100%; border-collapse: collapse; margin-bottom: 4px; }
+  th {
+    text-align: left;
+    font-size: 11px;
+    color: #475569;
+    border-bottom: 1px solid #cbd5e1;
+    padding: 3px 4px;
+  }
+  td { padding: 3.5px 4px; border-bottom: 1px solid #f1f5f9; vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  code {
+    font-family: "Courier New", Courier, monospace;
+    background-color: #fef2f2;
+    color: #b91c1c;
+    padding: 1px 4px;
+    border-radius: 3px;
+    font-size: 11.5px;
+    font-weight: 600;
+  }
+  pre {
+    font-family: "Courier New", Courier, monospace;
+    background-color: #0f172a;
+    color: #f8fafc;
+    padding: 7px 9px;
+    border-radius: 5px;
+    font-size: 10.5px;
+    line-height: 1.32;
+    margin: 4px 0 0 0;
+    overflow-x: auto;
+  }
+  .note { font-size: 11px; color: #64748b; margin-top: 5px; }
+  .footer {
+    margin-top: 6px;
+    padding-top: 10px;
+    border-top: 1px solid #e2e8f0;
+    text-align: center;
+    font-size: 11.5px;
+    color: #475569;
+  }
+  @media print {
+    @page { size: landscape; margin: 8mm; }
+    body { background: #fff; padding: 0; }
+    .container { border: none; box-shadow: none; padding: 0; max-width: 100%; }
+    .preset-btn { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <h1>OPTICAL MEDIA RELEASE TIER SPECIFICATION (CD-99 / DVD / RETAIL BD)</h1>
+    <span>Consideration &amp; Distribution Standard &mdash; Runtime, Audio Channels &amp; .M4V Mastering</span>
+  </div>
+
+  <!-- INTERACTIVE TIER & BITRATE CALCULATOR -->
+  <div class="calc-panel">
+    <div class="calc-controls">
+      <label for="minsIn">Runtime (Mins):</label>
+      <input type="number" id="minsIn" value="44" min="1" max="240">
+
+      <label for="audioSel">Audio:</label>
+      <select id="audioSel">
+        <option value="stereo">Stereo 2.0 (128k AAC)</option>
+        <option value="surround">5.1 Surround (448k AC3/AAC)</option>
+      </select>
+
+      <label for="codecSel">Video Profile:</label>
+      <select id="codecSel">
+        <option value="x264">720p24 x264 (High@L4.1)</option>
+        <option value="x265">1080p24 x265 (Main10)</option>
+      </select>
+
+      <button type="button" class="preset-btn" data-m="21" data-a="stereo">21m Single</button>
+      <button type="button" class="preset-btn" data-m="44" data-a="stereo">44m TV Ep</button>
+      <button type="button" class="preset-btn" data-m="88" data-a="stereo">88m TV Double</button>
+      <button type="button" class="preset-btn" data-m="98" data-a="stereo">98m Movie (2.0)</button>
+      <button type="button" class="preset-btn" data-m="115" data-a="surround">115m Movie (5.1)</button>
+    </div>
+
+    <div class="spec-banner" id="specBanner">
+      <span><strong>ASSIGNED TIER:</strong> Tier 2 &mdash; 99-Minute CD (870.1 MiB Mode 1 .M4V)</span>
+      <span><strong>VIDEO BUDGET:</strong> 2,610 kbps | <strong>GOP:</strong> 48 frames (2.0s)</span>
+    </div>
+    <div class="cmd-out" id="cmdOut">ffmpeg -i source.mov -i chapters.txt -i captions.srt -map 0:v -map 0:a -map_metadata 1 -map 2 -c:v libx264 -preset slow -b:v 2610k -vf scale=-2:720 -r 24000/1001 -g 48 -keyint_min 48 -c:a aac -b:a 128k -c:s mov_text -movflags +faststart RELEASE_720P24.M4V</div>
+  </div>
+
+  <div class="grid">
+    <!-- COLUMN 1 -->
+    <div>
+      <div class="card">
+        <div class="card-title">1. Optical Tier Allocation Rules</div>
+        <div class="card-body">
+          <table>
+            <thead>
+              <tr><th>Tier &amp; Medium</th><th>Trigger Rule</th><th>Release Scope</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Tier 1: 80mm CD</strong><br><em>(21 Mins / 184.6 MiB)</em></td>
+                <td>&le; 21 mins &amp; Stereo 2.0</td>
+                <td>Music singles, EPs &amp; promo shorts</td>
+              </tr>
+              <tr>
+                <td><strong>Tier 2: 99-Min CD</strong><br><em>(99 Mins / 870.1 MiB)</em></td>
+                <td><strong>&le; 99 mins &amp; Stereo 2.0</strong></td>
+                <td><strong>Standard Consideration Master:</strong> Music albums, 22m/44m TV shows &amp; movies under 99 mins</td>
+              </tr>
+              <tr>
+                <td><strong>Tier 3: DVD-5 / DVD-9</strong><br><em>(4.7 GB / 8.5 GB)</em></td>
+                <td><strong>&gt; 99 mins OR 5.1 Surround</strong></td>
+                <td>Extended features over 99 mins &amp; discrete 5.1 surround mixes</td>
+              </tr>
+              <tr>
+                <td><strong>Tier 4: Retail BD</strong><br><em>(BD-25 / BD-50)</em></td>
+                <td><strong>Commercial Retail Master</strong></td>
+                <td>Full retail flagship release (1080p24/4K lossless master)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">2. Standard Broadcast TV &amp; Album Budgets</div>
+        <div class="card-body">
+          <table>
+            <tr><td><strong>22-Min Sitcom / Anime</strong></td><td>4 episodes per 99-min CD (88 mins @ <code>~1,240 kbps</code>)</td></tr>
+            <tr><td><strong>42&ndash;44 Min TV Drama</strong></td><td>2 episodes per 99-min CD (88 mins @ <code>~1,240 kbps</code>) or 1 single episode showcase @ <code>~2,610 kbps</code></td></tr>
+            <tr><td><strong>Short Feature (&lt; 99m)</strong></td><td>Full feature on one 99-min CD @ <code>~1,090 kbps</code> (Stereo 2.0)</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+
+        <!-- COLUMN 2 -->
+    <div>
+      <div class="card">
+        <div class="card-title">3. .M4V "Tape Deck" Disc Layout (No XA)</div>
+        <div class="card-body">
+          <table>
+            <tr><td><code>MPEGAV/AVSEQ01.M4V</code></td><td>Main <code>720p24</code> / <code>1080p24</code> stream with <code>+faststart</code> index</td></tr>
+            <tr><td><code>SEGMENT/ITEM0001.M4V</code></td><td>Still menu loops, cover art &amp; bonus tracks</td></tr>
+            <tr><td><code>chpl</code> / Timed-Text Track</td><td>Embedded scene &amp; act chapter markers inside <code>moov</code></td></tr>
+            <tr><td><code>tx3g</code> Caption Track</td><td>Switchable closed captions / lyrics (<code>mov_text</code>)</td></tr>
+            <tr><td><code>EXT/CHAPTERS.TXT</code></td><td>Human-readable tracklist &amp; liner notes</td></tr>
+          </table>
+          <div class="note">Burned as pure Mode 1 Data CD (ISO 9660 + UDF 1.02) &mdash; 445,500 sectors max.</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">4. Cinema Cadence: Why 720p24 Beats 1080i</div>
+        <div class="card-body">
+          <table>
+            <tr><td><strong>2.5&times; Bits/Pixel</strong></td><td>At <code>1,090 kbps</code>, <code>720p24</code> allocates <strong>45.4 kb/frame</strong> vs. 18 kb/frame at 60p</td></tr>
+            <tr><td><strong>1080i Conflict</strong></td><td>Interlaced fields cause combing in x264/x265; always run <code>fieldmatch,decimate</code> (IVTC) to restore true <code>23.976p</code></td></tr>
+            <tr><td><strong>2-Sec Keyframes</strong></td><td><code>-g 48 -keyint_min 48</code> locks chapter cues &amp; RAM seek points</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- COLUMN 3 -->
+    <div>
+      <div class="card">
+        <div class="card-title">5. Anti-Skip (ESP) RAM Ring-Buffer &amp; Overlays</div>
+        <div class="card-body">
+          <table>
+            <tr><td><strong>32 MB RAM Buffer</strong></td><td>Holds <strong>~3.6 mins</strong> of 99-min CD video ahead of laser</td></tr>
+            <tr><td><strong>256 MB RAM Buffer</strong></td><td>Caches an entire 22-min TV episode in memory</td></tr>
+            <tr><td><strong>1 GB RAM Buffer</strong></td><td>Caches the full 99-min CD (<code>870.1 MiB</code>) with zero disc spin</td></tr>
+            <tr><td><strong>Lockable Overlays</strong></td><td>Sync canvas graphics &amp; lyric scopes to decoder <code>mediaTime</code></td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">6. Embedded .M4V Chapter File Template</div>
+        <div class="card-body">
+<pre>;FFMETADATA1
+[CHAPTER]
+TIMEBASE=1/1000
+START=0
+END=660000
+title=Act I - Opening Sequence
+[CHAPTER]
+TIMEBASE=1/1000
+START=660000
+END=1320000
+title=Act II - Main Feature</pre>
+          <div class="note">Pass via <code>-i chapters.txt -map_metadata 1</code> to embed native scene menus.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    Optical Media Release Tier Specification (21m Mini-CD &bull; 99m CD &bull; DVD 5.1 &bull; Retail BD) &mdash; Powered by MooTools 1.6.0
+  </div>
+</div>
+
+<script>
+(function() {
+  function recalc() {
+    const mins = Math.max(1, parseInt(document.getElementById('minsIn').value, 10) || 44);
+    const audio = document.getElementById('audioSel').value;
+    const codec = document.getElementById('codecSel').value;
+    const secs = mins * 60;
+
+    let tier = '';
+    let capacityBytes = 0;
+    const audioKbps = audio === 'surround' ? 448 : 128;
+
+    if (audio === 'surround' || mins > 99) {
+      if (mins <= 150) {
+        tier = 'Tier 3 \u2014 DVD-5 (4.7 GB / 4,380 MiB Usable)';
+        capacityBytes = 4380 * 1048576;
+      } else {
+        tier = 'Tier 3/4 \u2014 DVD-9 (8.5 GB) or Retail Blu-ray (BD-25)';
+        capacityBytes = 7950 * 1048576;
+      }
+    } else if (mins <= 21) {
+      tier = 'Tier 1 \u2014 80mm Mini-CD (21-Min / 184.6 MiB) or 99-Min CD';
+      capacityBytes = 180 * 1048576;
+    } else {
+      tier = 'Tier 2 \u2014 99-Minute CD Standard (870.1 MiB Mode 1 .M4V)';
+      capacityBytes = 863 * 1048576;
+    }
+
+    const totalKbps = Math.floor((capacityBytes * 8) / (secs * 1000));
+    let videoKbps = Math.max(400, totalKbps - audioKbps);
+    if (mins <= 21 && audio === 'stereo') videoKbps = Math.min(videoKbps, 1100);
+    if (tier.indexOf('DVD') !== -1) videoKbps = Math.min(videoKbps, 4500);
+
+    const vFlags = codec === 'x265'
+      ? `-c:v libx265 -pix_fmt yuv420p10le -preset slow -b:v ${videoKbps}k -vf scale=-2:1080 -tag:v hvc1`
+      : `-c:v libx264 -preset slow -profile:v high -level 4.1 -b:v ${videoKbps}k -vf scale=-2:720`;
+    const aFlags = audio === 'surround' ? '-c:a ac3 -b:a 448k' : '-c:a aac -b:a 128k';
+
+    document.getElementById('specBanner').innerHTML =
+      `<span><strong>ASSIGNED TIER:</strong> ${tier}</span><span><strong>VIDEO BUDGET:</strong> ${videoKbps.toLocaleString()} kbps | <strong>AUDIO:</strong> ${audioKbps} kbps</span>`;
+    document.getElementById('cmdOut').textContent =
+      `ffmpeg -i source.mov -i chapters.txt -i captions.srt -map 0:v -map 0:a -map_metadata 1 -map 2 ${vFlags} -r 24000/1001 -g 48 -keyint_min 48 ${aFlags} -c:s mov_text -movflags +faststart AVSEQ01.M4V`;
+  }
+
+  const init = () => {
+    document.getElementById('minsIn').addEventListener('input', recalc);
+    document.getElementById('audioSel').addEventListener('change', recalc);
+    document.getElementById('codecSel').addEventListener('change', recalc);
+    document.querySelectorAll('.preset-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.getElementById('minsIn').value = btn.getAttribute('data-m');
+        document.getElementById('audioSel').value = btn.getAttribute('data-a');
+        recalc();
+        if (window.MooTools && $('specBanner')) {
+          $('specBanner').highlight('#0284c7');
+        }
+      });
+    });
+    recalc();
+  };
+
+  if (window.MooTools) {
+    window.addEvent('domready', init);
+  } else {
+    document.addEventListener('DOMContentLoaded', init);
+  }
+})();
+</script>
+</body>
+</html>
