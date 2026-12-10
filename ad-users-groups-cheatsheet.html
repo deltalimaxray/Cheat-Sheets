@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Windows Active Directory Users, Groups &amp; DCPROMO Reference Sheet</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 12.5px;
+    line-height: 1.38;
+    color: #1e293b;
+    background-color: #f8fafc;
+    margin: 0;
+    padding: 18px;
+  }
+  .container {
+    max-width: 1260px;
+    margin: 0 auto;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 18px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+  }
+  .header {
+    background-color: #0f172a;
+    color: #ffffff;
+    padding: 12px 18px;
+    border-radius: 6px;
+    margin-bottom: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .header h1 { margin: 0; font-size: 18px; letter-spacing: 0.4px; }
+  .header span { font-size: 11.5px; color: #94a3b8; }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+  }
+  @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+  .card {
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    overflow: hidden;
+    background: #ffffff;
+    margin-bottom: 14px;
+  }
+  .card-title {
+    background-color: #f1f5f9;
+    color: #0f172a;
+    font-weight: 700;
+    font-size: 11.5px;
+    padding: 7px 10px;
+    border-bottom: 1px solid #e2e8f0;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+  }
+  .card-body { padding: 8px 10px; }
+  table { width: 100%; border-collapse: collapse; margin-bottom: 4px; }
+  td { padding: 3.5px 4px; border-bottom: 1px solid #f1f5f9; vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  code {
+    font-family: "Courier New", Courier, monospace;
+    background-color: #fef2f2;
+    color: #b91c1c;
+    padding: 1px 4px;
+    border-radius: 3px;
+    font-size: 11.5px;
+    font-weight: 600;
+  }
+  .note { font-size: 11px; color: #64748b; margin-top: 5px; }
+  .footer {
+    margin-top: 6px;
+    padding-top: 10px;
+    border-top: 1px solid #e2e8f0;
+    text-align: center;
+    font-size: 11.5px;
+    color: #475569;
+  }
+  @media print {
+    @page { size: landscape; margin: 8mm; }
+    body { background: #fff; padding: 0; }
+    .container { border: none; box-shadow: none; padding: 0; max-width: 100%; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <h1>WINDOWS ACTIVE DIRECTORY USERS, GROUPS &amp; DCPROMO SHEET</h1>
+    <span>Domain Promotion, Diagnostics, AGDLP Scopes &amp; FSMO Roles Reference</span>
+  </div>
+
+  <div class="grid">
+    <div>
+      <div class="card">
+        <div class="card-title">1. Domain Promotion &amp; Health CLI</div>
+        <div class="card-body">
+          <table>
+            <tr><td><code>dcpromo</code></td><td>Classic AD Domain Controller wizard (Win 2000&ndash;2008 R2)</td></tr>
+            <tr><td><code>Install-ADDSForest</code></td><td>PowerShell replacement for <code>dcpromo</code> (Server 2012+)</td></tr>
+            <tr><td><code>dcdiag /v /c /e</code></td><td>Domain Controller health, DNS &amp; replication diagnostics</td></tr>
+            <tr><td><code>repadmin /replsummary</code></td><td>Check AD replication status across domain controllers</td></tr>
+            <tr><td><code>nltest /dclist:domain</code></td><td>List Domain Controllers &amp; secure channel status</td></tr>
+            <tr><td><code>gpupdate /force</code></td><td>Refresh Group Policy Objects immediately</td></tr>
+            <tr><td><code>gpresult /r</code></td><td>Display Resultant Set of Policy (RSoP) summary</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">2. User &amp; Group CLI Utilities</div>
+        <div class="card-body">
+          <table>
+            <tr><td><code>net user /domain</code></td><td>List or inspect domain user accounts</td></tr>
+            <tr><td><code>net group /domain</code></td><td>List global security groups in domain</td></tr>
+            <tr><td><code>dsquery user</code></td><td>Query AD user Distinguished Names (DNs)</td></tr>
+            <tr><td><code>dsadd</code> / <code>dsmod</code> / <code>dsrm</code></td><td>Create, modify &amp; delete AD objects via CLI</td></tr>
+            <tr><td><code>whoami /groups /priv</code></td><td>Display current user SID, token groups &amp; privileges</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="card">
+        <div class="card-title">3. AD Group Scopes &amp; Best Practice (AGDLP)</div>
+        <div class="card-body">
+          <table>
+            <tr><td><strong>AGDLP Rule</strong></td><td><strong>A</strong>ccounts &rarr; <strong>G</strong>lobal &rarr; <strong>D</strong>omain <strong>L</strong>ocal &rarr; <strong>P</strong>ermissions</td></tr>
+            <tr><td><strong>Global Group</strong></td><td>Holds user accounts from the same domain; visible forest-wide</td></tr>
+            <tr><td><strong>Domain Local</strong></td><td>Assigned direct ACL permissions to resources within its own domain</td></tr>
+            <tr><td><strong>Universal Group</strong></td><td>Spans multiple domains across a forest (members stored in GC)</td></tr>
+            <tr><td><strong>Security vs Dist.</strong></td><td>Security groups carry SIDs for ACLs; Distribution = email lists only</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">4. Built-In Privileged Security Groups</div>
+        <div class="card-body">
+          <table>
+            <tr><td><strong>Domain Admins</strong></td><td>Full administrative control over a single domain</td></tr>
+            <tr><td><strong>Enterprise Admins</strong></td><td>Forest-wide configuration &amp; trust authority (root domain only)</td></tr>
+            <tr><td><strong>Schema Admins</strong></td><td>Controls object classes &amp; attributes in the AD schema</td></tr>
+            <tr><td><strong>Account Operators</strong></td><td>Can manage non-protected user &amp; group accounts in the domain</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="card">
+        <div class="card-title">5. The 5 FSMO Roles (<code>ntdsutil</code>)</div>
+        <div class="card-body">
+          <table>
+            <tr><td><strong>Schema Master</strong></td><td><em>Forest-wide:</em> Controls all updates to the AD schema</td></tr>
+            <tr><td><strong>Domain Naming Master</strong></td><td><em>Forest-wide:</em> Manages adding/removing domains in the forest</td></tr>
+            <tr><td><strong>RID Master</strong></td><td><em>Domain-wide:</em> Allocates Relative ID pools to DCs for new SIDs</td></tr>
+            <tr><td><strong>PDC Emulator</strong></td><td><em>Domain-wide:</em> Time sync, password changes, GPO edits &amp; lockouts</td></tr>
+            <tr><td><strong>Infrastructure Master</strong></td><td><em>Domain-wide:</em> Updates cross-domain object references</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">6. Key AD Database &amp; Log Files</div>
+        <div class="card-body">
+          <table>
+            <tr><td><code>ntds.dit</code></td><td>Extensible Storage Engine (ESE) database holding all AD objects</td></tr>
+            <tr><td><code>edb.log</code> / <code>edb.chk</code></td><td>Transaction logs &amp; checkpoint file before committing to disk</td></tr>
+            <tr><td><code>SYSVOL</code></td><td>Shared folder replicating Group Policy (GPOs) &amp; logon scripts</td></tr>
+          </table>
+          <div class="note">Use <code>netdom query fsmo</code> to quickly view which Domain Controllers hold each of the 5 FSMO roles.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    Windows Active Directory Users, Groups &amp; DCPROMO Reference &mdash; Standalone Offline Sheet
+  </div>
+</div>
+</body>
+</html>
