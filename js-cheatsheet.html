@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>JavaScript & HTML5 Canvas Game Dev Cheat Sheet</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 13px;
+    line-height: 1.4;
+    color: #1e293b;
+    background-color: #f8fafc;
+    margin: 0;
+    padding: 20px;
+  }
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+  }
+  .header {
+    background-color: #0f172a;
+    color: #ffffff;
+    padding: 14px 20px;
+    border-radius: 6px;
+    margin-bottom: 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .header h1 { margin: 0; font-size: 20px; letter-spacing: 0.5px; }
+  .header span { font-size: 12px; color: #94a3b8; }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+  @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+  .card {
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    overflow: hidden;
+    background: #ffffff;
+    margin-bottom: 16px;
+  }
+  .card-title {
+    background-color: #f1f5f9;
+    color: #0f172a;
+    font-weight: 700;
+    font-size: 12px;
+    padding: 8px 12px;
+    border-bottom: 1px solid #e2e8f0;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .card-body { padding: 10px 12px; }
+  table { width: 100%; border-collapse: collapse; margin-bottom: 6px; }
+  td { padding: 4px 4px; border-bottom: 1px solid #f1f5f9; vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  code {
+    font-family: "Courier New", Courier, monospace;
+    background-color: #fef2f2;
+    color: #b91c1c;
+    padding: 1px 4px;
+    border-radius: 3px;
+    font-size: 12px;
+  }
+  pre {
+    font-family: "Courier New", Courier, monospace;
+    background-color: #0f172a;
+    color: #f8fafc;
+    padding: 10px;
+    border-radius: 5px;
+    font-size: 11.5px;
+    line-height: 1.35;
+    margin: 6px 0 0 0;
+    overflow-x: auto;
+  }
+  .note { font-size: 11.5px; color: #64748b; margin-top: 6px; }
+  @media print {
+    body { background: #fff; padding: 0; }
+    .container { border: none; box-shadow: none; padding: 0; max-width: 100%; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <h1>JAVASCRIPT &amp; HTML5 CANVAS CHEAT SHEET</h1>
+    <span>Quick Reference for Browser Game Development</span>
+  </div>
+
+  <div class="grid">
+    <!-- COLUMN 1 -->
+    <div>
+      <div class="card">
+        <div class="card-title">1. Variables &amp; Data Types</div>
+        <div class="card-body">
+          <table>
+            <tr><td><code>const x = 10;</code></td><td>Constant (cannot be reassigned)</td></tr>
+            <tr><td><code>let score = 0;</code></td><td>Block-scoped variable (mutable)</td></tr>
+            <tr><td><code>`Hi ${name}`</code></td><td>Template literal string interpolation</td></tr>
+            <tr><td><code>true / false</code></td><td>Boolean values</td></tr>
+            <tr><td><code>null / undefined</code></td><td>Empty value vs. unassigned</td></tr>
+            <tr><td><code>typeof x</code></td><td>Returns type (e.g., <code>"number"</code>)</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">2. Conditionals &amp; Operators</div>
+        <div class="card-body">
+          <table>
+            <tr><td><code>===</code> / <code>!==</code></td><td>Strict equality &amp; inequality</td></tr>
+            <tr><td><code>&amp;&amp;</code> / <code>||</code> / <code>!</code></td><td>Logical AND, OR, NOT</td></tr>
+            <tr><td><code>a ? b : c</code></td><td>Ternary: if <code>a</code> then <code>b</code> else <code>c</code></td></tr>
+          </table>
+<pre>if (hp &lt;= 0) {
+  gameOver();
+} else if (hp &lt; 25) {
+  warnLowHealth();
+} else {
+  continuePlay();
+}</pre>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">3. Loops &amp; Functions</div>
+        <div class="card-body">
+<pre>// Standard &amp; For-Of Loops
+for (let i = 0; i &lt; 5; i++) { ... }
+for (const enemy of enemies) { enemy.update(); }
+
+// Arrow Functions (ES6)
+const add = (a, b) =&gt; a + b;
+const move = (obj, dx) =&gt; { obj.x += dx; };</pre>
+        </div>
+      </div>
+    </div>
+
+    <!-- COLUMN 2 -->
+    <div>
+      <div class="card">
+        <div class="card-title">4. Arrays &amp; Objects</div>
+        <div class="card-body">
+          <table>
+            <tr><td><code>arr.push(v)</code></td><td>Add item to end</td></tr>
+            <tr><td><code>arr.splice(i, 1)</code></td><td>Remove 1 item at index <code>i</code></td></tr>
+            <tr><td><code>arr.filter(fn)</code></td><td>New array matching condition</td></tr>
+            <tr><td><code>arr.map(fn)</code></td><td>New array transforming items</td></tr>
+            <tr><td><code>arr.forEach(fn)</code></td><td>Loop through each item</td></tr>
+          </table>
+<pre>const player = { x: 50, y: 80, speed: 4 };
+const { x, y } = player; // Destructuring</pre>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">5. Math &amp; Random Helpers</div>
+        <div class="card-body">
+          <table>
+            <tr><td><code>Math.random()</code></td><td>Float from <code>0</code> to <code>&lt; 1</code></td></tr>
+            <tr><td><code>Math.floor(n)</code></td><td>Round down to integer</td></tr>
+            <tr><td><code>Math.hypot(dx, dy)</code></td><td>Distance between two points</td></tr>
+            <tr><td><code>Math.atan2(dy, dx)</code></td><td>Angle in radians to target</td></tr>
+          </table>
+<pre>// Random integer from min to max
+const randInt = (min, max) =&gt;
+  Math.floor(Math.random() * (max - min + 1)) + min;</pre>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">6. Keyboard &amp; Mouse Input</div>
+        <div class="card-body">
+<pre>const keys = {};
+window.addEventListener("keydown", e =&gt; keys[e.code] = true);
+window.addEventListener("keyup", e =&gt; keys[e.code] = false);
+
+// Inside game loop:
+if (keys["ArrowUp"] || keys["KeyW"]) player.y -= 4;</pre>
+        </div>
+      </div>
+    </div>
+
+    <!-- COLUMN 3 -->
+    <div>
+      <div class="card">
+        <div class="card-title">7. HTML5 Canvas &amp; Sprites</div>
+        <div class="card-body">
+<pre>const canvas = document.getElementById("game");
+const ctx = canvas.getContext("2d");
+
+const sprite = new Image();
+sprite.src = "enemy.png";
+
+ctx.clearRect(0, 0, canvas.width, canvas.height);
+ctx.drawImage(sprite, x, y, width, height);</pre>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">8. Collision Detection</div>
+        <div class="card-body">
+<pre>// Box Collision (AABB)
+function isColliding(a, b) {
+  return a.x &lt; b.x + b.w &amp;&amp; a.x + a.w &gt; b.x &amp;&amp;
+         a.y &lt; b.y + b.h &amp;&amp; a.y + a.h &gt; b.y;
+}</pre>
+          <div class="note">Circle collision: <code>Math.hypot(a.x - b.x, a.y - b.y) &lt; a.r + b.r</code></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">9. 60fps Game Loop &amp; Pixel Walls</div>
+        <div class="card-body">
+<pre>function gameLoop() {
+  update();
+  draw();
+  requestAnimationFrame(gameLoop);
+}
+requestAnimationFrame(gameLoop);</pre>
+          <div class="note">Read pixel colors for maze walls: <code>ctx.getImageData(x, y, 1, 1).data</code> returns <code>[R, G, B, A]</code>.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>
