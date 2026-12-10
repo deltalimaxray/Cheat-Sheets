@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>LDAP Protocol, Search Filters, OIDs &amp; CLI Reference Sheet</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 12.5px;
+    line-height: 1.38;
+    color: #1e293b;
+    background-color: #f8fafc;
+    margin: 0;
+    padding: 18px;
+  }
+  .container {
+    max-width: 1260px;
+    margin: 0 auto;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 18px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+  }
+  .header {
+    background-color: #0f172a;
+    color: #ffffff;
+    padding: 12px 18px;
+    border-radius: 6px;
+    margin-bottom: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .header h1 { margin: 0; font-size: 18px; letter-spacing: 0.4px; }
+  .header span { font-size: 11.5px; color: #94a3b8; }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+  }
+  @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+  .card {
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    overflow: hidden;
+    background: #ffffff;
+    margin-bottom: 14px;
+  }
+  .card-title {
+    background-color: #f1f5f9;
+    color: #0f172a;
+    font-weight: 700;
+    font-size: 11.5px;
+    padding: 7px 10px;
+    border-bottom: 1px solid #e2e8f0;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+  }
+  .card-body { padding: 8px 10px; }
+  table { width: 100%; border-collapse: collapse; margin-bottom: 4px; }
+  td { padding: 3.5px 4px; border-bottom: 1px solid #f1f5f9; vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  code {
+    font-family: "Courier New", Courier, monospace;
+    background-color: #fef2f2;
+    color: #b91c1c;
+    padding: 1px 4px;
+    border-radius: 3px;
+    font-size: 11.5px;
+    font-weight: 600;
+  }
+  pre {
+    font-family: "Courier New", Courier, monospace;
+    background-color: #0f172a;
+    color: #f8fafc;
+    padding: 8px 10px;
+    border-radius: 5px;
+    font-size: 11px;
+    line-height: 1.35;
+    margin: 6px 0 0 0;
+    overflow-x: auto;
+  }
+  .note { font-size: 11px; color: #64748b; margin-top: 5px; }
+  .footer {
+    margin-top: 6px;
+    padding-top: 10px;
+    border-top: 1px solid #e2e8f0;
+    text-align: center;
+    font-size: 11.5px;
+    color: #475569;
+  }
+  @media print {
+    @page { size: landscape; margin: 8mm; }
+    body { background: #fff; padding: 0; }
+    .container { border: none; box-shadow: none; padding: 0; max-width: 100%; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <h1>LDAP PROTOCOL, FILTERS, OIDS &amp; CLI STANDARDS SHEET</h1>
+    <span>RFC 4511&ndash;4515 Directory Operations, Distinguished Names, LDIF &amp; <code>ldapsearch</code></span>
+  </div>
+
+  <div class="grid">
+    <div>
+      <div class="card">
+        <div class="card-title">1. Hierarchy, Ports &amp; RFC Standards</div>
+        <div class="card-body">
+          <table>
+            <tr><td><code>DC=</code> / <code>OU=</code> / <code>CN=</code></td><td>Domain Component, Organizational Unit, Common Name</td></tr>
+            <tr><td><code>O=</code> / <code>C=</code> / <code>UID=</code></td><td>Organization, Country, User ID (POSIX / OpenLDAP)</td></tr>
+            <tr><td><strong>Distinguished Name</strong></td><td><code>CN=Alex,OU=Audio,DC=studio,DC=local</code></td></tr>
+            <tr><td><code>389</code> / <code>636</code></td><td>Standard LDAP (StartTLS) &amp; LDAPS (implicit TLS)</td></tr>
+            <tr><td><code>3268</code> / <code>3269</code></td><td>Global Catalog (GC) forest-wide read-only LDAP ports</td></tr>
+            <tr><td><strong>Core RFCs</strong></td><td>RFC 4511 (Protocol), 4514 (DNs), 4515 (Filters), 2849 (LDIF)</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">2. Protocol Operations &amp; Search Scopes</div>
+        <div class="card-body">
+          <table>
+            <tr><td><strong>Bind / Unbind</strong></td><td>Authenticate session (Simple, SASL/Kerberos, Anonymous)</td></tr>
+            <tr><td><strong>Search / Compare</strong></td><td>Query directory entries or test attribute value equality</td></tr>
+            <tr><td><strong>Add / Modify / Delete</strong></td><td>Create entry, alter attributes, or remove leaf object</td></tr>
+            <tr><td><code>base</code> Scope</td><td>Inspects only the exact Base DN object itself</td></tr>
+            <tr><td><code>one</code> Scope</td><td>Inspects immediate child objects one level below Base DN</td></tr>
+            <tr><td><code>sub</code> Scope</td><td>Recursive subtree search across Base DN and all children</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="card">
+        <div class="card-title">3. Filter Syntax &amp; Operators (RFC 4515)</div>
+        <div class="card-body">
+          <table>
+            <tr><td><code>(attr=val)</code></td><td>Exact match (supports <code>*</code> wildcards: <code>(cn=Al*)</code>)</td></tr>
+            <tr><td><code>(attr=*)</code></td><td>Presence check (attribute is populated / not null)</td></tr>
+            <tr><td><code>(&amp;(f1)(f2))</code></td><td>Logical <strong>AND</strong> (all conditions must match)</td></tr>
+            <tr><td><code>(|(f1)(f2))</code></td><td>Logical <strong>OR</strong> (at least one condition matches)</td></tr>
+            <tr><td><code>(!(f1))</code></td><td>Logical <strong>NOT</strong> (negates condition)</td></tr>
+            <tr><td><code>&gt;=</code> / <code>&lt;=</code> / <code>~=</code></td><td>Greater/equal, less/equal, approximate (phonetic) match</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">4. Common Attributes &amp; Matching Rule OIDs</div>
+        <div class="card-body">
+          <table>
+            <tr><td><code>sAMAccountName</code></td><td>Legacy logon ID (<code>alex</code>)</td></tr>
+            <tr><td><code>userPrincipalName</code></td><td>UPN logon string (<code>alex@studio.local</code>)</td></tr>
+            <tr><td><code>memberOf</code> / <code>member</code></td><td>Group memberships (stored as full DNs)</td></tr>
+            <tr><td><code>objectGUID</code> / <code>objectSid</code></td><td>Immutable binary unique ID &amp; security identifier</td></tr>
+            <tr><td><code>...1.4.803:=2</code></td><td>Bitwise AND OID: checks <code>userAccountControl</code> disabled bit</td></tr>
+            <tr><td><code>...1.4.1941:=DN</code></td><td><code>LDAP_MATCHING_RULE_IN_CHAIN</code> (recursive nested groups)</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="card">
+        <div class="card-title">5. Ready-to-Use LDAP Filter Examples</div>
+        <div class="card-body">
+<pre># Active (Enabled) User Accounts Only
+(&amp;(objectCategory=person)(objectClass=user)
+  (!(userAccountControl:1.2.840.113556.1.4.803:=2)))
+
+# Nested Group Membership Lookup
+(&amp;(objectClass=user)
+  (memberOf:1.2.840.113556.1.4.1941:=CN=Staff,DC=ex,DC=local))
+
+# Mail-Enabled Users Without a Manager Set
+(&amp;(objectClass=user)(mail=*)(!(manager=*)))</pre>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">6. CLI Querying (<code>ldapsearch</code>) &amp; LDIF</div>
+        <div class="card-body">
+<pre>ldapsearch -x -H ldaps://dc1.ex.local \
+  -D "CN=bind,DC=ex,DC=local" -W \
+  -b "DC=ex,DC=local" "(sAMAccountName=alex)" cn mail</pre>
+          <div class="note"><strong>LDIF Format (RFC 2849):</strong> Plain-text interchange format using <code>dn:</code>, <code>changetype: modify</code>, <code>replace:</code>, and <code>-</code> separators for batch directory imports/exports.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    LDAP Protocol, Search Filters, OIDs &amp; CLI Standards (RFC 4511&ndash;4515) &mdash; Standalone Offline Sheet
+  </div>
+</div>
+</body>
+</html>
