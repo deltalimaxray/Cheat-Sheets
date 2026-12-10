@@ -340,7 +340,78 @@ alias draw_pkt_gauge {
       </div>
     </div>
   </div>
+  <!-- MODULE 3 & MODULE 4 CONTINUATION -->
+  <div class="module-banner" id="mod3Anchor" style="background:#0f172a; margin-top:6px;">
+    <span><strong>MODULE 3 &amp; MODULE 4:</strong> Custom Dialog UI Panels, Menus &amp; Full <code>.mrc</code> Sequencer Assembly</span>
+    <span>Complete 4-Module Track</span>
+  </div>
 
+  <div class="grid-2">
+    <!-- Module 3 -->
+    <div>
+      <div class="card">
+        <div class="card-title">Module 3: Custom Dialog Panels (<code>dialog</code>) &amp; Menus</div>
+        <div class="card-body">
+<pre>; === NATIVE WIN32 DIALOG PANEL IN mSL ===
+dialog pkt_panel {
+  title "2,352-Byte Sector Deck"
+  size -1 -1 160 75
+  option dbu
+  text "Sector Mode:", 1, 8 10 50 10
+  combo 2, 60 8 90 40, drop
+  button "Build &amp; Send", 3, 8 32 68 16
+  button "Close", 4, 82 32 68 16, ok
+}
+
+on *:DIALOG:pkt_panel:init:0: {
+  did -a $dname 2 Mode 1 (2048B)
+  did -a $dname 2 Mode 2 (2336B)
+}
+on *:DIALOG:pkt_panel:sclick:3: { build_safe_sector }
+
+; Right-Click Channel Menu Hook
+menu channel {
+  -
+  Open Sector Deck: dialog -m pkt_panel pkt_panel
+}</pre>
+          <div class="note">Use <code>/dialog -m pkt_panel pkt_panel</code> to launch native buttons, dropdowns, and checkboxes without external DLLs.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Module 4 -->
+    <div>
+      <div class="card">
+        <div class="card-title">Module 4: Full <code>.mrc</code> Bot &amp; Timed Sector Sequencer</div>
+        <div class="card-body">
+<pre>; === COMPLETE STANDALONE .MRC FILE ===
+on *:LOAD: {
+  hmake deck_state 16
+  hadd deck_state lba 0
+  echo -a * Sector Deck Loaded (Safe 2,352B Cap Active)
+}
+
+alias start_seq {
+  ; Step 1 sector every 1000ms (safe bounded loop)
+  .timerseq 0 1 step_sector
+}
+
+alias step_sector {
+  var %lba = $hget(deck_state, lba)
+  if (%lba &gt;= 445499) {
+    .timerseq off
+    echo -a * End of 99-Min Disc Reached!
+    return
+  }
+  build_safe_sector
+  hinc deck_state lba
+}</pre>
+          <div class="note"><strong>Deployment:</strong> Save all 4 modules into a single <code>sector_deck.mrc</code> file and load it via <code>/load -rs sector_deck.mrc</code>.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+ 
   <div class="footer">
     mIRC Scripting Bootcamp (Module 1 Folded Reference &amp; Module 2 Bounded @Window/Socket Lab) &mdash; Powered by MooTools 1.6.0 &amp; Google A.I.
   </div>
