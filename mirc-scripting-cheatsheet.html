@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>mIRC Scripting Language (mSL) &amp; TCP/UDP Sockets Reference Sheet</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 12.5px;
+    line-height: 1.38;
+    color: #1e293b;
+    background-color: #f8fafc;
+    margin: 0;
+    padding: 18px;
+  }
+  .container {
+    max-width: 1260px;
+    margin: 0 auto;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 18px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+  }
+  .header {
+    background-color: #0f172a;
+    color: #ffffff;
+    padding: 12px 18px;
+    border-radius: 6px;
+    margin-bottom: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .header h1 { margin: 0; font-size: 18px; letter-spacing: 0.4px; }
+  .header span { font-size: 11.5px; color: #94a3b8; }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+  }
+  @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+  .card {
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    overflow: hidden;
+    background: #ffffff;
+    margin-bottom: 14px;
+  }
+  .card-title {
+    background-color: #f1f5f9;
+    color: #0f172a;
+    font-weight: 700;
+    font-size: 11.5px;
+    padding: 7px 10px;
+    border-bottom: 1px solid #e2e8f0;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+  }
+  .card-body { padding: 8px 10px; }
+  table { width: 100%; border-collapse: collapse; margin-bottom: 4px; }
+  td { padding: 3.5px 4px; border-bottom: 1px solid #f1f5f9; vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  code {
+    font-family: "Courier New", Courier, monospace;
+    background-color: #fef2f2;
+    color: #b91c1c;
+    padding: 1px 4px;
+    border-radius: 3px;
+    font-size: 11.5px;
+    font-weight: 600;
+  }
+  pre {
+    font-family: "Courier New", Courier, monospace;
+    background-color: #0f172a;
+    color: #f8fafc;
+    padding: 7px 9px;
+    border-radius: 5px;
+    font-size: 10.8px;
+    line-height: 1.32;
+    margin: 4px 0 0 0;
+    overflow-x: auto;
+  }
+  .note { font-size: 11px; color: #64748b; margin-top: 5px; }
+  .footer {
+    margin-top: 6px;
+    padding-top: 10px;
+    border-top: 1px solid #e2e8f0;
+    text-align: center;
+    font-size: 11.5px;
+    color: #475569;
+  }
+  @media print {
+    @page { size: landscape; margin: 8mm; }
+    body { background: #fff; padding: 0; }
+    .container { border: none; box-shadow: none; padding: 0; max-width: 100%; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <h1>mIRC SCRIPTING LANGUAGE (mSL) &amp; TCP/UDP SOCKETS SHEET</h1>
+    <span>Aliases, Remote Events, Hash Tables, @Window Canvas &amp; Binary Packet Blobs (&amp;binvar)</span>
+  </div>
+
+  <div class="grid">
+    <!-- COLUMN 1 -->
+    <div>
+      <div class="card">
+        <div class="card-title">1. Prefixes, Variables &amp; Identifiers</div>
+        <div class="card-body">
+          <table>
+            <tr><td><code>/cmd</code> / <code>$id</code></td><td>Commands use <code>/</code>; built-in &amp; custom identifiers use <code>$</code></td></tr>
+            <tr><td><code>set %g 1</code> / <code>var %l 2</code></td><td>Persistent global var (<code>vars.ini</code>) vs. local script var</td></tr>
+            <tr><td><code>$nick</code> / <code>$chan</code> / <code>$me</code></td><td>Triggering user, active channel, and your own nick</td></tr>
+            <tr><td><code>$1</code> / <code>$2-</code> / <code>$0</code></td><td>Token 1, tokens 2 to end, and total word count</td></tr>
+            <tr><td><code>$+(a, b, c)</code></td><td>Concatenate strings with zero spaces</td></tr>
+            <tr><td><code>$calc(x)</code> / <code>$rand(1,6)</code></td><td>Math evaluator &amp; random integer generator</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">2. Aliases &amp; Control Flow (<code>while</code>)</div>
+        <div class="card-body">
+<pre>alias scan_chan {
+  var %i = 1
+  while (%i &lt;= $nick($chan, 0)) {
+    echo -a #%i $+ : $nick($chan, %i)
+    inc %i
+  }
+}
+alias to_msf { return $int($calc($1 / 75)) $+ s }</pre>
+          <div class="note">mSL uses <code>while (...) { ... }</code> for loops and <code>if / elseif / else</code> with <code>==</code>, <code>===</code> (case-sensitive), and <code>isin</code>.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- COLUMN 2 -->
+    <div>
+      <div class="card">
+        <div class="card-title">3. Remote Events &amp; Mascot Bot Hooks</div>
+        <div class="card-body">
+<pre>; Channel Mascot Bot (e.g. Fox/Owl Watcher)
+on *:TEXT:!status:#: {
+  msg $chan [OWL-BOT] Uptime: $uptime(mirc, 1)
+}
+on *:JOIN:#: {
+  if ($nick != $me) notice $nick Welcome to $chan $+ !
+}
+; Background Timer (runs every 60s)
+.timerpulse 0 60 echo -s Heartbeat at $time</pre>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">4. RAM Hash Tables &amp; <code>@Window</code> Graphics</div>
+        <div class="card-body">
+          <table>
+            <tr><td><code>hmake tbl 100</code></td><td>Create fast in-memory RAM hash table</td></tr>
+            <tr><td><code>hadd tbl key val</code></td><td>Store entry (<code>$hget(tbl, key)</code> reads; <code>hsave</code> persists)</td></tr>
+            <tr><td><code>window -p @viz</code></td><td>Open picture window canvas for 2D pixel drawing</td></tr>
+            <tr><td><code>drawline</code> / <code>drawrect</code></td><td>Draw vector lines, boxes &amp; spectrum bars in <code>@viz</code></td></tr>
+            <tr><td><code>drawdot @viz 4 2 x y</code></td><td>Plot colored pixel dot (color 4, radius 2) at <code>x,y</code></td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- COLUMN 3 -->
+    <div>
+      <div class="card">
+        <div class="card-title">5. TCP &amp; UDP Socket Control</div>
+        <div class="card-body">
+<pre>; TCP Client Connection
+sockopen mytcp example.com 80
+on *:SOCKOPEN:mytcp: {
+  sockwrite -n $sockname GET / HTTP/1.0 $+ $crlf
+}
+on *:SOCKREAD:mytcp: {
+  sockread &amp;pkt
+  echo -a Received $bvar(&amp;pkt, 0) bytes!
+}
+; Stateless UDP Packet Send
+sockudp -k myudp 127.0.0.1 9000 &amp;pkt</pre>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">6. Binary Packet Blobs (<code>&amp;binvar</code>)</div>
+        <div class="card-body">
+          <table>
+            <tr><td><code>bset &amp;b 1 0 255 255</code></td><td>Write raw decimal bytes into binary variable <code>&amp;b</code></td></tr>
+            <tr><td><code>bset -t &amp;b 13 "DATA"</code></td><td>Write ASCII text string at byte offset 13</td></tr>
+            <tr><td><code>$bvar(&amp;b, 1, 12)</code></td><td>Read 12 raw byte values starting at byte 1</td></tr>
+            <tr><td><code>$bvar(&amp;b, 0)</code></td><td>Total byte length of binary packet blob</td></tr>
+            <tr><td><code>bread</code> / <code>bwrite</code></td><td>Read/write raw binary sectors directly to disk files</td></tr>
+          </table>
+          <div class="note"><strong>Binary Blob Power:</strong> Using <code>&amp;binvar</code> avoids mSL's line-length string limit, letting you craft exact 2,352-byte CD frames or custom UDP packets byte-for-byte.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    mIRC Scripting Language (mSL), @Window Graphics &amp; TCP/UDP Binary Sockets &mdash; Powered by Google A.I.
+  </div>
+</div>
+</body>
+</html>
