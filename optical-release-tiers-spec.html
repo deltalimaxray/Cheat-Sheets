@@ -167,9 +167,92 @@
     .container { border: none; box-shadow: none; padding: 0; max-width: 100%; }
     .preset-btn { display: none; }
   }
+   .fyc-wrapper {
+    max-width: 1280px;
+    margin: 0 auto;
+    border: 2px solid #0284c7;
+    border-radius: 10px;
+    background: #f0f9ff;
+    padding: 10px;
+  }
+  .fyc-ribbon {
+    background: linear-gradient(90deg, #0f172a 0%, #1e3a8a 100%);
+    color: #ffffff;
+    padding: 10px 16px;
+    border-radius: 6px;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .fyc-badge {
+    background: #38bdf8;
+    color: #0f172a;
+    font-weight: 800;
+    font-size: 11px;
+    padding: 3px 8px;
+    border-radius: 4px;
+    text-transform: uppercase;
+    cursor: help;
+  }
+  .fyc-pill {
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(56, 189, 248, 0.5);
+    color: #e0f2fe;
+    font-size: 11px;
+    padding: 4px 10px;
+    border-radius: 4px;
+    cursor: help;
+  }
+  .fyc-tip {
+    background: #0f172a;
+    border: 1px solid #38bdf8;
+    color: #f8fafc;
+    padding: 10px 12px;
+    border-radius: 6px;
+    font-size: 11.5px;
+    line-height: 1.4;
+    max-width: 340px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+    z-index: 1000;
+  }
+  .fyc-tip .tip-title {
+    color: #38bdf8;
+    font-weight: 700;
+    margin-bottom: 4px;
+    text-transform: uppercase;
+    font-size: 11px;
+  }
 </style>
 </head>
 <body>
+ <div class="fyc-wrapper" id="fycWrapper">
+  <div class="fyc-ribbon">
+    <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+      <span class="fyc-badge fyc-tip-trigger"
+            title="FOR YOUR CONSIDERATION &mdash; CONCEPT PROPOSAL"
+            rel="Hellraizer Int. &bull; Future Musix Album &amp; Broadcast TV Single-Disc Presentation (Prepared for Network &amp; Label Review: CBS / SEGA / Digital Distribution)">
+        For Your Consideration
+      </span>
+      <strong style="font-size:13.5px; letter-spacing:0.3px;">
+        Hellraizer Int. &mdash; Future Musix Album &amp; Single-Episode Optical Concept
+      </strong>
+    </div>
+    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+      <span class="fyc-pill fyc-tip-trigger"
+            title="DISTANT SINGLE-ORDER MAIL MODEL"
+            rel="Single TV episodes or album previews ordered online for distant postal delivery at-cost + return mailer. Eliminates digital file leaks by shipping physical optical media directly to the viewer.">
+        Single-Watch Mail Order (Hover)
+      </span>
+      <span class="fyc-pill fyc-tip-trigger"
+            title="END-OF-PLAY WIPE &amp; RECYCLE MECHANISM"
+            rel="Single-watch expiry via air-oxidizing dye layer (EZ-D / Flexplay style) or rewritable CD-RW/DVD-RW full-disc erase &amp; overburn lock upon return to the recycling center.">
+        Self-Expiring / Overburn Wipe &amp; Recycle (Hover)
+      </span>
+    </div>
+  </div>
 <div class="container">
   <div class="header">
     <h1>OPTICAL MEDIA RELEASE TIER SPECIFICATION (CD-99 / DVD / RETAIL BD)</h1>
@@ -388,6 +471,25 @@ title=Act II - Main Feature</pre>
     window.addEvent('domready', init);
   } else {
     document.addEventListener('DOMContentLoaded', init);
+  }
+})();
+</script>
+  </div> <!-- Closes .fyc-wrapper around your untouched original page -->
+<script>
+(function() {
+  const initFycTips = () => {
+    if (window.MooTools && window.Tips) {
+      new Tips($$('.fyc-tip-trigger'), {
+        showDelay: 50,
+        hideDelay: 120,
+        className: 'fyc-tip',
+        offset: { x: 10, y: 14 },
+        fixed: false
+      });
+    }
+  };
+  if (window.MooTools) {
+    window.addEvent('domready', initFycTips);
   }
 })();
 </script>
