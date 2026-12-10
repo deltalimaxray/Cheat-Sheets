@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>IEEE 1394a FireWire 400 Hardware Standards Sheet</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 12.5px;
+    line-height: 1.38;
+    color: #1e293b;
+    background-color: #f8fafc;
+    margin: 0;
+    padding: 18px;
+  }
+  .container {
+    max-width: 1260px;
+    margin: 0 auto;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 18px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+  }
+  .header {
+    background-color: #0f172a;
+    color: #ffffff;
+    padding: 12px 18px;
+    border-radius: 6px;
+    margin-bottom: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .header h1 { margin: 0; font-size: 18px; letter-spacing: 0.4px; }
+  .header span { font-size: 11.5px; color: #94a3b8; }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+  }
+  @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+  .card {
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    overflow: hidden;
+    background: #ffffff;
+    margin-bottom: 14px;
+  }
+  .card-title {
+    background-color: #f1f5f9;
+    color: #0f172a;
+    font-weight: 700;
+    font-size: 11.5px;
+    padding: 7px 10px;
+    border-bottom: 1px solid #e2e8f0;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+  }
+  .card-body { padding: 8px 10px; }
+  table { width: 100%; border-collapse: collapse; margin-bottom: 4px; }
+  td { padding: 3.5px 4px; border-bottom: 1px solid #f1f5f9; vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  code {
+    font-family: "Courier New", Courier, monospace;
+    background-color: #fef2f2;
+    color: #b91c1c;
+    padding: 1px 4px;
+    border-radius: 3px;
+    font-size: 11.5px;
+    font-weight: 600;
+  }
+  .diagram-box {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    padding: 8px;
+    text-align: center;
+    margin-bottom: 6px;
+  }
+  .note { font-size: 11px; color: #64748b; margin-top: 5px; }
+  .footer {
+    margin-top: 6px;
+    padding-top: 10px;
+    border-top: 1px solid #e2e8f0;
+    text-align: center;
+    font-size: 11.5px;
+    color: #475569;
+  }
+  @media print {
+    @page { size: landscape; margin: 8mm; }
+    body { background: #fff; padding: 0; }
+    .container { border: none; box-shadow: none; padding: 0; max-width: 100%; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <h1>IEEE 1394 / 1394A FIREWIRE 400 STANDARDS SHEET</h1>
+    <span>6-Pin Powered &amp; 4-Pin i.LINK Pinouts, Data-Strobe Signaling &amp; Bus Specs</span>
+  </div>
+
+  <div class="grid">
+    <div>
+      <div class="card">
+        <div class="card-title">1. IEEE 1394 &amp; 1394a Speed Tiers</div>
+        <div class="card-body">
+          <table>
+            <tr><td><strong>S100</strong></td><td>98.304 Mbps nominal data rate (100 Mbps class)</td></tr>
+            <tr><td><strong>S200</strong></td><td>196.608 Mbps nominal data rate (200 Mbps class)</td></tr>
+            <tr><td><strong>S400</strong></td><td>393.216 Mbps nominal data rate (400 Mbps class)</td></tr>
+            <tr><td><strong>IEEE 1394-1995</strong></td><td>Original standard introducing 6-pin powered connector</td></tr>
+            <tr><td><strong>IEEE 1394a-2000</strong></td><td>Added 4-pin unpowered port, faster arbitration &amp; suspend/resume</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">2. Bus Topology &amp; Power Delivery</div>
+        <div class="card-body">
+          <table>
+            <tr><td><strong>Peer-to-Peer</strong></td><td>Direct device-to-device transfers without host CPU polling</td></tr>
+            <tr><td><strong>Hardware DMA</strong></td><td>Direct Memory Access moves audio/video frames directly to RAM</td></tr>
+            <tr><td><strong>DC Bus Power</strong></td><td>8V to 30V unregulated DC, up to 1.5A (45W max per port)</td></tr>
+            <tr><td><strong>Max Devices</strong></td><td>Up to 63 peripherals per bus in a daisy-chain or tree topology</td></tr>
+            <tr><td><strong>Cable Length</strong></td><td>4.5 meters (14.8 ft) max per copper hop (up to 16 hops = 72m)</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="card">
+        <div class="card-title">3. 6-Pin Powered Connector Pinout</div>
+        <div class="card-body">
+          <div class="diagram-box">
+            <svg width="260" height="86" viewBox="0 0 260 86" xmlns="http://w3.org">
+              <path d="M 35 18 L 210 18 L 235 43 L 210 68 L 35 68 Z" fill="#e2e8f0" stroke="#0f172a" stroke-width="2.5"/>
+              <rect x="52" y="39" width="150" height="8" rx="2" fill="#94a3b8"/>
+              <rect x="68" y="29" width="22" height="7" fill="#b91c1c"/>
+              <rect x="115" y="29" width="22" height="7" fill="#0284c7"/>
+              <rect x="162" y="29" width="22" height="7" fill="#0284c7"/>
+              <rect x="68" y="50" width="22" height="7" fill="#0f172a"/>
+              <rect x="115" y="50" width="22" height="7" fill="#0d9488"/>
+              <rect x="162" y="50" width="22" height="7" fill="#0d9488"/>
+              <text x="79" y="13" font-size="10" font-family="monospace" text-anchor="middle" fill="#b91c1c" font-weight="bold">2:VG</text>
+              <text x="126" y="13" font-size="10" font-family="monospace" text-anchor="middle" fill="#0284c7" font-weight="bold">4:TPB+</text>
+              <text x="173" y="13" font-size="10" font-family="monospace" text-anchor="middle" fill="#0284c7" font-weight="bold">6:TPA+</text>
+              <text x="79" y="81" font-size="10" font-family="monospace" text-anchor="middle" fill="#0f172a" font-weight="bold">1:VP</text>
+              <text x="126" y="81" font-size="10" font-family="monospace" text-anchor="middle" fill="#0d9488" font-weight="bold">3:TPB-</text>
+              <text x="173" y="81" font-size="10" font-family="monospace" text-anchor="middle" fill="#0d9488" font-weight="bold">5:TPA-</text>
+            </svg>
+          </div>
+          <table>
+            <tr><td><code>Pin 1 (VP)</code></td><td>Power Voltage (+8V to +30V DC)</td></tr>
+            <tr><td><code>Pin 2 (VG)</code></td><td>Power Ground / Return</td></tr>
+            <tr><td><code>Pin 3 (TPB-)</code></td><td>Twisted-Pair B Negative (Data / Strobe)</td></tr>
+            <tr><td><code>Pin 4 (TPB+)</code></td><td>Twisted-Pair B Positive (Data / Strobe)</td></tr>
+            <tr><td><code>Pin 5 (TPA-)</code></td><td>Twisted-Pair A Negative (Strobe / Data)</td></tr>
+            <tr><td><code>Pin 6 (TPA+)</code></td><td>Twisted-Pair A Positive (Strobe / Data)</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="card">
+        <div class="card-title">4. 4-Pin Unpowered (Sony i.LINK / DV)</div>
+        <div class="card-body">
+          <table>
+            <tr><td><code>Pin 1</code></td><td>Matches 6-Pin <code>TPB-</code> (Twisted-Pair B-)</td></tr>
+            <tr><td><code>Pin 2</code></td><td>Matches 6-Pin <code>TPB+</code> (Twisted-Pair B+)</td></tr>
+            <tr><td><code>Pin 3</code></td><td>Matches 6-Pin <code>TPA-</code> (Twisted-Pair A-)</td></tr>
+            <tr><td><code>Pin 4</code></td><td>Matches 6-Pin <code>TPA+</code> (Twisted-Pair A+)</td></tr>
+          </table>
+          <div class="note">Used on MiniDV camcorders and compact laptops; omits VP/VG power lines.</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">5. Data-Strobe (DS) Signaling &amp; Modes</div>
+        <div class="card-body">
+          <table>
+            <tr><td><strong>DS Encoding</strong></td><td>Strobe line toggles whenever Data stays constant; XORing <code>Data ^ Strobe</code> recovers the exact clock every cycle</td></tr>
+            <tr><td><strong>Isochronous</strong></td><td>8,000 cycles/sec (125 &mu;s frame) guaranteed real-time bandwidth</td></tr>
+            <tr><td><strong>Asynchronous</strong></td><td>Acknowledged packet delivery for storage &amp; Target Disk Mode</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    IEEE 1394 / 1394a FireWire 400 Hardware Standards Reference &mdash; Standalone Offline Sheet
+  </div>
+</div>
+</body>
+</html>
