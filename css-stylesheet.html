@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>CSS3 Standard Rules &amp; Layout Cheat Sheet</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 13px;
+    line-height: 1.4;
+    color: #1e293b;
+    background-color: #f8fafc;
+    margin: 0;
+    padding: 20px;
+  }
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+  }
+  .header {
+    background-color: #0f172a;
+    color: #ffffff;
+    padding: 14px 20px;
+    border-radius: 6px;
+    margin-bottom: 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .header h1 { margin: 0; font-size: 20px; letter-spacing: 0.5px; }
+  .header span { font-size: 12px; color: #94a3b8; }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+  @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+  .card {
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    overflow: hidden;
+    background: #ffffff;
+    margin-bottom: 16px;
+  }
+  .card-title {
+    background-color: #f1f5f9;
+    color: #0f172a;
+    font-weight: 700;
+    font-size: 12px;
+    padding: 8px 12px;
+    border-bottom: 1px solid #e2e8f0;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .card-body { padding: 10px 12px; }
+  table { width: 100%; border-collapse: collapse; margin-bottom: 6px; }
+  td { padding: 4px 4px; border-bottom: 1px solid #f1f5f9; vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  code {
+    font-family: "Courier New", Courier, monospace;
+    background-color: #fef2f2;
+    color: #b91c1c;
+    padding: 1px 4px;
+    border-radius: 3px;
+    font-size: 12px;
+  }
+  pre {
+    font-family: "Courier New", Courier, monospace;
+    background-color: #0f172a;
+    color: #f8fafc;
+    padding: 10px;
+    border-radius: 5px;
+    font-size: 11.5px;
+    line-height: 1.35;
+    margin: 6px 0 0 0;
+    overflow-x: auto;
+  }
+  .note { font-size: 11.5px; color: #64748b; margin-top: 6px; }
+  .footer {
+    margin-top: 8px;
+    padding-top: 12px;
+    border-top: 1px solid #e2e8f0;
+    text-align: center;
+    font-size: 12px;
+    color: #475569;
+  }
+  .footer a {
+    color: #0284c7;
+    text-decoration: none;
+    font-weight: 600;
+  }
+  .footer a:hover { text-decoration: underline; }
+  @media print {
+    @page { size: landscape; margin: 10mm; }
+    body { background: #fff; padding: 0; }
+    .container { border: none; box-shadow: none; padding: 0; max-width: 100%; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <h1>CSS3 STANDARD RULES &amp; LAYOUT CHEAT SHEET</h1>
+    <span>Quick Wall-Reference for Web &amp; Game Workspace</span>
+  </div>
+
+  <div class="grid">
+    <!-- COLUMN 1 -->
+    <div>
+      <div class="card">
+        <div class="card-title">1. Selectors &amp; Specificity</div>
+        <div class="card-body">
+          <table>
+            <tr><td><code>* { ... }</code></td><td>Universal selector (all elements)</td></tr>
+            <tr><td><code>div { ... }</code></td><td>Element / tag selector</td></tr>
+            <tr><td><code>.btn { ... }</code></td><td>Class selector (reusable)</td></tr>
+            <tr><td><code>#game { ... }</code></td><td>Unique ID selector (highest weight)</td></tr>
+            <tr><td><code>div p { ... }</code></td><td>Descendant (<code>p</code> inside <code>div</code>)</td></tr>
+            <tr><td><code>div &gt; p { ... }</code></td><td>Direct child only</td></tr>
+            <tr><td><code>a:hover</code> / <code>:active</code></td><td>Mouse hover &amp; click states</td></tr>
+            <tr><td><code>/* comment */</code></td><td>CSS comment syntax</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">2. Box Model &amp; Sizing</div>
+        <div class="card-body">
+          <table>
+            <tr><td><code>box-sizing: border-box;</code></td><td>Include padding/border in width</td></tr>
+            <tr><td><code>width</code> / <code>height</code></td><td>Element dimensions (<code>px</code>, <code>%</code>, <code>vw</code>, <code>vh</code>)</td></tr>
+            <tr><td><code>max-width: 800px;</code></td><td>Prevents stretching past limit</td></tr>
+            <tr><td><code>margin: 10px auto;</code></td><td>Outer spacing (<code>auto</code> centers block)</td></tr>
+            <tr><td><code>padding: 8px 16px;</code></td><td>Inner spacing (top/bottom, left/right)</td></tr>
+            <tr><td><code>border: 2px solid #000;</code></td><td>Width, style, and color</td></tr>
+            <tr><td><code>border-radius: 8px;</code></td><td>Rounded corners (<code>50%</code> = circle)</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">3. Colors &amp; Backgrounds</div>
+        <div class="card-body">
+          <table>
+            <tr><td><code>color: #1e293b;</code></td><td>Text foreground color</td></tr>
+            <tr><td><code>background-color: #000;</code></td><td>Solid background fill</td></tr>
+            <tr><td><code>rgba(0, 0, 0, 0.5)</code></td><td>Color with alpha transparency</td></tr>
+            <tr><td><code>background-image: url();</code></td><td>Set background sprite/texture</td></tr>
+            <tr><td><code>background-size: cover;</code></td><td>Scale image to fill container</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- COLUMN 2 -->
+    <div>
+      <div class="card">
+        <div class="card-title">4. Flexbox (1D Alignment)</div>
+        <div class="card-body">
+<pre>.center-screen {
+  display: flex;
+  flex-direction: column;
+  justify-content: center; /* main axis */
+  align-items: center;     /* cross axis */
+  gap: 12px;
+}</pre>
+          <div class="note">Use <code>justify-content: space-between;</code> for top HUD bars (score left, lives right).</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">5. CSS Grid (2D Layout)</div>
+        <div class="card-body">
+<pre>.grid-layout {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}</pre>
+          <div class="note"><code>1fr</code> = 1 equal fraction of available space.</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">6. Positioning &amp; Layering</div>
+        <div class="card-body">
+          <table>
+            <tr><td><code>position: relative;</code></td><td>Anchor point for child overlays</td></tr>
+            <tr><td><code>position: absolute;</code></td><td>Exact coordinates (<code>top</code>, <code>left</code>)</td></tr>
+            <tr><td><code>position: fixed;</code></td><td>Pinned to browser viewport</td></tr>
+            <tr><td><code>z-index: 10;</code></td><td>Stacking order (higher = in front)</td></tr>
+            <tr><td><code>overflow: hidden;</code></td><td>Clips content outside box bounds</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- COLUMN 3 -->
+    <div>
+      <div class="card">
+        <div class="card-title">7. Typography &amp; Text</div>
+        <div class="card-body">
+          <table>
+            <tr><td><code>font-family: sans-serif;</code></td><td>Typeface stack</td></tr>
+            <tr><td><code>font-size: 16px;</code></td><td>Text size (<code>px</code>, <code>rem</code>, <code>em</code>)</td></tr>
+            <tr><td><code>font-weight: 700;</code></td><td>Boldness (<code>400</code> normal, <code>700</code> bold)</td></tr>
+            <tr><td><code>text-align: center;</code></td><td><code>left</code>, <code>center</code>, <code>right</code> alignment</td></tr>
+            <tr><td><code>text-transform: uppercase;</code></td><td>Force all-caps text</td></tr>
+            <tr><td><code>letter-spacing: 1px;</code></td><td>Spacing between characters</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">8. Game UI, Effects &amp; Canvas</div>
+        <div class="card-body">
+          <table>
+            <tr><td><code>cursor: pointer;</code></td><td>Hand icon on clickable buttons</td></tr>
+            <tr><td><code>user-select: none;</code></td><td>Stops accidental text highlighting</td></tr>
+            <tr><td><code>image-rendering: pixelated;</code></td><td>Keeps retro pixel art crisp</td></tr>
+            <tr><td><code>box-shadow: 0 4px 12px #000;</code></td><td>Drop shadow / neon glow</td></tr>
+            <tr><td><code>transition: all 0.2s ease;</code></td><td>Smooth hover/state animation</td></tr>
+            <tr><td><code>transform: scale(1.05);</code></td><td>Zoom/rotate without shifting layout</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">9. Full-Screen Game Reset</div>
+        <div class="card-body">
+<pre>html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background: #000;
+  overflow: hidden;
+}</pre>
+          <div class="note">Prevents arrow keys from scrolling the page during gameplay.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    Classic External Reference: <a href="https://gosquared.com" target="_blank">https://gosquared.com</a> &mdash; GoSquared CSS Help Sheet
+  </div>
+</div>
+</body>
+</html
