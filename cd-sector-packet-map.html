@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Interactive 99-Minute CD Sector &amp; Subchannel Packet Map (MooTools 1.6.0)</title>
+<script src="mootools-more+core-1.6.0.js"></script>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 12.5px;
+    line-height: 1.38;
+    color: #1e293b;
+    background-color: #f8fafc;
+    margin: 0;
+    padding: 18px;
+  }
+  .container {
+    max-width: 1260px;
+    margin: 0 auto;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 18px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+  }
+  .header {
+    background-color: #0f172a;
+    color: #ffffff;
+    padding: 12px 18px;
+    border-radius: 6px;
+    margin-bottom: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .header h1 { margin: 0; font-size: 18px; letter-spacing: 0.4px; }
+  .header span { font-size: 11.5px; color: #94a3b8; }
+
+  /* Interactive Packet Visualizer Banner */
+  .visualizer-panel {
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    background: #f8fafc;
+    padding: 12px 14px;
+    margin-bottom: 14px;
+  }
+  .controls-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .btn-group { display: flex; gap: 6px; flex-wrap: wrap; }
+  .mode-btn {
+    background: #ffffff;
+    border: 1px solid #94a3b8;
+    color: #0f172a;
+    padding: 5px 12px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .mode-btn:hover { background: #e2e8f0; }
+  .mode-btn.active {
+    background: #0f172a;
+    color: #ffffff;
+    border-color: #0f172a;
+  }
+  .packet-bar {
+    display: flex;
+    width: 100%;
+    height: 44px;
+    border-radius: 5px;
+    overflow: hidden;
+    border: 1px solid #0f172a;
+    margin-bottom: 8px;
+  }
+  .seg {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: #ffffff;
+    font-family: "Courier New", Courier, monospace;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    overflow: hidden;
+    white-space: nowrap;
+    border-right: 1px solid rgba(255,255,255,0.25);
+    user-select: none;
+  }
+  .seg:last-child { border-right: none; }
+  .seg span.sub { font-size: 9.5px; font-weight: 400; opacity: 0.9; }
+  .inspector-readout {
+    background: #0f172a;
+    color: #f8fafc;
+    padding: 8px 12px;
+    border-radius: 5px;
+    font-family: "Courier New", Courier, monospace;
+    font-size: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .inspector-readout strong { color: #38bdf8; }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+  }
+  @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+  .card {
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    overflow: hidden;
+    background: #ffffff;
+    margin-bottom: 14px;
+  }
+  .card-title {
+    background-color: #f1f5f9;
+    color: #0f172a;
+    font-weight: 700;
+    font-size: 11.5px;
+    padding: 7px 10px;
+    border-bottom: 1px solid #e2e8f0;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+  }
+  .card-body { padding: 8px 10px; }
+  table { width: 100%; border-collapse: collapse; margin-bottom: 4px; }
+  td { padding: 3.5px 4px; border-bottom: 1px solid #f1f5f9; vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  code {
+    font-family: "Courier New", Courier, monospace;
+    background-color: #fef2f2;
+    color: #b91c1c;
+    padding: 1px 4px;
+    border-radius: 3px;
+    font-size: 11.5px;
+    font-weight: 600;
+  }
+  .calc-box {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    margin-bottom: 6px;
+    flex-wrap: wrap;
+  }
+  .calc-box input {
+    width: 105px;
+    padding: 4px 6px;
+    border: 1px solid #94a3b8;
+    border-radius: 4px;
+    font-family: "Courier New", Courier, monospace;
+    font-weight: 700;
+  }
+  .preset-btn {
+    background: #f1f5f9;
+    border: 1px solid #cbd5e1;
+    border-radius: 3px;
+    padding: 3px 6px;
+    font-size: 10.5px;
+    cursor: pointer;
+    font-family: "Courier New", Courier, monospace;
+  }
+  .preset-btn:hover { background: #e2e8f0; }
+  .note { font-size: 11px; color: #64748b; margin-top: 5px; }
+  .footer {
+    margin-top: 6px;
+    padding-top: 10px;
+    border-top: 1px solid #e2e8f0;
+    text-align: center;
+    font-size: 11.5px;
+    color: #475569;
+  }
+  /* MooTools Tips Floating Styling */
+  .mootools-tip {
+    background: #0f172a;
+    color: #ffffff;
+    padding: 7px 10px;
+    border-radius: 5px;
+    font-size: 11.5px;
+    max-width: 280px;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.25);
+    z-index: 999;
+  }
+  .mootools-tip .tip-title { font-weight: 700; color: #38bdf8; margin-bottom: 2px; }
+  @media print {
+    @page { size: landscape; margin: 8mm; }
+    body { background: #fff; padding: 0; }
+    .container { border: none; box-shadow: none; padding: 0; max-width: 100%; }
+    .btn-group, .preset-btn { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <h1>99-MINUTE CD SECTOR &amp; SUBCHANNEL PACKET MAP (NO XA)</h1>
+    <span>Interactive 2,352-Byte Frame Inspector &amp; 3,234-Byte EFM Channel Packet Structure (MooTools 1.6.0)</span>
+  </div>
+
+  <!-- INTERACTIVE PACKET INSPECTOR -->
+  <div class="visualizer-panel">
+    <div class="controls-row">
+      <div class="btn-group">
+        <button class="mode-btn active" data-mode="mode1">Yellow Book Mode 1 (2,048B Data)</button>
+        <button class="mode-btn" data-mode="mode2">Yellow Book Mode 2 (2,336B Raw &mdash; Non-XA)</button>
+        <button class="mode-btn" data-mode="audio">Red Book Audio CD-DA (2,352B PCM)</button>
+      </div>
+      <span style="font-size:11.5px; color:#475569;">Click or hover any packet segment below to inspect byte offsets:</span>
+    </div>
+
+    <div class="packet-bar" id="packetBar">
+      <div class="seg" id="segSync" style="width: 7%; background:#0f172a;" title="Sync Pattern (12 Bytes)" rel="Offset 0x000–0x00B: 00 FF FF FF FF FF FF FF FF FF FF 00">
+        SYNC<span class="sub">12 B</span>
+      </div>
+      <div class="seg" id="segHeader" style="width: 5%; background:#b91c1c;" title="MSF + Mode Header (4 Bytes)" rel="Offset 0x00C–0x00F: [Min BCD] [Sec BCD] [Frame BCD] [Mode 0x01/0x02]">
+        HDR<span class="sub">4 B</span>
+      </div>
+      <div class="seg" id="segData" style="width: 66%; background:#0d9488;" title="User Data Payload (2,048 Bytes)" rel="Offset 0x010–0x80F: 2,048 Bytes of Computer Sector Data (or 2,336B in Mode 2)">
+        USER PAYLOAD<span class="sub" id="dataSub">2,048 Bytes</span>
+      </div>
+      <div class="seg" id="segEcc" style="width: 14%; background:#64748b;" title="EDC + Zero + ECC (288 Bytes)" rel="Offset 0x810–0x92F: 4B EDC + 8B Zero + 172B P-Parity + 104B Q-Parity">
+        EDC/ECC<span class="sub">288 B</span>
+      </div>
+      <div class="seg" id="segSub" style="width: 8%; background:#7c3aed;" title="P–W Subchannels (98 Bytes)" rel="98 Control Bytes outside 2,352B frame (Q-Channel tracks MSF &amp; Track #)">
+        P&ndash;W<span class="sub">98 B</span>
+      </div>
+    </div>
+
+    <div class="inspector-readout" id="readout">
+      <span><strong>ACTIVE PACKET:</strong> Yellow Book Mode 1 (2,352 User Frame + 98B Subchannel = 2,450B)</span>
+      <span><strong>FRAME RATE:</strong> 75 Sectors/Sec (13.33 ms/sector)</span>
+    </div>
+  </div>
+
+  <div class="grid">
+    <!-- COLUMN 1 -->
+    <div>
+      <div class="card">
+        <div class="card-title">1. 16-Byte Sync &amp; Header Breakdown</div>
+        <div class="card-body">
+          <table>
+            <tr><td><code>0x000&ndash;0x00B</code></td><td><strong>12-Byte Sync:</strong> <code>00 FF FF FF FF FF FF FF FF FF FF 00</code></td></tr>
+            <tr><td><code>0x00C</code> <em>(Min)</em></td><td>BCD Minute byte (<code>0x00</code> to <code>0x98</code> for 99-min disc)</td></tr>
+            <tr><td><code>0x00D</code> <em>(Sec)</em></td><td>BCD Second byte (<code>0x00</code> to <code>0x59</code>)</td></tr>
+            <tr><td><code>0x00E</code> <em>(Frame)</em></td><td>BCD Sector Frame byte (<code>0x00</code> to <code>0x74</code>; 75 frames/sec)</td></tr>
+            <tr><td><code>0x00F</code> <em>(Mode)</em></td><td><code>0x00</code> = Zero/Null, <code>0x01</code> = Mode 1, <code>0x02</code> = Pure Mode 2</td></tr>
+          </table>
+          <div class="note">Red Book Audio (CD-DA) omits the 16-byte Sync/Header so all 2,352 bytes carry 588 stereo 16-bit PCM samples.</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">2. Mode 1 Error Detection &amp; Correction (288B)</div>
+        <div class="card-body">
+          <table>
+            <tr><td><code>0x810&ndash;0x813</code></td><td><strong>4B EDC:</strong> 32-bit Error Detection Code across bytes <code>0x000&ndash;0x80F</code></td></tr>
+            <tr><td><code>0x814&ndash;0x81B</code></td><td><strong>8B Zero:</strong> Reserved zero-padded spacer bytes (<code>0x00 &times; 8</code>)</td></tr>
+            <tr><td><code>0x81C&ndash;0x8C7</code></td><td><strong>172B P-Parity:</strong> Reed-Solomon Product Code (RSPC) column parity</td></tr>
+            <tr><td><code>0x8C8&ndash;0x92F</code></td><td><strong>104B Q-Parity:</strong> RSPC diagonal parity (omitted in Mode 2)</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+
+        <!-- COLUMN 2 -->
+    <div>
+      <div class="card">
+        <div class="card-title">3. 98-Byte Subchannel Packet (P &ndash; W)</div>
+        <div class="card-body">
+          <table>
+            <tr><td><strong>Frame Structure</strong></td><td>98 EFM frames per sector &times; 1 subcode byte = <strong>98 bytes/sector</strong> (8 bits labeled <code>P, Q, R, S, T, U, V, W</code>)</td></tr>
+            <tr><td><strong>P-Channel (Bit 7)</strong></td><td>Track pause / music flag (<code>0</code> = audio/data, <code>1</code> = 2-sec pre-gap)</td></tr>
+            <tr><td><strong>Q-Channel (Bit 6)</strong></td><td>98-bit packet carrying Track #, Index, Relative MSF, Absolute MSF &amp; 16-bit CRC (used for seeking &amp; Lead-In TOC)</td></tr>
+            <tr><td><strong>R&ndash;W (Bits 5&ndash;0)</strong></td><td>6 bits/frame (72 bytes/sector) for CD+G graphics or CD-Text</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">4. Physical Channel Frame Math (3,234 B)</div>
+        <div class="card-body">
+          <table>
+            <tr><td><strong>User Sector</strong></td><td><code>2,352 Bytes</code> (Audio PCM or Mode 1 / Mode 2 Data)</td></tr>
+            <tr><td><strong>CIRC C1 + C2</strong></td><td><code>+ 784 Bytes</code> hardware Reed-Solomon parity (8B/frame &times; 98)</td></tr>
+            <tr><td><strong>Subcode P&ndash;W</strong></td><td><code>+ 98 Bytes</code> control subchannel (1B/frame &times; 98)</td></tr>
+            <tr><td><strong>Total Raw Frame</strong></td><td><strong>3,234 Bytes/sector</strong> &times; 75 sectors/sec = 242,550 B/s before EFM (14-to-8) modulation</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- COLUMN 3 -->
+    <div>
+      <div class="card">
+        <div class="card-title">5. Live 99-Min LBA &harr; MSF Sector Calculator</div>
+        <div class="card-body">
+          <div class="calc-box">
+            <label for="lbaInput"><strong>LBA:</strong></label>
+            <input type="number" id="lbaInput" value="0" min="0" max="445499">
+            <button type="button" class="preset-btn" data-lba="0">00:00</button>
+            <button type="button" class="preset-btn" data-lba="94500">21m</button>
+            <button type="button" class="preset-btn" data-lba="333000">74m</button>
+            <button type="button" class="preset-btn" data-lba="360000">80m</button>
+            <button type="button" class="preset-btn" data-lba="445499">99m Max</button>
+          </div>
+          <table>
+            <tr><td><strong>MSF Address</strong></td><td><code id="outMsf">00:02:00</code> <em>(includes standard 2-sec / 150-frame Lead-In offset)</em></td></tr>
+            <tr><td><strong>Header Hex</strong></td><td><code id="outHex">00 02 00</code></td></tr>
+            <tr><td><strong>Mode 1 Offset</strong></td><td><code id="outM1">0 Bytes (0.00 MiB)</code></td></tr>
+            <tr><td><strong>Mode 2 Offset</strong></td><td><code id="outM2">0 Bytes (0.00 MiB)</code></td></tr>
+          </table>
+          <div class="note">Formula: <code>LBA = ((Min &times; 60) + Sec) &times; 75 + Frame &minus; 150</code>. Max 99-min disc = 445,500 sectors (LBA 0 to 445,499).</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">6. Disc Zones (99-Min Optical Layout)</div>
+        <div class="card-body">
+          <table>
+            <tr><td><strong>Lead-In (TOC)</strong></td><td>Inner ring (46&ndash;50 mm): Q-channel stores Table of Contents</td></tr>
+            <tr><td><strong>Program Area</strong></td><td>50&ndash;118 mm: up to 99 tracks &amp; 445,500 sectors (99 mins)</td></tr>
+            <tr><td><strong>Lead-Out</strong></td><td>Outer ring: Q-channel signals <code>Track 0xAA</code> end-of-disc</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    99-Minute CD Sector &amp; Subchannel Packet Map (Pure Red/Yellow Book &mdash; No XA) &mdash; Powered by MooTools 1.6.0
+  </div>
+</div>
+
+<script>
+(function() {
+  const modes = {
+    mode1: {
+      sync: '7%', header: '5%', data: '66%', ecc: '14%', sub: '8%',
+      dataText: '2,048 Bytes', dataColor: '#0d9488',
+      summary: 'Yellow Book Mode 1 (12B Sync + 4B Header + 2,048B User Data + 288B EDC/ECC + 98B Subchannel)'
+    },
+    mode2: {
+      sync: '7%', header: '5%', data: '80%', ecc: '0%', sub: '8%',
+      dataText: '2,336 Bytes', dataColor: '#d97706',
+      summary: 'Yellow Book Mode 2 Non-XA (12B Sync + 4B Header + 2,336B Raw Payload + 98B Subchannel)'
+    },
+    audio: {
+      sync: '0%', header: '0%', data: '92%', ecc: '0%', sub: '8%',
+      dataText: '2,352 Bytes PCM', dataColor: '#0284c7',
+      summary: 'Red Book Audio CD-DA (2,352B 16-bit 44.1kHz Stereo PCM + 98B Subchannel)'
+    }
+  };
+
+  function updateLba(val) {
+    let lba = Math.max(0, Math.min(445499, parseInt(val, 10) || 0));
+    const totalFrames = lba + 150;
+    const min = Math.floor(totalFrames / 4500);
+    const rem = totalFrames % 4500;
+    const sec = Math.floor(rem / 75);
+    const frm = rem % 75;
+    const pad = n => String(n).padStart(2, '0');
+    document.getElementById('outMsf').textContent = `${pad(min)}:${pad(sec)}:${pad(frm)}`;
+    document.getElementById('outHex').textContent = `${pad(min)} ${pad(sec)} ${pad(frm)}`;
+    const b1 = lba * 2048;
+    const b2 = lba * 2336;
+    document.getElementById('outM1').textContent = `${b1.toLocaleString()} B (${(b1 / 1048576).toFixed(2)} MiB)`;
+    document.getElementById('outM2').textContent = `${b2.toLocaleString()} B (${(b2 / 1048576).toFixed(2)} MiB)`;
+  }
+
+  function applyMode(key) {
+    const m = modes[key];
+    if (!m) return;
+    document.getElementById('dataSub').textContent = m.dataText;
+    document.getElementById('readout').innerHTML =
+      `<span><strong>ACTIVE PACKET:</strong> ${m.summary}</span><span><strong>FRAME RATE:</strong> 75 Sectors/Sec (13.33 ms/sector)</span>`;
+
+    if (window.MooTools && $('segData')) {
+      $('segSync').set('morph', { duration: 320 }).morph({ width: m.sync });
+      $('segHeader').set('morph', { duration: 320 }).morph({ width: m.header });
+      $('segData').set('morph', { duration: 320 }).morph({ width: m.data, 'background-color': m.dataColor });
+      $('segEcc').set('morph', { duration: 320 }).morph({ width: m.ecc });
+      $('segSub').set('morph', { duration: 320 }).morph({ width: m.sub });
+    } else {
+      document.getElementById('segSync').style.width = m.sync;
+      document.getElementById('segHeader').style.width = m.header;
+      document.getElementById('segData').style.width = m.data;
+      document.getElementById('segData').style.backgroundColor = m.dataColor;
+      document.getElementById('segEcc').style.width = m.ecc;
+      document.getElementById('segSub').style.width = m.sub;
+    }
+  }
+
+  const init = () => {
+    document.querySelectorAll('.mode-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        applyMode(btn.getAttribute('data-mode'));
+      });
+    });
+
+    document.querySelectorAll('.seg').forEach(seg => {
+      seg.addEventListener('click', () => {
+        document.getElementById('readout').innerHTML =
+          `<span><strong>${seg.getAttribute('title')}:</strong> ${seg.getAttribute('rel')}</span><span><strong>99-MIN MAX:</strong> 445,500 Sectors</span>`;
+      });
+    });
+
+    const lbaInput = document.getElementById('lbaInput');
+    lbaInput.addEventListener('input', () => updateLba(lbaInput.value));
+    document.querySelectorAll('.preset-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        lbaInput.value = btn.getAttribute('data-lba');
+        updateLba(lbaInput.value);
+      });
+    });
+
+    if (window.MooTools && window.Tips) {
+      new Tips($$('.seg'), { showDelay: 60, hideDelay: 100, className: 'mootools-tip' });
+    }
+  };
+
+  if (window.MooTools) {
+    window.addEvent('domready', init);
+  } else {
+    document.addEventListener('DOMContentLoaded', init);
+  }
+})();
+</script>
+</body>
+</html>
