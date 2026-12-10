@@ -240,7 +240,7 @@
   }
 
   const boot = () => {
-    const apiUrl = 'https://github.com' + OWNER + '/' + REPO + '/contents/';
+    const apiUrl = 'https://github.com/' + OWNER + '/' + REPO + '/contents/';
     const fallback = Object.keys(META).map(name => ({ name, type: 'file', size: 12288 }));
 
     if (window.MooTools && window.Request && Request.JSON) {
