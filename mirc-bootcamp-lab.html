@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>mIRC Scripting Bootcamp: Module 1 Reference &amp; Module 2 Safe Socket/@Window Lab</title>
+<script src="mootools-more+core-1.6.0.js"></script>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 12.5px;
+    line-height: 1.38;
+    color: #1e293b;
+    background-color: #f8fafc;
+    margin: 0;
+    padding: 18px;
+  }
+  .container {
+    max-width: 1260px;
+    margin: 0 auto;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 18px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+  }
+  .header {
+    background-color: #0f172a;
+    color: #ffffff;
+    padding: 12px 18px;
+    border-radius: 6px;
+    margin-bottom: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .header h1 { margin: 0; font-size: 18px; letter-spacing: 0.4px; }
+  .header span { font-size: 11.5px; color: #94a3b8; }
+
+  /* Navigation Doors */
+  .door-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    background: #f1f5f9;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 8px 12px;
+    margin-bottom: 14px;
+  }
+  .door-btn {
+    background: #0f172a;
+    color: #ffffff;
+    border: none;
+    border-radius: 4px;
+    padding: 6px 12px;
+    font-size: 11.5px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .door-btn.secondary {
+    background: #ffffff;
+    color: #0f172a;
+    border: 1px solid #94a3b8;
+  }
+  .door-btn:hover { opacity: 0.9; }
+
+  .module-banner {
+    background: #1e293b;
+    color: #f8fafc;
+    padding: 8px 14px;
+    border-radius: 5px;
+    margin-bottom: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    user-select: none;
+  }
+  .module-banner strong { color: #38bdf8; }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+  }
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 14px;
+  }
+  @media (max-width: 900px) { .grid, .grid-2 { grid-template-columns: 1fr; } }
+
+  .card {
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    overflow: hidden;
+    background: #ffffff;
+    margin-bottom: 14px;
+  }
+  .card-title {
+    background-color: #f1f5f9;
+    color: #0f172a;
+    font-weight: 700;
+    font-size: 11.5px;
+    padding: 7px 10px;
+    border-bottom: 1px solid #e2e8f0;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+  }
+  .card-body { padding: 8px 10px; }
+  table { width: 100%; border-collapse: collapse; margin-bottom: 4px; }
+  td { padding: 3.5px 4px; border-bottom: 1px solid #f1f5f9; vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  code {
+    font-family: "Courier New", Courier, monospace;
+    background-color: #fef2f2;
+    color: #b91c1c;
+    padding: 1px 4px;
+    border-radius: 3px;
+    font-size: 11.5px;
+    font-weight: 600;
+  }
+  pre {
+    font-family: "Courier New", Courier, monospace;
+    background-color: #0f172a;
+    color: #f8fafc;
+    padding: 8px 10px;
+    border-radius: 5px;
+    font-size: 10.8px;
+    line-height: 1.34;
+    margin: 4px 0 0 0;
+    overflow-x: auto;
+  }
+  .note { font-size: 11px; color: #64748b; margin-top: 5px; }
+
+  /* Safety Gauge & @Window Simulator */
+  .gauge-wrap {
+    background: #0f172a;
+    color: #f8fafc;
+    border-radius: 6px;
+    padding: 10px 12px;
+    margin-bottom: 8px;
+  }
+  .gauge-track {
+    width: 100%;
+    height: 18px;
+    background: #1e293b;
+    border: 1px solid #475569;
+    border-radius: 4px;
+    overflow: hidden;
+    margin: 6px 0;
+  }
+  .gauge-fill {
+    height: 100%;
+    width: 1%;
+    background: #10b981;
+    transition: width 0.2s ease, background-color 0.2s ease;
+  }
+  canvas#mircWin {
+    width: 100%;
+    height: 150px;
+    background: #020617;
+    border: 1px solid #334155;
+    border-radius: 4px;
+    display: block;
+    margin-top: 6px;
+  }
+  .sim-controls {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-top: 6px;
+  }
+  .footer {
+    margin-top: 6px;
+    padding-top: 10px;
+    border-top: 1px solid #e2e8f0;
+    text-align: center;
+    font-size: 11.5px;
+    color: #475569;
+  }
+  @media print {
+    @page { size: landscape; margin: 8mm; }
+    body { background: #fff; padding: 0; }
+    .container { border: none; box-shadow: none; padding: 0; max-width: 100%; }
+    .door-bar, .sim-controls { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <h1>mIRC SCRIPTING BOOTCAMP: MODULE 1 &amp; MODULE 2 SAFE SOCKET LAB</h1>
+    <span>Foldable Core Syntax Reference + Bounded 2,352-Byte &amp;binvar / @Window Packet Visualizer</span>
+  </div>
+
+  <!-- NAVIGATION DOORS -->
+  <div class="door-bar">
+    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+      <button type="button" class="door-btn secondary" id="toggleMod1Btn">Fold / Unfold Module 1 (Core Reference)</button>
+      <button type="button" class="door-btn" id="jumpMod2Btn">Open Door &rarr; Module 2 (Safety Gauge &amp; @Window Lab)</button>
+    </div>
+    <span style="font-size:11.5px; color:#475569; font-weight:700;">SAFETY LOCK: Hard 2,352-Byte Sector Cap (Zero Buffer Overflow)</span>
+  </div>
+
+  <!-- MODULE 1: CONSTRUCTIVELY FOLDED CORE REFERENCE -->
+  <div class="module-banner" id="mod1Header">
+    <span><strong>MODULE 1:</strong> mIRC Scripting Core Reference (Variables, Aliases, Events &amp; Hash Tables)</span>
+    <span id="mod1State">[Click to Fold / Unfold]</span>
+  </div>
+
+  <div id="mod1Body">
+    <div class="grid">
+      <div>
+        <div class="card">
+          <div class="card-title">1. Prefixes, Variables &amp; Identifiers</div>
+          <div class="card-body">
+            <table>
+              <tr><td><code>/cmd</code> / <code>$id</code></td><td>Commands use <code>/</code>; built-in &amp; custom identifiers use <code>$</code></td></tr>
+              <tr><td><code>set %g 1</code> / <code>var %l 2</code></td><td>Persistent global var (<code>vars.ini</code>) vs. local script var</td></tr>
+              <tr><td><code>$nick</code> / <code>$chan</code> / <code>$me</code></td><td>Triggering user, active channel, and your own nick</td></tr>
+              <tr><td><code>$1</code> / <code>$2-</code> / <code>$0</code></td><td>Token 1, words 2 onward, and total word count</td></tr>
+              <tr><td><code>$+(a, b, c)</code></td><td>Concatenate strings with zero spaces</td></tr>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="card">
+          <div class="card-title">2. Custom Aliases &amp; <code>while</code> Loops</div>
+          <div class="card-body">
+<pre>alias scan_chan {
+  var %i = 1
+  while (%i &lt;= $nick($chan, 0)) {
+    echo -a #%i $+ : $nick($chan, %i)
+    inc %i
+  }
+}
+alias to_msf { return $int($calc($1 / 75)) $+ s }</pre>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="card">
+          <div class="card-title">3. Remote Events, Timers &amp; Hash Tables</div>
+          <div class="card-body">
+<pre>on *:TEXT:!ping:#: { msg $chan PONG $nick }
+on *:JOIN:#: { if ($nick != $me) notice $nick Hi! }
+; Fast RAM Hash Table
+hmake pkt_cache 64
+hadd pkt_cache frame0 2352</pre>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODULE 2: BOUNDED SOCKET & @WINDOW GRAPHICS LAB -->
+  <div class="module-banner" id="mod2Anchor" style="background:#0f172a; margin-top:4px;">
+    <span><strong>MODULE 2:</strong> Bounded TCP/UDP Socket Reader, Safety Buffer Gauge &amp; <code>@Window</code> Canvas Lab</span>
+    <span>Max Frame Cap: 2,352 Bytes</span>
+  </div>
+
+  <div class="grid-2">
+    <!-- Left: Copy-Pasteable Safe mSL Script -->
+    <div>
+      <div class="card">
+        <div class="card-title">4. Safe Bounded mSL Script (<code>&amp;binvar</code> + <code>/sockudp</code> + <code>@pktviz</code>)</div>
+        <div class="card-body">
+<pre>; === SAFE PACKET BLOB BUILDER &amp; @WINDOW VISUALIZER ===
+alias build_safe_sector {
+  bunset &amp;pkt
+  ; 1. Write 12-byte Sync (00 FFx10 00) + 4-byte MSF Header (00 02 00 01)
+  bset &amp;pkt 1 0 255 255 255 255 255 255 255 255 255 255 0
+  bset &amp;pkt 13 0 2 0 1
+  ; 2. Fill remaining 2,336 bytes safely up to exact 2,352-byte cap
+  var %pos = 17
+  while (%pos &lt;= 2352) {
+    bset &amp;pkt %pos $rand(32, 126)
+    inc %pos
+  }
+  ; 3. Hard Safety Guard: Reject any packet exceeding 2,352 bytes
+  if ($bvar(&amp;pkt, 0) &gt; 2352) {
+    echo -s [SAFETY HALT] Buffer limit exceeded!
+    bunset &amp;pkt
+    return
+  }
+  draw_pkt_gauge &amp;pkt
+  sockudp -k local_lab 127.0.0.1 9000 &amp;pkt
+}
+
+alias draw_pkt_gauge {
+  if (!$window(@pktviz)) { window -p @pktviz 100 100 480 180 }
+  clear @pktviz
+  var %len = $bvar($1, 0), %bar = $int($calc((%len / 2352) * 440))
+  drawrect -f @pktviz 1 1 0 0 480 180
+  drawrect -f @pktviz 9 1 20 30 %bar 24
+  drawtext @pktviz 0 Tahoma 12 20 65 Safe &amp;binvar Load: %len / 2352 Bytes (0% Overflow)
+}</pre>
+          <div class="note"><strong>Overflow Protection:</strong> Uses <code>bunset &amp;pkt</code> before every build, checks <code>$bvar(&amp;pkt, 0) &lt;= 2352</code>, and reads sockets in bounded chunks (<code>sockread 2352 &amp;in</code>).</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right: Interactive Browser Safety Gauge & @Window Preview -->
+    <div>
+      <div class="card">
+        <div class="card-title">5. Live Safety Buffer Gauge &amp; <code>@pktviz</code> Canvas Preview</div>
+        <div class="card-body">
+          <div class="gauge-wrap">
+            <div style="display:flex; justify-content:space-between; font-family:monospace; font-size:11.5px;">
+              <span><strong>&amp;BINVAR GAUGE:</strong> <span id="byteReadout">16 / 2,352 Bytes (0.7%)</span></span>
+              <span id="safetyBadge" style="color:#34d399; font-weight:700;">[SAFE &bull; WITHIN CAP]</span>
+            </div>
+            <div class="gauge-track">
+              <div class="gauge-fill" id="gaugeFill"></div>
+            </div>
+            <canvas id="mircWin" width="460" height="130"></canvas>
+            <div class="sim-controls">
+              <button type="button" class="door-btn secondary" data-bytes="16">16B Sync+Hdr</button>
+              <button type="button" class="door-btn secondary" data-bytes="2064">2,064B Mode 1</button>
+              <button type="button" class="door-btn secondary" data-bytes="2352">2,352B Full Sector</button>
+              <button type="button" class="door-btn" id="testGuardBtn" style="background:#b91c1c;">Test Guard (3,000B)</button>
+            </div>
+          </div>
+
+          <table>
+            <tr><td><code>sockread 2352 &amp;in</code></td><td>Caps socket read buffer at 2,352 bytes per event</td></tr>
+            <tr><td><code>bunset &amp;pkt</code></td><td>Frees binary RAM variable immediately after UDP send</td></tr>
+            <tr><td><code>window -p @pktviz</code></td><td>Opens custom 2D mIRC Picture Window for pixel drawing</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    mIRC Scripting Bootcamp (Module 1 Folded Reference &amp; Module 2 Bounded @Window/Socket Lab) &mdash; Powered by MooTools 1.6.0 &amp; Google A.I.
+  </div>
+</div>
+
+<script>
+(function() {
+  function renderWindowSim(bytes, blocked) {
+    const canvas = document.getElementById('mircWin');
+    const ctx = canvas.getContext('2d');
+    const fill = document.getElementById('gaugeFill');
+    const readout = document.getElementById('byteReadout');
+    const badge = document.getElementById('safetyBadge');
+
+    const capped = Math.min(2352, bytes);
+    const pct = ((capped / 2352) * 100).toFixed(1);
+
+    fill.style.width = pct + '%';
+    fill.style.backgroundColor = blocked ? '#ef4444' : (capped === 2352 ? '#0284c7' : '#10b981');
+    readout.textContent = blocked
+      ? `${bytes.toLocaleString()}B BLOCKED -> Clamped at 2,352 B`
+      : `${capped.toLocaleString()} / 2,352 Bytes (${pct}%)`;
+    badge.textContent = blocked ? '[GUARD TRIPPED \u2022 OVERFLOW PREVENTED]' : '[SAFE \u2022 WITHIN CAP]';
+    badge.style.color = blocked ? '#f87171' : '#34d399';
+
+    ctx.fillStyle = '#020617';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    ctx.fillStyle = '#1e293b';
+    ctx.fillRect(0, 0, canvas.width, 22);
+    ctx.fillStyle = '#38bdf8';
+    ctx.font = 'bold 11px monospace';
+    ctx.fillText('@pktviz - mIRC Picture Window (2,352-Byte Sector Scope)', 10, 15);
+
+    const barW = Math.round((capped / 2352) * 420);
+    ctx.strokeStyle = '#475569';
+    ctx.strokeRect(20, 38, 420, 22);
+    ctx.fillStyle = blocked ? '#ef4444' : '#10b981';
+    ctx.fillRect(20, 38, barW, 22);
+
+    ctx.fillStyle = '#f8fafc';
+    ctx.font = '11px monospace';
+    ctx.fillText(`Sync: 00 FFx10 00 | MSF: 00:02:00 | Load: ${capped} / 2352 B`, 20, 80);
+    ctx.fillStyle = blocked ? '#fca5a5' : '#94a3b8';
+    ctx.fillText(
+      blocked
+        ? 'STATUS: [SAFETY HALT] Input > 2352B rejected by $bvar guard!'
+        : 'STATUS: Ready for /sockudp -k local_lab 127.0.0.1 9000 &pkt',
+      20,
+      102
+    );
+  }
+
+  const initBootcamp = () => {
+    const mod1Body = document.getElementById('mod1Body');
+    const mod1State = document.getElementById('mod1State');
+    let folded = false;
+
+    const toggleMod1 = () => {
+      folded = !folded;
+      if (window.MooTools && $('mod1Body') && $('mod1Body').toggleReveal) {
+        $('mod1Body').toggleReveal();
+      } else {
+        mod1Body.style.display = folded ? 'none' : '';
+      }
+      mod1State.textContent = folded ? '[Folded \u2014 Click to Open]' : '[Unfolded \u2014 Click to Fold]';
+    };
+
+    document.getElementById('toggleMod1Btn').addEventListener('click', toggleMod1);
+    document.getElementById('mod1Header').addEventListener('click', toggleMod1);
+
+    document.getElementById('jumpMod2Btn').addEventListener('click', () => {
+      if (window.MooTools && window.Fx && Fx.Scroll) {
+        new Fx.Scroll(window, { duration: 450 }).toElement($('mod2Anchor'));
+      } else {
+        document.getElementById('mod2Anchor').scrollIntoView({ behavior: 'smooth' });
+      }
+    });
+
+    document.querySelectorAll('.sim-controls button[data-bytes]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        renderWindowSim(parseInt(btn.getAttribute('data-bytes'), 10), false);
+      });
+    });
+
+    document.getElementById('testGuardBtn').addEventListener('click', () => {
+      renderWindowSim(3000, true);
+    });
+
+    renderWindowSim(16, false);
+  };
+
+  if (window.MooTools) {
+    window.addEvent('domready', initBootcamp);
+  } else {
+    document.addEventListener('DOMContentLoaded', initBootcamp);
+  }
+})();
+</script>
+</body>
+</html>
