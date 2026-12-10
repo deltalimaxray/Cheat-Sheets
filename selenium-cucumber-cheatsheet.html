@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Selenium WebDriver &amp; Cucumber (BDD Testing) Reference Sheet</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 12.5px;
+    line-height: 1.38;
+    color: #1e293b;
+    background-color: #f8fafc;
+    margin: 0;
+    padding: 18px;
+  }
+  .container {
+    max-width: 1260px;
+    margin: 0 auto;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 18px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+  }
+  .header {
+    background-color: #0f172a;
+    color: #ffffff;
+    padding: 12px 18px;
+    border-radius: 6px;
+    margin-bottom: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .header h1 { margin: 0; font-size: 18px; letter-spacing: 0.4px; }
+  .header span { font-size: 11.5px; color: #94a3b8; }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+  }
+  @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+  .card {
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    overflow: hidden;
+    background: #ffffff;
+    margin-bottom: 14px;
+  }
+  .card-title {
+    background-color: #f1f5f9;
+    color: #0f172a;
+    font-weight: 700;
+    font-size: 11.5px;
+    padding: 7px 10px;
+    border-bottom: 1px solid #e2e8f0;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+  }
+  .card-body { padding: 8px 10px; }
+  table { width: 100%; border-collapse: collapse; margin-bottom: 4px; }
+  td { padding: 3.5px 4px; border-bottom: 1px solid #f1f5f9; vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  code {
+    font-family: "Courier New", Courier, monospace;
+    background-color: #fef2f2;
+    color: #b91c1c;
+    padding: 1px 4px;
+    border-radius: 3px;
+    font-size: 11.5px;
+    font-weight: 600;
+  }
+  pre {
+    font-family: "Courier New", Courier, monospace;
+    background-color: #0f172a;
+    color: #f8fafc;
+    padding: 7px 9px;
+    border-radius: 5px;
+    font-size: 10.8px;
+    line-height: 1.32;
+    margin: 4px 0 0 0;
+    overflow-x: auto;
+  }
+  .note { font-size: 11px; color: #64748b; margin-top: 5px; }
+  .footer {
+    margin-top: 6px;
+    padding-top: 10px;
+    border-top: 1px solid #e2e8f0;
+    text-align: center;
+    font-size: 11.5px;
+    color: #475569;
+  }
+  @media print {
+    @page { size: landscape; margin: 8mm; }
+    body { background: #fff; padding: 0; }
+    .container { border: none; box-shadow: none; padding: 0; max-width: 100%; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <h1>SELENIUM WEBDRIVER &amp; CUCUMBER (BDD) CHEAT SHEET</h1>
+    <span>Gherkin Feature Syntax, Step Definitions, Locators, Waits &amp; Page Object Model</span>
+  </div>
+
+  <div class="grid">
+    <!-- COLUMN 1: CUCUMBER / GHERKIN -->
+    <div>
+      <div class="card">
+        <div class="card-title">1. Cucumber Gherkin Feature File (<code>.feature</code>)</div>
+        <div class="card-body">
+<pre>@smoke @auth
+Feature: User Portal Login
+  Background:
+    Given the browser is open on "/login"
+
+  Scenario Outline: Valid &amp; invalid logins
+    When the user enters "&lt;user&gt;" and "&lt;pass&gt;"
+    And clicks the "Sign In" button
+    Then the page should display "&lt;result&gt;"
+
+    Examples:
+
+      | user  | pass   | result         |
+      | admin | secret | Welcome, Admin |
+      | guest | wrong  | Invalid login  |</pre>
+          <div class="note">Keywords: <code>Feature</code>, <code>Background</code>, <code>Scenario</code>, <code>Scenario Outline</code>, <code>Given</code>, <code>When</code>, <code>Then</code>, <code>And</code>, <code>But</code>.</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">2. Step Definitions, Hooks &amp; Runner</div>
+        <div class="card-body">
+<pre>@Given("the browser is open on {string}")
+public void openPage(String path) {
+  driver.get(BASE_URL + path);
+}
+
+@Before // Runs before each Scenario
+public void setup() { driver = new ChromeDriver(); }
+
+@After  // Runs after each Scenario
+public void tearDown() { driver.quit(); }</pre>
+          <div class="note">Use <code>@CucumberOptions(tags = "@smoke and not @wip", plugin = {"pretty", "html:target/report.html"})</code> to filter &amp; report runs.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- COLUMN 2: SELENIUM LOCATORS & ACTIONS -->
+    <div>
+      <div class="card">
+        <div class="card-title">3. Selenium WebDriver Element Locators</div>
+        <div class="card-body">
+          <table>
+            <tr><td><code>By.id("login-btn")</code></td><td>Fastest &amp; most reliable unique ID selector</td></tr>
+            <tr><td><code>By.name("username")</code></td><td>Matches HTML form <code>name</code> attribute</td></tr>
+            <tr><td><code>By.cssSelector("div.card &gt; a")</code></td><td>Fast CSS path (<code>#id</code>, <code>.class</code>, <code>[data-test='x']</code>)</td></tr>
+            <tr><td><code>By.xpath("//button[text()='Go']")</code></td><td>Traverse up/down DOM or match exact text</td></tr>
+            <tr><td><code>By.linkText("Sign Out")</code></td><td>Matches exact anchor <code>&lt;a&gt;</code> text (or <code>partialLinkText</code>)</td></tr>
+            <tr><td><code>By.tagName("input")</code></td><td>Matches HTML tag elements</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">4. Browser &amp; WebElement Actions</div>
+        <div class="card-body">
+          <table>
+            <tr><td><code>driver.get(url)</code></td><td>Navigate to URL &amp; wait for page load</td></tr>
+            <tr><td><code>el.sendKeys("text")</code></td><td>Type text into input field (<code>el.clear()</code> resets)</td></tr>
+            <tr><td><code>el.click()</code> / <code>el.submit()</code></td><td>Click element or submit parent form</td></tr>
+            <tr><td><code>el.getText()</code> / <code>getAttribute("href")</code></td><td>Read visible text or HTML attribute value</td></tr>
+            <tr><td><code>el.isDisplayed()</code> / <code>isEnabled()</code></td><td>Boolean visibility &amp; interactive state checks</td></tr>
+            <tr><td><code>new Select(el).selectByValue("2")</code></td><td>Control HTML <code>&lt;select&gt;</code> dropdown menus</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- COLUMN 3: WAITS, FRAMES & POM -->
+    <div>
+      <div class="card">
+        <div class="card-title">5. Synchronization &amp; Explicit Waits</div>
+        <div class="card-body">
+<pre>WebDriverWait wait = new WebDriverWait(
+  driver, Duration.ofSeconds(10)
+);
+WebElement btn = wait.until(
+  ExpectedConditions.elementToBeClickable(
+    By.cssSelector("[data-test='submit']")
+  )
+);
+btn.click();</pre>
+          <div class="note">Avoid <code>Thread.sleep()</code>. Pair Explicit Waits with <code>visibilityOfElementLocated</code> or <code>urlContains</code>.</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">6. Alerts, Windows, JS &amp; POM Pattern</div>
+        <div class="card-body">
+          <table>
+            <tr><td><code>driver.switchTo().alert().accept()</code></td><td>Accept/dismiss JS alert (<code>.getText()</code> reads)</td></tr>
+            <tr><td><code>driver.switchTo().frame("id")</code></td><td>Enter <code>&lt;iframe&gt;</code> (<code>defaultContent()</code> exits)</td></tr>
+            <tr><td><code>driver.switchTo().window(handle)</code></td><td>Switch browser tabs via <code>getWindowHandles()</code></td></tr>
+            <tr><td><code>((JavascriptExecutor)driver)</code></td><td>Run <code>.executeScript("arguments[0].click();", el)</code></td></tr>
+            <tr><td><code>((TakesScreenshot)driver)</code></td><td>Capture failure screenshot via <code>getScreenshotAs</code></td></tr>
+          </table>
+          <div class="note"><strong>Page Object Model (POM):</strong> Keep all <code>By</code> locators inside dedicated Page classes so Cucumber Step Definitions stay clean and readable.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    Selenium WebDriver &amp; Cucumber BDD Testing Reference &mdash; Powered by Google A.I. &amp; Standalone Offline Archive
+  </div>
+</div>
+</body>
+</html>
