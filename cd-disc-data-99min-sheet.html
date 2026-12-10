@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Compact Disc (CD) Capacity, History &amp; Sector Structure (99-Min Standard)</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 12.5px;
+    line-height: 1.38;
+    color: #1e293b;
+    background-color: #f8fafc;
+    margin: 0;
+    padding: 18px;
+  }
+  .container {
+    max-width: 1260px;
+    margin: 0 auto;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 18px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+  }
+  .header {
+    background-color: #0f172a;
+    color: #ffffff;
+    padding: 12px 18px;
+    border-radius: 6px;
+    margin-bottom: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .header h1 { margin: 0; font-size: 18px; letter-spacing: 0.4px; }
+  .header span { font-size: 11.5px; color: #94a3b8; }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+  }
+  @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+  .card {
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    overflow: hidden;
+    background: #ffffff;
+    margin-bottom: 14px;
+  }
+  .card-title {
+    background-color: #f1f5f9;
+    color: #0f172a;
+    font-weight: 700;
+    font-size: 11.5px;
+    padding: 7px 10px;
+    border-bottom: 1px solid #e2e8f0;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+  }
+  .card-body { padding: 8px 10px; }
+  table { width: 100%; border-collapse: collapse; margin-bottom: 4px; }
+  th {
+    text-align: left;
+    font-size: 11px;
+    color: #475569;
+    border-bottom: 1px solid #cbd5e1;
+    padding: 3px 4px;
+  }
+  td { padding: 3.5px 4px; border-bottom: 1px solid #f1f5f9; vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  code {
+    font-family: "Courier New", Courier, monospace;
+    background-color: #fef2f2;
+    color: #b91c1c;
+    padding: 1px 4px;
+    border-radius: 3px;
+    font-size: 11.5px;
+    font-weight: 600;
+  }
+  .diagram-box {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    padding: 8px;
+    text-align: center;
+    margin-bottom: 6px;
+  }
+  .note { font-size: 11px; color: #64748b; margin-top: 5px; }
+  .footer {
+    margin-top: 6px;
+    padding-top: 10px;
+    border-top: 1px solid #e2e8f0;
+    text-align: center;
+    font-size: 11.5px;
+    color: #475569;
+  }
+  @media print {
+    @page { size: landscape; margin: 8mm; }
+    body { background: #fff; padding: 0; }
+    .container { border: none; box-shadow: none; padding: 0; max-width: 100%; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <h1>COMPACT DISC (CD) CAPACITY, HISTORY &amp; SECTOR FORMAT (99-MIN STANDARD)</h1>
+    <span>21-Min Mini/Wax Heritage &rarr; 99-Min Optical Geometry &amp; Pure Red/Yellow Book Sector Bytes</span>
+  </div>
+
+  <div class="grid">
+    <!-- COLUMN 1 -->
+    <div>
+      <div class="card">
+        <div class="card-title">1. Historical Arc: 21 Mins &rarr; 99 Mins</div>
+        <div class="card-body">
+          <table>
+            <tr><td><strong>Early Wax &amp; LP Side</strong></td><td>Edison wax cylinders (~2&ndash;4 min) &amp; 12&Prime; Vinyl LP sides (~21&ndash;22 min per side) set early album runtime expectations</td></tr>
+            <tr><td><strong>80mm Mini-CD (21 Min)</strong></td><td>8 cm optical single format: holds <strong>21 minutes</strong> of audio (94,500 sectors / ~185 MiB Mode 1 data)</td></tr>
+            <tr><td><strong>1979 Prototype (60 Min)</strong></td><td>Philips 115 mm "Audio Long Play" (ALP) prototype (~60 min) vs. Sony 30 cm optical disc</td></tr>
+            <tr><td><strong>1980 Red Book (74 Min)</strong></td><td>Joint Sony/Philips 120 mm standard: <strong>74:33</strong> (333,000 sectors), famously sized for Beethoven's 9th Symphony</td></tr>
+            <tr><td><strong>80-Min &amp; 90-Min</strong></td><td>Tightening track pitch from 1.6 &mu;m to 1.5 &mu;m &amp; linear velocity to 1.2 m/s unlocked 80 min &amp; 90 min media</td></tr>
+            <tr><td><strong>99-Min Standard</strong></td><td>Maximum extended 120 mm optical boundary: <strong>445,500 sectors</strong> (870.1 MiB Mode 1 data / 99 min audio)</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">2. Physical Optical Geometry (99-Min Spec)</div>
+        <div class="card-body">
+          <table>
+            <tr><td><strong>Disc Diameter</strong></td><td>120 mm outer diameter, 15 mm center spindle hole, 1.2 mm polycarbonate thickness</td></tr>
+            <tr><td><strong>Laser &amp; Pit Scale</strong></td><td>780 nm infrared laser reading spiral track of pits &amp; lands from inside-out</td></tr>
+            <tr><td><strong>Sector Rate</strong></td><td>Exactly <strong>75 sectors / second</strong> (1 sector = 1/75th sec = 1 MSF frame)</td></tr>
+            <tr><td><strong>99-Min MSF Address</strong></td><td><code>98:59:74</code> max Minutes:Seconds:Frames (445,500 total sectors)</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- COLUMN 2 -->
+    <div>
+      <div class="card">
+        <div class="card-title">3. Disc Capacity Comparison (21 &rarr; 99 Min)</div>
+        <div class="card-body">
+          <table>
+            <thead>
+              <tr>
+                <th>Format</th>
+                <th>Sectors</th>
+                <th>Audio (2,352B)</th>
+                <th>Mode 1 (2,048B)</th>
+                <th>Mode 2 (2,336B)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>21 Min</strong> <em>(80mm)</em></td>
+                <td><code>94,500</code></td>
+                <td>211.9 MiB</td>
+                <td>184.6 MiB</td>
+                <td>210.5 MiB</td>
+              </tr>
+              <tr>
+                <td><strong>63 Min</strong> <em>(Early)</em></td>
+                <td><code>283,500</code></td>
+                <td>635.9 MiB</td>
+                <td>553.7 MiB</td>
+                <td>631.6 MiB</td>
+              </tr>
+              <tr>
+                <td><strong>74 Min</strong> <em>(Red Book)</em></td>
+                <td><code>333,000</code></td>
+                <td>746.9 MiB</td>
+                <td>650.4 MiB</td>
+                <td>741.8 MiB</td>
+              </tr>
+              <tr>
+                <td><strong>80 Min</strong> <em>(Standard)</em></td>
+                <td><code>360,000</code></td>
+                <td>807.5 MiB</td>
+                <td>703.1 MiB</td>
+                <td>802.0 MiB</td>
+              </tr>
+              <tr>
+                <td><strong>90 Min</strong> <em>(Extended)</em></td>
+                <td><code>405,000</code></td>
+                <td>908.4 MiB</td>
+                <td>791.0 MiB</td>
+                <td>902.2 MiB</td>
+              </tr>
+              <tr>
+                <td><strong>99 Min (Our Std)</strong></td>
+                <td><code>445,500</code></td>
+                <td><strong>999.3 MiB</strong></td>
+                <td><strong>870.1 MiB</strong></td>
+                <td><strong>992.5 MiB</strong></td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="note">Exact math: <code>Minutes &times; 60 &times; 75 = Sectors</code>. Divide total bytes by <code>1,048,576</code> for exact binary MiB.</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">4. Pure Red Book Audio Specs (CD-DA)</div>
+        <div class="card-body">
+          <table>
+            <tr><td><strong>Sample Rate &amp; Depth</strong></td><td>44,100 Hz (44.1 kHz), 16-bit signed Linear PCM, 2-channel stereo</td></tr>
+            <tr><td><strong>Raw Audio Bitrate</strong></td><td>1,411.2 kbit/s (176,400 bytes/sec = 75 sectors &times; 2,352 bytes)</td></tr>
+            <tr><td><strong>Modulation &amp; ECC</strong></td><td>EFM (Eight-to-Fourteen Modulation) + CIRC hardware error correction</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- COLUMN 3 -->
+    <div>
+      <div class="card">
+        <div class="card-title">5. 2,352-Byte Sector Layout (No XA)</div>
+        <div class="card-body">
+          <div class="diagram-box">
+            <svg width="265" height="106" viewBox="0 0 265 106" xmlns="http://w3.org">
+              <!-- Red Book Audio Bar -->
+              <text x="5" y="12" font-size="9.5" font-family="monospace" fill="#0f172a" font-weight="bold">RED BOOK AUDIO (2,352 B)</text>
+              <rect x="5" y="16" width="255" height="18" rx="3" fill="#0284c7"/>
+              <text x="132" y="28" font-size="9.5" font-family="monospace" text-anchor="middle" fill="#ffffff" font-weight="bold">2,352 Bytes Raw 16-bit Stereo PCM</text>
+
+              <!-- Yellow Book Mode 1 Bar -->
+              <text x="5" y="48" font-size="9.5" font-family="monospace" fill="#0f172a" font-weight="bold">YELLOW BOOK MODE 1 (2,352 B)</text>
+              <rect x="5" y="52" width="24" height="18" rx="2" fill="#0f172a"/>
+              <rect x="30" y="52" width="16" height="18" rx="2" fill="#b91c1c"/>
+              <rect x="47" y="52" width="165" height="18" rx="2" fill="#0d9488"/>
+              <rect x="213" y="52" width="47" height="18" rx="2" fill="#64748b"/>
+              <text x="17" y="64" font-size="8" font-family="monospace" text-anchor="middle" fill="#fff">12</text>
+              <text x="38" y="64" font-size="8" font-family="monospace" text-anchor="middle" fill="#fff">4</text>
+              <text x="129" y="64" font-size="9" font-family="monospace" text-anchor="middle" fill="#fff" font-weight="bold">2,048 B User Data</text>
+              <text x="236" y="64" font-size="8" font-family="monospace" text-anchor="middle" fill="#fff">288</text>
+
+              <!-- Yellow Book Mode 2 (Non-XA) Bar -->
+              <text x="5" y="84" font-size="9.5" font-family="monospace" fill="#0f172a" font-weight="bold">YELLOW BOOK MODE 2 (2,352 B)</text>
+              <rect x="5" y="88" width="24" height="16" rx="2" fill="#0f172a"/>
+              <rect x="30" y="88" width="16" height="16" rx="2" fill="#b91c1c"/>
+              <rect x="47" y="88" width="213" height="16" rx="2" fill="#6366f1"/>
+              <text x="17" y="99" font-size="8" font-family="monospace" text-anchor="middle" fill="#fff">12</text>
+              <text x="38" y="99" font-size="8" font-family="monospace" text-anchor="middle" fill="#fff">4</text>
+              <text x="153" y="99" font-size="9" font-family="monospace" text-anchor="middle" fill="#fff" font-weight="bold">2,336 Bytes Raw Payload</text>
+            </svg>
+          </div>
+          <table>
+            <tr><td><code>12B Sync + 4B Header</code></td><td>16-byte sector prefix (<code>00 FF..FF 00</code> + MSF address + Mode byte)</td></tr>
+            <tr><td><code>Mode 1 (2,048B)</code></td><td>Computer data: adds 4B EDC + 8B Zero + 276B ECC (288B total)</td></tr>
+            <tr><td><code>Mode 2 (2,336B)</code></td><td>Pure Yellow Book raw stream: full 2,336B payload without extra ECC</td></tr>
+            <tr><td><code>Subchannels (P&ndash;W)</code></td><td>98 extra control bytes per sector outside the 2,352B user frame (3,234B raw channel frame)</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    Compact Disc Capacity, History &amp; Pure Red/Yellow Book Sector Format (99-Minute Standard) &mdash; Standalone Offline Reference
+  </div>
+</div>
+</body>
+</html>
+
