@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>MS-DOS 3.x to Windows 11 &amp; Native FTP Lineage Sheet</title>
+<!-- Standalone offline DOS-to-Windows 11 command lineage & FTP reference -->
+<style>
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 13px;
+    line-height: 1.4;
+    color: #1e293b;
+    background-color: #f8fafc;
+    margin: 0;
+    padding: 20px;
+  }
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+  }
+  .header {
+    background-color: #0f172a;
+    color: #ffffff;
+    padding: 14px 20px;
+    border-radius: 6px;
+    margin-bottom: 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .header h1 { margin: 0; font-size: 20px; letter-spacing: 0.5px; }
+  .header span { font-size: 12px; color: #94a3b8; }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+  @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+  .card {
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    overflow: hidden;
+    background: #ffffff;
+    margin-bottom: 16px;
+  }
+  .card-title {
+    background-color: #f1f5f9;
+    color: #0f172a;
+    font-weight: 700;
+    font-size: 12px;
+    padding: 8px 12px;
+    border-bottom: 1px solid #e2e8f0;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .card-body { padding: 10px 12px; }
+  table { width: 100%; border-collapse: collapse; margin-bottom: 6px; }
+  td { padding: 4px 4px; border-bottom: 1px solid #f1f5f9; vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  code {
+    font-family: "Courier New", Courier, monospace;
+    background-color: #fef2f2;
+    color: #b91c1c;
+    padding: 1px 4px;
+    border-radius: 3px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  pre {
+    font-family: "Courier New", Courier, monospace;
+    background-color: #0f172a;
+    color: #f8fafc;
+    padding: 10px;
+    border-radius: 5px;
+    font-size: 11.5px;
+    line-height: 1.35;
+    margin: 6px 0 0 0;
+    overflow-x: auto;
+  }
+  .note { font-size: 11.5px; color: #64748b; margin-top: 6px; }
+  .footer {
+    margin-top: 8px;
+    padding-top: 12px;
+    border-top: 1px solid #e2e8f0;
+    text-align: center;
+    font-size: 12px;
+    color: #475569;
+  }
+  @media print {
+    @page { size: landscape; margin: 10mm; }
+    body { background: #fff; padding: 0; }
+    .container { border: none; box-shadow: none; padding: 0; max-width: 100%; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <h1>MS-DOS 3.X TO WINDOWS 11 &amp; NATIVE FTP LINEAGE</h1>
+    <span>Command Fork Map, Removals &amp; Classic CLI Reference</span>
+  </div>
+
+  <div class="grid">
+    <!-- COLUMN 1 -->
+    <div>
+      <div class="card">
+        <div class="card-title">1. Core Commands Retained (DOS 3 &rarr; Win 11)</div>
+        <div class="card-body">
+          <table>
+            <tr><td><code>DIR</code> / <code>CD</code> / <code>MD</code> / <code>RD</code></td><td>List directory, change, make &amp; remove folder</td></tr>
+            <tr><td><code>COPY</code> / <code>XCOPY</code> / <code>DEL</code></td><td>Copy files, directory trees &amp; delete</td></tr>
+            <tr><td><code>REN</code> / <code>TYPE</code> / <code>MORE</code></td><td>Rename file, print text, paginate output</td></tr>
+            <tr><td><code>ATTRIB</code> / <code>FC</code> / <code>FIND</code></td><td>File attributes, file compare, text search</td></tr>
+            <tr><td><code>CLS</code> / <code>VER</code> / <code>VOL</code></td><td>Clear screen, OS version, disk volume label</td></tr>
+            <tr><td><code>CHKDSK</code> / <code>FORMAT</code></td><td>Disk check &amp; filesystem formatting</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">2. Classic DOS Commands Removed in NT/Win11</div>
+        <div class="card-body">
+          <table>
+            <tr><td><code>EDIT</code> / <code>EDLIN</code></td><td>16-bit full-screen &amp; line text editors</td></tr>
+            <tr><td><code>DELTREE</code></td><td>Recursive delete (replaced by <code>RD /S /Q</code>)</td></tr>
+            <tr><td><code>FDISK</code> / <code>SCANDISK</code></td><td>MBR partitioner &amp; FAT surface scanner</td></tr>
+            <tr><td><code>DEBUG</code> / <code>QBASIC</code></td><td>16-bit assembly debugger &amp; BASIC IDE</td></tr>
+            <tr><td><code>MEM</code> / <code>EMM386</code></td><td>640KB conventional &amp; expanded memory tools</td></tr>
+            <tr><td><code>SYS</code> / <code>SMARTDRV</code></td><td>Boot sector transfer &amp; DOS disk cache</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- COLUMN 2 -->
+    <div>
+      <div class="card">
+        <div class="card-title">3. The Two Architectural Forks</div>
+        <div class="card-body">
+          <table>
+            <tr><td><strong>DOS 3.0 &ndash; 6.22</strong></td><td>Pure 16-bit single-tasking OS (<code>COMMAND.COM</code>)</td></tr>
+            <tr><td><strong>Win 95 / 98 / ME</strong></td><td>MS-DOS 7.0&ndash;8.0 core + 32-bit GUI shell</td></tr>
+            <tr><td><strong>Win NT / XP &rarr; 11</strong></td><td>32/64-bit NT kernel (<code>cmd.exe</code>, zero DOS)</td></tr>
+          </table>
+          <div class="note">Windows 11 drops all 16-bit code, yet preserves drive letters (<code>A:</code>/<code>B:</code> floppy, <code>C:</code> hard disk) and batch syntax from DOS 3.</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">4. Modern NT Replacements (Win 10/11)</div>
+        <div class="card-body">
+          <table>
+            <tr><td><code>ROBOCOPY</code></td><td>Robust multi-threaded replacement for <code>XCOPY</code></td></tr>
+            <tr><td><code>TASKLIST</code> / <code>TASKKILL</code></td><td>Native process viewer &amp; terminator</td></tr>
+            <tr><td><code>WHERE</code> / <code>FINDSTR</code></td><td>Locate executables in PATH &amp; regex search</td></tr>
+            <tr><td><code>CURL</code> / <code>TAR</code> / <code>SSH</code></td><td>Built-in modern transfer &amp; archive tools</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- COLUMN 3 -->
+    <div>
+      <div class="card">
+        <div class="card-title">5. Native Windows FTP.EXE Commands</div>
+        <div class="card-body">
+          <table>
+            <tr><td><code>ftp host</code></td><td>Launch built-in CLI FTP client</td></tr>
+            <tr><td><code>ascii</code> / <code>binary</code></td><td>Text mode (CR/LF shift) vs. exact raw bytes</td></tr>
+            <tr><td><code>ls</code> / <code>cd</code> / <code>lcd</code></td><td>Remote list, remote dir, local dir</td></tr>
+            <tr><td><code>get file</code> / <code>put file</code></td><td>Download or upload single file</td></tr>
+            <tr><td><code>mget *</code> / <code>prompt</code></td><td>Batch download &amp; toggle confirmation</td></tr>
+            <tr><td><code>bye</code> or <code>quit</code></td><td>Close connection and exit FTP</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">6. Classic Batch &amp; ASCII-Mode Byte Shift</div>
+        <div class="card-body">
+<pre>@echo off
+REM Classic DOS / Win11 Batch Loop
+for %%f in (*.bmp) do echo Found %%f</pre>
+          <div class="note"><strong>ASCII Byte-Shift Effect:</strong> Transferring uncompressed <code>.BMP</code> files in <code>ascii</code> mode inserts <code>0x0D</code> before every <code>0x0A</code> byte, creating organic horizontal scanline drift without block compression.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    MS-DOS 3.x &ndash; Windows 11 Command &amp; FTP Lineage &mdash; Saved as Local Offline HTML/PDF Sheet
+  </div>
+</div>
+</body>
+</html>
