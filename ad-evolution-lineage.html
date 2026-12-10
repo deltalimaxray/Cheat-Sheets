@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Active Directory Complete Evolution Lineage (NT 4.0 SAM to Server 2025 &amp; SolarWinds Monitoring)</title>
+<!-- Standalone offline Active Directory evolution & SolarWinds/LDAP diagnostics reference sheet -->
+<style>
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 12.5px;
+    line-height: 1.38;
+    color: #1e293b;
+    background-color: #f8fafc;
+    margin: 0;
+    padding: 18px;
+  }
+  .container {
+    max-width: 1260px;
+    margin: 0 auto;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 18px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+  }
+  .header {
+    background-color: #0f172a;
+    color: #ffffff;
+    padding: 12px 18px;
+    border-radius: 6px;
+    margin-bottom: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .header h1 { margin: 0; font-size: 18px; letter-spacing: 0.4px; }
+  .header span { font-size: 11.5px; color: #94a3b8; }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+  }
+  @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+  .card {
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    overflow: hidden;
+    background: #ffffff;
+    margin-bottom: 14px;
+  }
+  .card-title {
+    background-color: #f1f5f9;
+    color: #0f172a;
+    font-weight: 700;
+    font-size: 11.5px;
+    padding: 7px 10px;
+    border-bottom: 1px solid #e2e8f0;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+  }
+  .card-body { padding: 8px 10px; }
+  table { width: 100%; border-collapse: collapse; margin-bottom: 4px; }
+  td { padding: 3.5px 4px; border-bottom: 1px solid #f1f5f9; vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  code {
+    font-family: "Courier New", Courier, monospace;
+    background-color: #fef2f2;
+    color: #b91c1c;
+    padding: 1px 4px;
+    border-radius: 3px;
+    font-size: 11.5px;
+    font-weight: 600;
+  }
+  .note { font-size: 11px; color: #64748b; margin-top: 5px; }
+  .footer {
+    margin-top: 6px;
+    padding-top: 10px;
+    border-top: 1px solid #e2e8f0;
+    text-align: center;
+    font-size: 11.5px;
+    color: #475569;
+  }
+  @media print {
+    @page { size: landscape; margin: 8mm; }
+    body { background: #fff; padding: 0; }
+    .container { border: none; box-shadow: none; padding: 0; max-width: 100%; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <h1>ACTIVE DIRECTORY EVOLUTION LINEAGE (NT 4.0 SAM &rarr; SERVER 2025) &amp; SOLARWINDS</h1>
+    <span>Directory Functional Levels, Architecture Shifts &amp; Infrastructure Monitoring</span>
+  </div>
+
+  <div class="grid">
+    <!-- COLUMN 1 -->
+    <div>
+      <div class="card">
+        <div class="card-title">1. Pre-AD Era &amp; Launch (1993 &ndash; 2003)</div>
+        <div class="card-body">
+          <table>
+            <tr><td><strong>NT 3.1 / 4.0 SAM</strong></td><td>Flat domain model (PDC / BDC); NetBIOS &amp; NTLM, no LDAP or OUs, 40k object limit</td></tr>
+            <tr><td><strong>Server 2000</strong> <em>(AD 1.0)</em></td><td>True Active Directory debut: Multi-master DCs, DNS-based, LDAP v3, Kerberos v5, Group Policy (GPOs), <code>dcpromo</code></td></tr>
+            <tr><td><strong>Server 2003</strong> <em>(5.2)</em></td><td>Adds Domain Rename (<code>rendom</code>), Forest Trusts, <strong>ADAM</strong> (standalone LDAP mode), InetOrgPerson class</td></tr>
+            <tr><td><strong>Server 2003 R2</strong></td><td>Adds ADFS (Federation Services) &amp; Schema extensions for UNIX attributes (RFC 2307)</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">2. Enterprise Hardening (2008 &ndash; 2012 R2)</div>
+        <div class="card-body">
+          <table>
+            <tr><td><strong>Server 2008</strong> <em>(6.0)</em></td><td>Read-Only Domain Controllers (RODC), Fine-Grained Password Policies, ADAM renamed to <strong>AD LDS</strong></td></tr>
+            <tr><td><strong>Server 2008 R2</strong></td><td>Adds <strong>AD Recycle Bin</strong>, Managed Service Accounts (MSA), Active Directory PowerShell module</td></tr>
+            <tr><td><strong>Server 2012</strong> <em>(6.2)</em></td><td>Deprecates GUI <code>dcpromo</code> (replaced by Server Manager / PowerShell), VM-Generation ID cloning safety, Dynamic Access Control</td></tr>
+            <tr><td><strong>Server 2012 R2</strong></td><td>Protected Users security group, Authentication Policies &amp; Silos</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- COLUMN 2 -->
+    <div>
+      <div class="card">
+        <div class="card-title">3. Hybrid &amp; Modern Era (2016 &ndash; 2025)</div>
+        <div class="card-body">
+          <table>
+            <tr><td><strong>Server 2016</strong></td><td>Privileged Access Management (PAM) expiring group links, Azure AD Connect hybrid sync</td></tr>
+            <tr><td><strong>Server 2019 &amp; 2022</strong></td><td>Reuses 2016 Functional Level; enforces LDAP Channel Binding &amp; LDAPS signing</td></tr>
+            <tr><td><strong>Server 2025</strong></td><td>First new Functional Level since 2016: 32k database page size (4B+ objects), NUMA scaling, TLS 1.3 for LDAPS</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">4. Deprecated &amp; Removed AD Legacy Features</div>
+        <div class="card-body">
+          <table>
+            <tr><td><strong>NT4 BDC / Mixed Mode</strong></td><td>Dropped after Server 2003; pure multi-master required</td></tr>
+            <tr><td><strong>FRS (File Replication)</strong></td><td>Replaced by DFSR for SYSVOL replication (dropped in 2019+)</td></tr>
+            <tr><td><strong>Classic GUI <code>dcpromo</code></strong></td><td>Removed in Server 2012 in favor of <code>Install-ADDSDomainController</code></td></tr>
+            <tr><td><strong>WINS / NetBIOS / SMBv1</strong></td><td>Disabled/removed across Server 2016&ndash;2025 in favor of DNS &amp; Kerberos</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- COLUMN 3 -->
+    <div>
+      <div class="card">
+        <div class="card-title">5. SolarWinds &amp; Open Directory Monitoring</div>
+        <div class="card-body">
+          <table>
+            <tr><td><strong>Server &amp; App Monitor</strong></td><td>SolarWinds SAM tracks DC health, FSMO roles, Kerberos latency &amp; LDAP bind response times</td></tr>
+            <tr><td><strong>Admin Bundle / Tools</strong></td><td>Classic SolarWinds Engineer's Toolset &amp; free LDAP/AD utilities (Account Lockout Examiner, Permissions Analyzer)</td></tr>
+            <tr><td><strong>SNMP (UDP 161/162)</strong></td><td>Standard polling protocol used by SolarWinds Orion to monitor network &amp; server hardware</td></tr>
+            <tr><td><strong>WMI / WinRM (5985)</strong></td><td>Windows Management Instrumentation queries OS services, Event Logs &amp; replication queues</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">6. Key AD Database &amp; Log Files</div>
+        <div class="card-body">
+          <table>
+            <tr><td><code>ntds.dit</code></td><td>Extensible Storage Engine (ESE) database holding all AD objects</td></tr>
+            <tr><td><code>edb.log</code> / <code>edb.chk</code></td><td>Transaction logs &amp; checkpoint file before committing to <code>ntds.dit</code></td></tr>
+            <tr><td><code>SYSVOL</code></td><td>Shared folder replicating Group Policy (GPOs) &amp; logon scripts</td></tr>
+            <tr><td><code>Directory Service Log</code></td><td>Event Viewer log (Event IDs <code>1000&ndash;2999</code>) monitored by SolarWinds</td></tr>
+          </table>
+          <div class="note"><strong>Architectural Note:</strong> From Windows 2000 through Server 2025, AD remains built on open RFC standards: <strong>DNS</strong> (location), <strong>LDAP</strong> (queries), and <strong>Kerberos</strong> (authentication).</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    Active Directory Complete Evolution Lineage (NT 4.0 SAM &ndash; Server 2025) &amp; SolarWinds Monitoring &mdash; Standalone Offline Reference
+  </div>
+</div>
+</body>
+</html>
