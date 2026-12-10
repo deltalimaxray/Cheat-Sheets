@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Intel Mac OS X 10.4 Tiger to macOS Tahoe 26 &amp; Terminal Lineage</title>
+<!-- Standalone offline Intel Mac Darwin/BSD Terminal lineage reference -->
+<style>
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 12.5px;
+    line-height: 1.38;
+    color: #1e293b;
+    background-color: #f8fafc;
+    margin: 0;
+    padding: 18px;
+  }
+  .container {
+    max-width: 1260px;
+    margin: 0 auto;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 18px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+  }
+  .header {
+    background-color: #0f172a;
+    color: #ffffff;
+    padding: 12px 18px;
+    border-radius: 6px;
+    margin-bottom: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .header h1 { margin: 0; font-size: 18px; letter-spacing: 0.4px; }
+  .header span { font-size: 11.5px; color: #94a3b8; }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+  }
+  @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+  .card {
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    overflow: hidden;
+    background: #ffffff;
+    margin-bottom: 14px;
+  }
+  .card-title {
+    background-color: #f1f5f9;
+    color: #0f172a;
+    font-weight: 700;
+    font-size: 11.5px;
+    padding: 7px 10px;
+    border-bottom: 1px solid #e2e8f0;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+  }
+  .card-body { padding: 8px 10px; }
+  table { width: 100%; border-collapse: collapse; margin-bottom: 4px; }
+  td { padding: 3.5px 4px; border-bottom: 1px solid #f1f5f9; vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  code {
+    font-family: "Courier New", Courier, monospace;
+    background-color: #fef2f2;
+    color: #b91c1c;
+    padding: 1px 4px;
+    border-radius: 3px;
+    font-size: 11.5px;
+    font-weight: 600;
+  }
+  .note { font-size: 11px; color: #64748b; margin-top: 5px; }
+  .footer {
+    margin-top: 6px;
+    padding-top: 10px;
+    border-top: 1px solid #e2e8f0;
+    text-align: center;
+    font-size: 11.5px;
+    color: #475569;
+  }
+  @media print {
+    @page { size: landscape; margin: 8mm; }
+    body { background: #fff; padding: 0; }
+    .container { border: none; box-shadow: none; padding: 0; max-width: 100%; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <h1>INTEL MAC OS X 10.4 TIGER &rarr; MACOS TAHOE 26 &amp; TERMINAL LINEAGE</h1>
+    <span>Darwin / BSD Shell Fork Map, Removals &amp; Native CLI Tools</span>
+  </div>
+
+  <div class="grid">
+    <!-- COLUMN 1 -->
+    <div>
+      <div class="card">
+        <div class="card-title">1. Early Intel &amp; Transition (10.4 &ndash; 10.8)</div>
+        <div class="card-body">
+          <table>
+            <tr><td><strong>10.4.4 Tiger</strong> <em>(2006)</em></td><td>First x86 Intel release; Darwin 8, <code>bash</code> default, Rosetta 1</td></tr>
+            <tr><td><strong>10.5 Leopard</strong> <em>(2007)</em></td><td>Certified UNIX 03; adds <code>dtrace</code>, <code>launchd</code> v2, <code>tmutil</code> prep</td></tr>
+            <tr><td><strong>10.6 Snow Leopard</strong></td><td>Intel-only; drops PowerPC kernel, 64-bit native CLI</td></tr>
+            <tr><td><strong>10.7 Lion</strong> <em>(2011)</em></td><td>Drops Rosetta 1; adds <code>tmutil</code>, Recovery HD, FileVault 2</td></tr>
+            <tr><td><strong>10.8 Mountain Lion</strong></td><td>Adds <code>caffeinate</code>, Gatekeeper <code>spctl</code> CLI</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">2. Modern OS X &amp; macOS (10.9 &ndash; 10.15)</div>
+        <div class="card-body">
+          <table>
+            <tr><td><strong>10.9 Mavericks</strong></td><td>Free upgrade; Xcode CLI Tools via <code>xcode-select --install</code></td></tr>
+            <tr><td><strong>10.10 &ndash; 10.11 El Capitan</strong></td><td>Introduces System Integrity Protection (<code>csrutil</code>)</td></tr>
+            <tr><td><strong>10.12 &ndash; 10.13 High Sierra</strong></td><td>APFS filesystem (<code>diskutil apfs</code>); drops native <code>ftp</code> &amp; <code>telnet</code></td></tr>
+            <tr><td><strong>10.14 Mojave</strong> <em>(2018)</em></td><td>Last release supporting 32-bit x86 binaries; Dark Mode</td></tr>
+            <tr><td><strong>10.15 Catalina</strong> <em>(2019)</em></td><td>Switches default shell from <code>bash</code> to <code>zsh</code>; read-only <code>/</code></td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- COLUMN 2 -->
+    <div>
+      <div class="card">
+        <div class="card-title">3. Late Intel Era (macOS 11 &rarr; 26 Tahoe)</div>
+        <div class="card-body">
+          <table>
+            <tr><td><strong>11 Big Sur &ndash; 12 Monterey</strong></td><td>Universal 2 (x86_64 + ARM64); Python 2 removed in 12.3</td></tr>
+            <tr><td><strong>13 Ventura &ndash; 14 Sonoma</strong></td><td><code>softwareupdate</code> CLI overhaul; Intel hardware narrowed</td></tr>
+            <tr><td><strong>15 Sequoia</strong> <em>(2024)</em></td><td>Darwin 24; final Intel support for 2018 MacBook Pro/Mini</td></tr>
+            <tr><td><strong>26 Tahoe</strong> <em>(2025&ndash;2026)</em></td><td><strong>Final macOS supporting Intel x86-64</strong> (2019 Mac Pro, 2019 16&Prime; MBP, 2020 4-port 13&Prime; MBP, 2020 27&Prime; iMac)</td></tr>
+          </table>
+          <div class="note">Succeeded by macOS 27 Golden Gate (Apple Silicon only).</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">4. Classic Tools Removed Across Releases</div>
+        <div class="card-body">
+          <table>
+            <tr><td><strong>Dropped in 10.6 / 10.7</strong></td><td>PowerPC binaries &amp; Rosetta 1 (10.7); <code>netinfo</code> (<code>nicl</code>)</td></tr>
+            <tr><td><strong>Dropped in 10.13</strong></td><td>Legacy insecure <code>ftp</code> &amp; <code>telnet</code> (replaced by <code>sftp</code>/<code>curl</code>)</td></tr>
+            <tr><td><strong>Dropped in 10.15</strong></td><td>All 32-bit Intel binaries; legacy Carbon/QuickTime CLI</td></tr>
+            <tr><td><strong>Dropped in 12.3+</strong></td><td>Bundled <code>/usr/bin/python</code> (Python 2.7), Perl/Ruby deprecated</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- COLUMN 3 -->
+    <div>
+      <div class="card">
+        <div class="card-title">5. Unique Native macOS Terminal Commands</div>
+        <div class="card-body">
+          <table>
+            <tr><td><code>open file</code> / <code>open -a App</code></td><td>Launch GUI apps, folders, or URLs from Terminal</td></tr>
+            <tr><td><code>pbcopy</code> / <code>pbpaste</code></td><td>Pipe command output to/from macOS Clipboard</td></tr>
+            <tr><td><code>mdfind</code> / <code>mdls</code></td><td>Query Spotlight search index &amp; file metadata</td></tr>
+            <tr><td><code>diskutil</code> / <code>hdiutil</code></td><td>Manage drives, APFS volumes &amp; <code>.dmg</code> disk images</td></tr>
+            <tr><td><code>defaults write ...</code></td><td>Read &amp; edit hidden macOS <code>.plist</code> preferences</td></tr>
+            <tr><td><code>caffeinate -t 3600</code></td><td>Prevent Mac from sleeping via CLI</td></tr>
+            <tr><td><code>say "Hello"</code> / <code>screencapture</code></td><td>Native speech synthesis &amp; CLI screenshot tool</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">6. Core BSD/UNIX Tools Retained (Tiger &rarr; 26)</div>
+        <div class="card-body">
+          <table>
+            <tr><td><code>ls</code> / <code>cd</code> / <code>cp</code> / <code>mv</code> / <code>rm</code></td><td>Standard POSIX file &amp; directory operations</td></tr>
+            <tr><td><code>grep</code> / <code>awk</code> / <code>sed</code> / <code>find</code></td><td>Text stream filtering &amp; file search</td></tr>
+            <tr><td><code>chmod</code> / <code>chown</code> / <code>sudo</code></td><td>UNIX permissions &amp; root privilege execution</td></tr>
+            <tr><td><code>curl</code> / <code>ssh</code> / <code>sftp</code> / <code>rsync</code></td><td>Encrypted file transfer &amp; remote shell</td></tr>
+            <tr><td><code>top</code> / <code>ps</code> / <code>kill</code> / <code>lsof</code></td><td>Process monitoring &amp; open file/port inspection</td></tr>
+          </table>
+          <div class="note"><strong>Mac Equivalent of Classic BMP Leak:</strong> Use <code>sips</code> (Scriptable Image Processing System) or <code>dd</code> in Terminal to inspect or manipulate uncompressed image headers natively.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    Intel Mac OS X 10.4 Tiger &ndash; macOS Tahoe 26 &amp; Darwin Terminal Lineage &mdash; Standalone Offline Reference
+  </div>
+</div>
+</body>
+</html>
