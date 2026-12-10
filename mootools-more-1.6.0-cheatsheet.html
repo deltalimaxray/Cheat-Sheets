@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>MooTools More 1.6.0 Plugins &amp; UI Effects Reference Sheet</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 12.5px;
+    line-height: 1.38;
+    color: #1e293b;
+    background-color: #f8fafc;
+    margin: 0;
+    padding: 18px;
+  }
+  .container {
+    max-width: 1260px;
+    margin: 0 auto;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 18px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+  }
+  .header {
+    background-color: #0f172a;
+    color: #ffffff;
+    padding: 12px 18px;
+    border-radius: 6px;
+    margin-bottom: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .header h1 { margin: 0; font-size: 18px; letter-spacing: 0.4px; }
+  .header span { font-size: 11.5px; color: #94a3b8; }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+  }
+  @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+  .card {
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    overflow: hidden;
+    background: #ffffff;
+    margin-bottom: 14px;
+  }
+  .card-title {
+    background-color: #f1f5f9;
+    color: #0f172a;
+    font-weight: 700;
+    font-size: 11.5px;
+    padding: 7px 10px;
+    border-bottom: 1px solid #e2e8f0;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+  }
+  .card-body { padding: 8px 10px; }
+  table { width: 100%; border-collapse: collapse; margin-bottom: 4px; }
+  td { padding: 3.5px 4px; border-bottom: 1px solid #f1f5f9; vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  code {
+    font-family: "Courier New", Courier, monospace;
+    background-color: #fef2f2;
+    color: #b91c1c;
+    padding: 1px 4px;
+    border-radius: 3px;
+    font-size: 11.5px;
+    font-weight: 600;
+  }
+  pre {
+    font-family: "Courier New", Courier, monospace;
+    background-color: #0f172a;
+    color: #f8fafc;
+    padding: 8px 10px;
+    border-radius: 5px;
+    font-size: 11px;
+    line-height: 1.35;
+    margin: 6px 0 0 0;
+    overflow-x: auto;
+  }
+  .note { font-size: 11px; color: #64748b; margin-top: 5px; }
+  .footer {
+    margin-top: 6px;
+    padding-top: 10px;
+    border-top: 1px solid #e2e8f0;
+    text-align: center;
+    font-size: 11.5px;
+    color: #475569;
+  }
+  @media print {
+    @page { size: landscape; margin: 8mm; }
+    body { background: #fff; padding: 0; }
+    .container { border: none; box-shadow: none; padding: 0; max-width: 100%; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <h1>MOOTOOLS MORE 1.6.0 PLUGINS &amp; UI EFFECTS REFERENCE</h1>
+    <span>Fx.Reveal, Fx.Slide, Tips, Drag.Move, Keyboard Shortcuts &amp; Local Storage</span>
+  </div>
+
+  <div class="grid">
+    <!-- COLUMN 1 -->
+    <div>
+      <div class="card">
+        <div class="card-title">1. Fx.Reveal &amp; Fx.Dissolve</div>
+        <div class="card-body">
+<pre>// Smoothly reveal or hide with height + opacity
+$('details').set('reveal', {
+  duration: 350,
+  mode: 'vertical'
+});
+$('details').reveal();
+$('details').dissolve();
+$('details').toggleReveal();</pre>
+          <div class="note">Automatically measures hidden height/padding so collapsible study notes open cleanly.</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">2. Fx.Slide &amp; Fx.Accordion</div>
+        <div class="card-body">
+<pre>const drawer = new Fx.Slide('packetDrawer', {
+  duration: 400,
+  transition: Fx.Transitions.Quad.easeOut
+});
+drawer.slideIn();
+drawer.slideOut();
+drawer.toggle();</pre>
+          <div class="note"><code>new Fx.Accordion($$('.togglers'), $$('.sections'))</code> builds an instant multi-panel study accordion.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- COLUMN 2 -->
+    <div>
+      <div class="card">
+        <div class="card-title">3. Floating Tooltips (<code>Tips</code>)</div>
+        <div class="card-body">
+<pre>const byteTips = new Tips($$('.byte-block'), {
+  showDelay: 80,
+  hideDelay: 120,
+  className: 'mootools-tip',
+  offset: { x: 12, y: 12 }
+});</pre>
+          <div class="note">Reads <code>title</code> and <code>rel</code> attributes (or <code>data-tip-title</code> / <code>data-tip-text</code>) to display floating byte breakdowns on hover.</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">4. Drag &amp; Drop (<code>Drag.Move</code>)</div>
+        <div class="card-body">
+<pre>new Drag.Move($('floatingInspector'), {
+  handle: $('inspectorTitle'),
+  container: $('workspace'),
+  onDrop: (el, droppable) =&gt; {
+    el.highlight('#fef08a');
+  }
+});</pre>
+          <div class="note">Makes any reference card or inspector window draggable within a bounded container.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- COLUMN 3 -->
+    <div>
+      <div class="card">
+        <div class="card-title">5. Keyboard Manager (<code>Keyboard</code>)</div>
+        <div class="card-body">
+<pre>const kb = new Keyboard({
+  defaultEventType: 'keydown',
+  events: {
+    'left': () =&gt; stepSector(-1),
+    'right': () =&gt; stepSector(1),
+    'space': (e) =&gt; { e.stop(); togglePlay(); }
+  }
+});
+kb.activate();</pre>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">6. Utilities, Mask &amp; Date/String More</div>
+        <div class="card-body">
+          <table>
+            <tr><td><code>$('box').mask().unmask()</code></td><td>Overlay loading/lock state on any container</td></tr>
+            <tr><td><code>$('box').pin() / unpin()</code></td><td>Lock element to viewport coordinates during scroll</td></tr>
+            <tr><td><code>new Hash.Cookie('prefs')</code></td><td>Persist UI toggle states locally in browser cookie</td></tr>
+            <tr><td><code>'test'.capitalize()</code></td><td>More String helpers (<code>camelCase</code>, <code>hyphenate</code>)</td></tr>
+            <tr><td><code>new Date().format('%Y-%m-%d')</code></td><td>Rich date/time formatting &amp; parsing</td></tr>
+          </table>
+          <div class="note"><strong>Bundle Link:</strong> Use <code>&lt;script src="mootools-more+core-1.6.0.js"&gt;&lt;/script&gt;</code> (534 KB) to load Core + More together offline.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    MooTools More 1.6.0 Plugins &amp; UI Effects Reference &mdash; Paired Study / CV Archive Sheet
+  </div>
+</div>
+</body>
+</html>
