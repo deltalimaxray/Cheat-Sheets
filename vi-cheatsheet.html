@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>VI / Vim Editor Commands Cheat Sheet</title>
+<!-- Standalone offline VI/Vim wall-reference sheet -->
+<style>
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 13px;
+    line-height: 1.4;
+    color: #1e293b;
+    background-color: #f8fafc;
+    margin: 0;
+    padding: 20px;
+  }
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+  }
+  .header {
+    background-color: #0f172a;
+    color: #ffffff;
+    padding: 14px 20px;
+    border-radius: 6px;
+    margin-bottom: 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .header h1 { margin: 0; font-size: 20px; letter-spacing: 0.5px; }
+  .header span { font-size: 12px; color: #94a3b8; }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+  @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+  .card {
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    overflow: hidden;
+    background: #ffffff;
+    margin-bottom: 16px;
+  }
+  .card-title {
+    background-color: #f1f5f9;
+    color: #0f172a;
+    font-weight: 700;
+    font-size: 12px;
+    padding: 8px 12px;
+    border-bottom: 1px solid #e2e8f0;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .card-body { padding: 10px 12px; }
+  table { width: 100%; border-collapse: collapse; margin-bottom: 6px; }
+  td { padding: 4px 4px; border-bottom: 1px solid #f1f5f9; vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  code {
+    font-family: "Courier New", Courier, monospace;
+    background-color: #fef2f2;
+    color: #b91c1c;
+    padding: 1px 4px;
+    border-radius: 3px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .note { font-size: 11.5px; color: #64748b; margin-top: 6px; }
+  .footer {
+    margin-top: 8px;
+    padding-top: 12px;
+    border-top: 1px solid #e2e8f0;
+    text-align: center;
+    font-size: 12px;
+    color: #475569;
+  }
+  @media print {
+    @page { size: landscape; margin: 10mm; }
+    body { background: #fff; padding: 0; }
+    .container { border: none; box-shadow: none; padding: 0; max-width: 100%; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <h1>VI / VIM EDITOR COMMANDS CHEAT SHEET</h1>
+    <span>Quick Wall-Reference for Terminal Text Editing</span>
+  </div>
+
+  <div class="grid">
+    <!-- COLUMN 1 -->
+    <div>
+      <div class="card">
+        <div class="card-title">1. Modes &amp; Insert Commands</div>
+        <div class="card-body">
+          <table>
+            <tr><td><code>Esc</code></td><td>Return to Normal (Command) mode</td></tr>
+            <tr><td><code>i</code></td><td>Insert text before cursor</td></tr>
+            <tr><td><code>I</code></td><td>Insert at beginning of current line</td></tr>
+            <tr><td><code>a</code></td><td>Append text after cursor</td></tr>
+            <tr><td><code>A</code></td><td>Append at end of current line</td></tr>
+            <tr><td><code>o</code></td><td>Open new line below cursor</td></tr>
+            <tr><td><code>O</code></td><td>Open new line above cursor</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">2. Saving &amp; Exiting</div>
+        <div class="card-body">
+          <table>
+            <tr><td><code>:w</code></td><td>Write (save) file</td></tr>
+            <tr><td><code>:w name.txt</code></td><td>Save file with a new name</td></tr>
+            <tr><td><code>:wq</code> or <code>ZZ</code></td><td>Save and quit editor</td></tr>
+            <tr><td><code>:q</code></td><td>Quit (only if no unsaved changes)</td></tr>
+            <tr><td><code>:q!</code></td><td>Force quit and discard changes</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">3. Undo &amp; Redo</div>
+        <div class="card-body">
+          <table>
+            <tr><td><code>u</code></td><td>Undo last change</td></tr>
+            <tr><td><code>U</code></td><td>Restore entire current line</td></tr>
+            <tr><td><code>Ctrl + r</code></td><td>Redo undone change</td></tr>
+            <tr><td><code>.</code></td><td>Repeat last editing command</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- COLUMN 2 -->
+    <div>
+      <div class="card">
+        <div class="card-title">4. Cursor Navigation</div>
+        <div class="card-body">
+          <table>
+            <tr><td><code>h</code> / <code>j</code> / <code>k</code> / <code>l</code></td><td>Move Left / Down / Up / Right</td></tr>
+            <tr><td><code>w</code> / <code>b</code></td><td>Jump forward / backward by word</td></tr>
+            <tr><td><code>0</code> / <code>$</code></td><td>Jump to start / end of line</td></tr>
+            <tr><td><code>gg</code> / <code>G</code></td><td>Jump to top / bottom of file</td></tr>
+            <tr><td><code>15G</code> or <code>:15</code></td><td>Jump directly to line 15</td></tr>
+            <tr><td><code>Ctrl + d</code> / <code>u</code></td><td>Scroll half-page down / up</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">5. Cut, Copy &amp; Paste</div>
+        <div class="card-body">
+          <table>
+            <tr><td><code>yy</code></td><td>Yank (copy) entire current line</td></tr>
+            <tr><td><code>3yy</code></td><td>Yank (copy) 3 lines</td></tr>
+            <tr><td><code>yw</code></td><td>Yank (copy) from cursor to end of word</td></tr>
+            <tr><td><code>p</code></td><td>Paste clipboard after/below cursor</td></tr>
+            <tr><td><code>P</code></td><td>Paste clipboard before/above cursor</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- COLUMN 3 -->
+    <div>
+      <div class="card">
+        <div class="card-title">6. Deleting &amp; Replacing</div>
+        <div class="card-body">
+          <table>
+            <tr><td><code>x</code></td><td>Delete single character under cursor</td></tr>
+            <tr><td><code>dd</code></td><td>Delete (cut) entire current line</td></tr>
+            <tr><td><code>3dd</code></td><td>Delete (cut) 3 lines</td></tr>
+            <tr><td><code>dw</code></td><td>Delete from cursor to end of word</td></tr>
+            <tr><td><code>D</code></td><td>Delete from cursor to end of line</td></tr>
+            <tr><td><code>r</code></td><td>Replace single character under cursor</td></tr>
+            <tr><td><code>cw</code></td><td>Change (replace) word</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">7. Search &amp; Replace</div>
+        <div class="card-body">
+          <table>
+            <tr><td><code>/word</code></td><td>Search forward for "word"</td></tr>
+            <tr><td><code>?word</code></td><td>Search backward for "word"</td></tr>
+            <tr><td><code>n</code> / <code>N</code></td><td>Next / previous search match</td></tr>
+            <tr><td><code>:%s/old/new/g</code></td><td>Replace all "old" with "new" in file</td></tr>
+            <tr><td><code>:set number</code></td><td>Show line numbers</td></tr>
+          </table>
+          <div class="note">Reference: GoSquared VI Help Sheet (https://gosquared.com) &mdash; Standalone Offline Sheet</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    Classic Terminal Reference &mdash; Saved as Local Offline HTML/PDF Sheet
+  </div>
+</div>
+</body>
+</html>
