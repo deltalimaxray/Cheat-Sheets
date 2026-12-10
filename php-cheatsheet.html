@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>PHP Standard Syntax &amp; Server Cheat Sheet</title>
+<!-- Standalone offline PHP wall-reference sheet -->
+<style>
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 13px;
+    line-height: 1.4;
+    color: #1e293b;
+    background-color: #f8fafc;
+    margin: 0;
+    padding: 20px;
+  }
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+  }
+  .header {
+    background-color: #0f172a;
+    color: #ffffff;
+    padding: 14px 20px;
+    border-radius: 6px;
+    margin-bottom: 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .header h1 { margin: 0; font-size: 20px; letter-spacing: 0.5px; }
+  .header span { font-size: 12px; color: #94a3b8; }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+  @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+  .card {
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    overflow: hidden;
+    background: #ffffff;
+    margin-bottom: 16px;
+  }
+  .card-title {
+    background-color: #f1f5f9;
+    color: #0f172a;
+    font-weight: 700;
+    font-size: 12px;
+    padding: 8px 12px;
+    border-bottom: 1px solid #e2e8f0;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .card-body { padding: 10px 12px; }
+  table { width: 100%; border-collapse: collapse; margin-bottom: 6px; }
+  td { padding: 4px 4px; border-bottom: 1px solid #f1f5f9; vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  code {
+    font-family: "Courier New", Courier, monospace;
+    background-color: #fef2f2;
+    color: #b91c1c;
+    padding: 1px 4px;
+    border-radius: 3px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  pre {
+    font-family: "Courier New", Courier, monospace;
+    background-color: #0f172a;
+    color: #f8fafc;
+    padding: 10px;
+    border-radius: 5px;
+    font-size: 11.5px;
+    line-height: 1.35;
+    margin: 6px 0 0 0;
+    overflow-x: auto;
+  }
+  .note { font-size: 11.5px; color: #64748b; margin-top: 6px; }
+  .footer {
+    margin-top: 8px;
+    padding-top: 12px;
+    border-top: 1px solid #e2e8f0;
+    text-align: center;
+    font-size: 12px;
+    color: #475569;
+  }
+  @media print {
+    @page { size: landscape; margin: 10mm; }
+    body { background: #fff; padding: 0; }
+    .container { border: none; box-shadow: none; padding: 0; max-width: 100%; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <h1>PHP STANDARD SYNTAX &amp; SERVER CHEAT SHEET</h1>
+    <span>Quick Wall-Reference for Server-Side Scripting</span>
+  </div>
+
+  <div class="grid">
+    <!-- COLUMN 1 -->
+    <div>
+      <div class="card">
+        <div class="card-title">1. Tags, Variables &amp; Output</div>
+        <div class="card-body">
+          <table>
+            <tr><td><code>&lt;?php ... ?&gt;</code></td><td>Standard PHP opening &amp; closing tags</td></tr>
+            <tr><td><code>$name = "Alex";</code></td><td>Variables always start with <code>$</code></td></tr>
+            <tr><td><code>define("PI", 3.14);</code></td><td>Define a global constant</td></tr>
+            <tr><td><code>echo "Hi " . $name;</code></td><td>Output text (<code>.</code> joins strings)</td></tr>
+            <tr><td><code>var_dump($val);</code></td><td>Print variable type &amp; value for debugging</td></tr>
+            <tr><td><code>php -S localhost:8000</code></td><td>Built-in local CLI dev server</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">2. Conditionals &amp; Loops</div>
+        <div class="card-body">
+<pre>if ($score &gt;= 100) {
+  echo "Level Up!";
+} elseif ($score &gt; 0) {
+  echo "Keep going";
+} else {
+  echo "Game Over";
+}
+
+foreach ($items as $key =&gt; $val) {
+  echo "$key: $val";
+}</pre>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">3. Functions &amp; Includes</div>
+        <div class="card-body">
+<pre>function add($a, $b = 1) {
+  return $a + $b;
+}
+
+require_once "config.php"; // Fatal if missing
+include "header.php";      // Warning if missing</pre>
+        </div>
+      </div>
+    </div>
+
+    <!-- COLUMN 2 -->
+    <div>
+      <div class="card">
+        <div class="card-title">4. Arrays &amp; String Helpers</div>
+        <div class="card-body">
+          <table>
+            <tr><td><code>$arr = [1, 2, 3];</code></td><td>Indexed array</td></tr>
+            <tr><td><code>$user = ["id" =&gt; 5];</code></td><td>Associative (key-value) array</td></tr>
+            <tr><td><code>count($arr)</code></td><td>Number of elements in array</td></tr>
+            <tr><td><code>in_array("a", $arr)</code></td><td>Check if value exists in array</td></tr>
+            <tr><td><code>explode(",", $str)</code></td><td>Split string into array</td></tr>
+            <tr><td><code>implode(",", $arr)</code></td><td>Join array elements into string</td></tr>
+            <tr><td><code>strlen($str)</code> / <code>trim($str)</code></td><td>String length &amp; strip whitespace</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">5. Superglobals &amp; Forms</div>
+        <div class="card-body">
+          <table>
+            <tr><td><code>$_GET["q"]</code></td><td>URL query parameters (<code>?q=test</code>)</td></tr>
+            <tr><td><code>$_POST["email"]</code></td><td>Submitted HTML form POST data</td></tr>
+            <tr><td><code>$_SESSION["user"]</code></td><td>Persistent user session data</td></tr>
+            <tr><td><code>$_SERVER["REQUEST_METHOD"]</code></td><td>HTTP method (<code>GET</code> or <code>POST</code>)</td></tr>
+            <tr><td><code>htmlspecialchars($s)</code></td><td>Escape HTML chars for safe output</td></tr>
+          </table>
+          <div class="note">Call <code>session_start();</code> at the very top of the file before using <code>$_SESSION</code>.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- COLUMN 3 -->
+    <div>
+      <div class="card">
+        <div class="card-title">6. File System &amp; JSON</div>
+        <div class="card-body">
+<pre>// Read &amp; Write Files
+$txt = file_get_contents("data.txt");
+file_put_contents("log.txt", "Saved\n", FILE_APPEND);
+
+if (file_exists("data.json")) {
+  $obj = json_decode($txt, true); // As array
+  $str = json_encode($obj, JSON_PRETTY_PRINT);
+}</pre>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">7. Dates, Headers &amp; Control</div>
+        <div class="card-body">
+          <table>
+            <tr><td><code>date("Y-m-d H:i:s")</code></td><td>Format current server date/time</td></tr>
+            <tr><td><code>time()</code></td><td>Current Unix timestamp in seconds</td></tr>
+            <tr><td><code>header("Location: /");</code></td><td>Redirect browser (call <code>exit;</code> after)</td></tr>
+            <tr><td><code>isset($x)</code> / <code>empty($x)</code></td><td>Check if variable is set / empty</td></tr>
+            <tr><td><code>die("Error message");</code></td><td>Stop script execution immediately</td></tr>
+          </table>
+          <div class="note">Reference: GoSquared PHP Help Sheet (https://gosquared.com)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    Classic External Reference: <a href="https://www.gosquared.com/resources/" target="_blank">https://www.gosquared.com/</a> &mdash; GoSquared PDF PHP Help Sheet
+  </div>
+</div>
+</body>
+</html>
