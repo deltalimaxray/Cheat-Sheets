@@ -134,8 +134,8 @@
     </tbody>
   </table>
 
-  <div class="meta-footer">
-    <span>GNU / FTP Dynamic Folder Scanner (MooTools Request.JSON) &bull; OMIT=[.js, .css, index.html]</span>
+    <div class="meta-footer">
+    <span>GNU / FTP Dynamic Folder Scanner &bull; Powered by MooTools 1.6.0 &amp; Google A.I. &bull; OMIT=[.js, .css, index.html]</span>
     <span id="itemCount">Scanning /Cheat-Sheets/ folder...</span>
   </div>
 </div>
@@ -146,7 +146,6 @@
   const REPO  = 'Cheat-Sheets';
   const OMIT_EXTS = ['js', 'css'];
 
-  // Optional semantic keyword enrichment for known sheets
   const META = {
     'html-cheatsheet.html': 'Standard <span class="kw-group">HTML5 Boilerplate</span> &amp; <span class="kw-group">Core Tags</span> wall reference',
     'css-cheatsheet.html': 'Standard <span class="kw-group">CSS3 Box Model</span>, <span class="kw-group">Flexbox &amp; Grid</span> layout sheet',
@@ -218,7 +217,7 @@
     filterInput.addEventListener('input', refresh);
     htmlToggle.addEventListener('change', refresh);
 
-        document.querySelectorAll('th[data-sort]').forEach(th => {
+    document.querySelectorAll('th[data-sort]').forEach(th => {
       let asc = true;
       th.addEventListener('click', () => {
         const key = th.getAttribute('data-sort');
@@ -241,7 +240,7 @@
   }
 
   const boot = () => {
-    const apiUrl = `https://github.com{OWNER}/${REPO}/contents/`;
+    const apiUrl = 'https://github.com' + OWNER + '/' + REPO + '/contents/';
     const fallback = Object.keys(META).map(name => ({ name, type: 'file', size: 12288 }));
 
     if (window.MooTools && window.Request && Request.JSON) {
