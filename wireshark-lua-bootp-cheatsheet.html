@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Wireshark Display Filters, Lua Dissectors &amp; BOOTP/DHCP Reference Sheet</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 12.5px;
+    line-height: 1.38;
+    color: #1e293b;
+    background-color: #f8fafc;
+    margin: 0;
+    padding: 18px;
+  }
+  .container {
+    max-width: 1260px;
+    margin: 0 auto;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 18px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+  }
+  .header {
+    background-color: #0f172a;
+    color: #ffffff;
+    padding: 12px 18px;
+    border-radius: 6px;
+    margin-bottom: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .header h1 { margin: 0; font-size: 18px; letter-spacing: 0.4px; }
+  .header span { font-size: 11.5px; color: #94a3b8; }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+  }
+  @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+  .card {
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    overflow: hidden;
+    background: #ffffff;
+    margin-bottom: 14px;
+  }
+  .card-title {
+    background-color: #f1f5f9;
+    color: #0f172a;
+    font-weight: 700;
+    font-size: 11.5px;
+    padding: 7px 10px;
+    border-bottom: 1px solid #e2e8f0;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+  }
+  .card-body { padding: 8px 10px; }
+  table { width: 100%; border-collapse: collapse; margin-bottom: 4px; }
+  td { padding: 3.5px 4px; border-bottom: 1px solid #f1f5f9; vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  code {
+    font-family: "Courier New", Courier, monospace;
+    background-color: #fef2f2;
+    color: #b91c1c;
+    padding: 1px 4px;
+    border-radius: 3px;
+    font-size: 11.5px;
+    font-weight: 600;
+  }
+  pre {
+    font-family: "Courier New", Courier, monospace;
+    background-color: #0f172a;
+    color: #f8fafc;
+    padding: 7px 9px;
+    border-radius: 5px;
+    font-size: 10.6px;
+    line-height: 1.32;
+    margin: 4px 0 0 0;
+    overflow-x: auto;
+  }
+  .note { font-size: 11px; color: #64748b; margin-top: 5px; }
+  .footer {
+    margin-top: 6px;
+    padding-top: 10px;
+    border-top: 1px solid #e2e8f0;
+    text-align: center;
+    font-size: 11.5px;
+    color: #475569;
+  }
+  @media print {
+    @page { size: landscape; margin: 8mm; }
+    body { background: #fff; padding: 0; }
+    .container { border: none; box-shadow: none; padding: 0; max-width: 100%; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <h1>WIRESHARK DISPLAY FILTERS, LUA DISSECTORS &amp; BOOTP / DHCP SHEET</h1>
+    <span>Single-Page Packet Analysis &bull; BPF Capture, Display Filters, Lua Proto API &amp; BOOTP (RFC 951)</span>
+  </div>
+
+  <div class="grid">
+    <!-- COLUMN 1: WIRESHARK FILTERS & TSHARK -->
+    <div>
+      <div class="card">
+        <div class="card-title">1. Essential Display &amp; Capture Filters</div>
+        <div class="card-body">
+          <table>
+            <tr><td><code>ip.addr == 10.0.0.1</code></td><td>Match source or destination IPv4</td></tr>
+            <tr><td><code>tcp.port in {80 443 8080}</code></td><td>Match set of TCP ports cleanly</td></tr>
+            <tr><td><code>tcp.flags.syn == 1 &amp;&amp; tcp.flags.ack == 0</code></td><td>Isolate initial TCP SYN handshakes</td></tr>
+            <tr><td><code>tcp.analysis.retransmission</code></td><td>Highlight packet loss &amp; retransmissions</td></tr>
+            <tr><td><code>frame contains "SYNC"</code></td><td>Search raw ASCII string inside frame bytes</td></tr>
+            <tr><td><code>eth[0:6] == 00:11:22:33:44:55</code></td><td>Byte-slice offset filter on raw Ethernet header</td></tr>
+            <tr><td><strong>BPF Capture Filter</strong></td><td><code>udp port 67 or udp port 68</code> (set before capture)</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">2. <code>tshark</code> CLI &amp; Lua Script Loading</div>
+        <div class="card-body">
+<pre># Capture BOOTP/DHCP traffic to pcapng
+tshark -i eth0 -f "udp port 67 or 68" -w bootp.pcapng
+
+# Run custom Lua dissector headlessly
+tshark -X lua_script:sector_proto.lua -r dump.pcap -V</pre>
+          <div class="note">Drop <code>.lua</code> files into Wireshark's Personal Lua Plugins folder (<em>Help &rarr; About Wireshark &rarr; Folders</em>) for auto-loading.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- COLUMN 2: WIRESHARK LUA DISSECTOR API -->
+    <div>
+      <div class="card">
+        <div class="card-title">3. Custom Lua Protocol Dissector (<code>Proto</code>)</div>
+        <div class="card-body">
+<pre>-- Save as sector_proto.lua
+local p_sec = Proto("cdsec", "CD Sector Packet")
+
+local f_sync = ProtoField.bytes("cdsec.sync", "12B Sync")
+local f_msf  = ProtoField.uint24("cdsec.msf", "MSF Addr", base.HEX)
+local f_mode = ProtoField.uint8("cdsec.mode", "Sector Mode", base.DEC)
+p_sec.fields = { f_sync, f_msf, f_mode }
+
+function p_sec.dissector(tvb, pinfo, tree)
+  if tvb:len() &lt; 16 then return end
+  pinfo.cols.protocol = "CDSEC"
+  local sub = tree:add(p_sec, tvb(0, 16), "Sector Header")
+  sub:add(f_sync, tvb(0, 12))
+  sub:add(f_msf,  tvb(12, 3))
+  sub:add(f_mode, tvb(15, 1))
+end
+
+-- Bind dissector to UDP Port 9000
+local udp_table = DissectorTable.get("udp.port")
+udp_table:add(9000, p_sec)</pre>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">4. Core Lua <code>Tvb</code> &amp; <code>ProtoField</code> Helpers</div>
+        <div class="card-body">
+          <table>
+            <tr><td><code>tvb(offset, len):uint()</code></td><td>Read big-endian unsigned int (<code>:le_uint()</code> for little-endian)</td></tr>
+            <tr><td><code>tvb(offset, len):string()</code></td><td>Extract ASCII string slice from packet buffer</td></tr>
+            <tr><td><code>Field.new("bootp.option.type")</code></td><td>Tap existing Wireshark protocol fields inside Lua</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- COLUMN 3: BOOTP / DHCP ARCHITECTURE -->
+    <div>
+      <div class="card">
+        <div class="card-title">5. BOOTP &amp; DHCP Packet Header (RFC 951 / 2131)</div>
+        <div class="card-body">
+          <table>
+            <tr><td><strong>UDP Ports</strong></td><td><code>UDP 67</code> (Server / Relay) &amp; <code>UDP 68</code> (Client)</td></tr>
+            <tr><td><code>op</code> <em>(1B)</em> / <code>htype</code> <em>(1B)</em></td><td><code>1</code> = BOOTREQUEST, <code>2</code> = BOOTREPLY; <code>1</code> = Ethernet</td></tr>
+            <tr><td><code>xid</code> <em>(4B)</em></td><td>Transaction ID matching client request to server reply</td></tr>
+            <tr><td><code>ciaddr</code> / <code>yiaddr</code> <em>(4B ea)</em></td><td>Client IP &amp; <strong>"Your" Assigned IP</strong> offered by server</td></tr>
+            <tr><td><code>siaddr</code> / <code>giaddr</code> <em>(4B ea)</em></td><td>Next TFTP Boot Server IP &amp; Relay Agent Gateway IP</td></tr>
+            <tr><td><code>chaddr</code> <em>(16B)</em></td><td>Client Hardware (MAC) Address (padded to 16 bytes)</td></tr>
+            <tr><td><code>sname</code> / <code>file</code></td><td>64B Server Hostname &amp; 128B PXE/TFTP Boot Filename</td></tr>
+            <tr><td><code>Magic Cookie</code> <em>(4B)</em></td><td><code>63.82.53.63</code> (<code>0x63825363</code>) starts Vendor/DHCP Options</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">6. Key BOOTP / DHCP Filters &amp; Options</div>
+        <div class="card-body">
+          <table>
+            <tr><td><code>bootp</code> / <code>dhcp</code></td><td>Display all BOOTP/DHCP frames (<code>dhcp</code> in newer builds)</td></tr>
+            <tr><td><code>bootp.option.dhcp == 1</code></td><td>Filter DORA messages (<code>1</code>=Discover, <code>2</code>=Offer, <code>3</code>=Req, <code>5</code>=Ack)</td></tr>
+            <tr><td><code>Option 53 / 54 / 51</code></td><td>DHCP Message Type, Server Identifier, IP Lease Time</td></tr>
+            <tr><td><code>Option 66 / 67</code></td><td>TFTP Server Name &amp; Network Bootfile Name (PXE)</td></tr>
+          </table>
+          <div class="note"><strong>BOOTP vs. DHCP:</strong> DHCP extends the fixed 300-byte BOOTP packet format using the <code>0x63825363</code> magic cookie and dynamic TLV options.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    Wireshark Display Filters, Lua Dissectors &amp; BOOTP / DHCP Packet Reference &mdash; Powered by Google A.I.
+  </div>
+</div>
+</body>
+</html>
