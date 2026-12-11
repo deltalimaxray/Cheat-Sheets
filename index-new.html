@@ -323,6 +323,12 @@
       finish(fallback);
     }
   };
+ if (window.MooTools) {
+    window.addEvent('domready', boot);
+  } else {
+    document.addEventListener('DOMContentLoaded', boot);
+  }
+})();
 </script>
 </body>
 </html>
