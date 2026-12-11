@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Cisco CCIE Enterprise Infrastructure (CCIE EI) Master Reference Sheet</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 12.5px;
+    line-height: 1.38;
+    color: #1e293b;
+    background-color: #f8fafc;
+    margin: 0;
+    padding: 18px;
+  }
+  .container {
+    max-width: 1260px;
+    margin: 0 auto;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 18px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+  }
+  .header {
+    background-color: #0f172a;
+    color: #ffffff;
+    padding: 12px 18px;
+    border-radius: 6px;
+    margin-bottom: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .header h1 { margin: 0; font-size: 18px; letter-spacing: 0.4px; }
+  .header span { font-size: 11.5px; color: #94a3b8; }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+  }
+  @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+  .card {
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    overflow: hidden;
+    background: #ffffff;
+    margin-bottom: 14px;
+  }
+  .card-title {
+    background-color: #f1f5f9;
+    color: #0f172a;
+    font-weight: 700;
+    font-size: 11.5px;
+    padding: 7px 10px;
+    border-bottom: 1px solid #e2e8f0;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+  }
+  .card-body { padding: 8px 10px; }
+  table { width: 100%; border-collapse: collapse; margin-bottom: 4px; }
+  th {
+    text-align: left;
+    font-size: 11px;
+    color: #475569;
+    border-bottom: 1px solid #cbd5e1;
+    padding: 3px 4px;
+  }
+  td { padding: 3.5px 4px; border-bottom: 1px solid #f1f5f9; vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  code {
+    font-family: "Courier New", Courier, monospace;
+    background-color: #fef2f2;
+    color: #b91c1c;
+    padding: 1px 4px;
+    border-radius: 3px;
+    font-size: 11.5px;
+    font-weight: 600;
+  }
+  pre {
+    font-family: "Courier New", Courier, monospace;
+    background-color: #0f172a;
+    color: #f8fafc;
+    padding: 7px 9px;
+    border-radius: 5px;
+    font-size: 10.6px;
+    line-height: 1.32;
+    margin: 4px 0 0 0;
+    overflow-x: auto;
+  }
+  .note { font-size: 11px; color: #64748b; margin-top: 5px; }
+  .footer {
+    margin-top: 6px;
+    padding-top: 10px;
+    border-top: 1px solid #e2e8f0;
+    text-align: center;
+    font-size: 11.5px;
+    color: #475569;
+  }
+  @media print {
+    @page { size: landscape; margin: 8mm; }
+    body { background: #fff; padding: 0; }
+    .container { border: none; box-shadow: none; padding: 0; max-width: 100%; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <h1>CISCO CCIE ENTERPRISE INFRASTRUCTURE (CCIE EI) CHEAT SHEET</h1>
+    <span>Single-Page Master Reference &bull; MPLS L3VPN, MP-BGP VPNv4, DMVPN Phase 3, VXLAN EVPN, Multicast &amp; QoS</span>
+  </div>
+
+  <div class="grid">
+    <!-- COLUMN 1 -->
+    <div>
+      <div class="card">
+        <div class="card-title">1. MPLS L3VPN, LDP &amp; MP-BGP VPNv4</div>
+        <div class="card-body">
+<pre>vrf definition CUST_A
+ rd 65000:100
+ address-family ipv4
+  route-target export 65000:100
+  route-target import 65000:100
+
+mpls ip
+mpls label protocol ldp
+interface g0/0
+ mpls ip
+
+router bgp 65000
+ neighbor 10.0.0.2 remote-as 65000
+ neighbor 10.0.0.2 update-source Loopback0
+ address-family vpnv4
+  neighbor 10.0.0.2 activate
+  neighbor 10.0.0.2 send-community extended
+ address-family ipv4 vrf CUST_A
+  redistribute ospf 10 vrf CUST_A</pre>
+          <div class="note"><strong>Label Stack:</strong> Outer Transport Label (LDP/RSVP) + Inner VPN Label (MP-BGP). PHP pops outer label at penultimate P router.</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">2. MPLS Label &amp; Verification Commands</div>
+        <div class="card-body">
+          <table>
+            <tr><td><code>show mpls forwarding-table</code></td><td>Inspect LFIB incoming/outgoing label bindings</td></tr>
+            <tr><td><code>show bgp vpnv4 unicast all</code></td><td>Verify RD + Route-Target VPNv4 prefixes</td></tr>
+            <tr><td><code>show ip cef vrf CUST_A detail</code></td><td>Verify VRF CEF recursion &amp; pushed label stack</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- COLUMN 2 -->
+    <div>
+      <div class="card">
+        <div class="card-title">3. DMVPN Phase 3 (mGRE + NHRP Redirect)</div>
+        <div class="card-body">
+<pre>! Hub Tunnel Configuration
+interface Tunnel0
+ ip address 172.16.0.1 255.255.255.0
+ ip nhrp network-id 1
+ ip nhrp redirect
+ tunnel source g0/0
+ tunnel mode gre multipoint
+ tunnel protection ipsec profile DMVPN_PROF
+
+! Spoke Tunnel Configuration
+interface Tunnel0
+ ip address 172.16.0.2 255.255.255.0
+ ip nhrp network-id 1
+ ip nhrp nhs 172.16.0.1 nbma 198.51.100.1 multicast
+ ip nhrp shortcut
+ tunnel source g0/0
+ tunnel mode gre multipoint</pre>
+          <div class="note"><strong>Phase 3 Advantage:</strong> Hub sends NHRP Traffic Indication; spokes build direct spoke-to-spoke tunnels via <code>ip nhrp shortcut</code> without breaking route summarization.</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">4. VXLAN / BGP EVPN Overlay Route Types</div>
+        <div class="card-body">
+          <table>
+            <tr><td><code>Type 2 (MAC/IP)</code></td><td>Advertises host MAC &amp; IP bindings across VTEPs (UDP 4789)</td></tr>
+            <tr><td><code>Type 3 (IMET)</code></td><td>Inclusive Multicast Ethernet Tag for BUM traffic replication</td></tr>
+            <tr><td><code>Type 5 (IP Prefix)</code></td><td>Inter-subnet external IP routing across L3 VNI</td></tr>
+            <tr><td><code>Anycast Gateway</code></td><td>Same virtual IP &amp; MAC on every Leaf VTEP for seamless mobility</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- COLUMN 3 -->
+    <div>
+      <div class="card">
+        <div class="card-title">5. Multicast PIM Sparse-Mode &amp; Anycast RP</div>
+        <div class="card-body">
+<pre>ip multicast-routing
+interface g0/1
+ ip pim sparse-mode
+
+ip pim rp-address 10.255.255.100
+ip msdp peer 10.0.0.2 connect-source Loopback0
+ip msdp originator-id Loopback0</pre>
+          <table>
+            <tr><td><code>(*, G)</code> / <code>(S, G)</code></td><td>Shared Tree (RPT via RP) vs. Shortest-Path Tree (SPT)</td></tr>
+            <tr><td><code>RPF Check</code></td><td>Reverse Path Forwarding drops packets if incoming interface &ne; unicast route back to Source/RP</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">6. QoS DiffServ (MQC) &amp; Packet Capture</div>
+        <div class="card-body">
+<pre>class-map match-any VOICE
+ match dscp ef
+policy-map WAN_QOS
+ class VOICE
+  priority percent 30
+ class class-default
+  fair-queue
+  random-detect dscp-based</pre>
+          <table>
+            <tr><td><code>EF (46)</code> / <code>AF41 (34)</code></td><td>Expedited Forwarding (LLQ Voice) &amp; Assured Video</td></tr>
+            <tr><td><code>monitor capture CAP ...</code></td><td>Embedded Packet Capture (EPC) directly on IOS-XE</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    Cisco CCIE Enterprise Infrastructure (CCIE EI) Single-Page Master Reference &mdash; Powered by Google A.I. &amp; Standalone Offline Archive
+  </div>
+</div>
+</body>
+</html>
