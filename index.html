@@ -46,7 +46,7 @@
   .controls-bar {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 8px;
     flex-wrap: wrap;
     font-size: 12px;
   }
@@ -56,19 +56,46 @@
     padding: 4px 8px;
     border: 1px solid #64748b;
     border-radius: 3px;
-    width: 210px;
+    width: 195px;
   }
-  .omit-label {
+  .ext-bar {
     display: inline-flex;
     align-items: center;
-    gap: 5px;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .ext-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
     background: #f1f5f9;
     border: 1px solid #cbd5e1;
-    padding: 3px 8px;
+    padding: 3px 7px;
     border-radius: 3px;
     cursor: pointer;
     user-select: none;
     font-weight: 700;
+    font-size: 11.5px;
+  }
+  .ext-pill.locked {
+    opacity: 0.65;
+    cursor: not-allowed;
+  }
+  .lock-btn {
+    font-family: "Courier New", Courier, monospace;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 4px 9px;
+    border-radius: 3px;
+    border: 1px solid #0f172a;
+    background: #0f172a;
+    color: #38bdf8;
+    cursor: pointer;
+  }
+  .lock-btn.unlocked {
+    background: #fef2f2;
+    color: #b91c1c;
+    border-color: #b91c1c;
   }
   table.dir-list {
     width: 100%;
@@ -127,10 +154,11 @@
       <span class="edu-badge">EDUCATIONAL &amp; NON-COMMERCIAL USE ONLY</span>
     </div>
     <div class="controls-bar">
-      <label class="omit-label">
-        <input type="checkbox" id="htmlOnlyToggle" checked> Omit .md / .js / .css (HTML Only)
-      </label>
-      <input type="text" id="dirFilter" placeholder="filter filename or keyword...">
+      <button type="button" class="lock-btn" id="permToggleBtn" title="Toggle Public Read-Only (r--) vs Write Filter Mode (rw-)">
+        MODE: PUBLIC READ-ONLY (r--)
+      </button>
+      <div class="ext-bar" id="extContainer"></div>
+      <input type="text" id="dirFilter" placeholder="filter filename..." disabled>
     </div>
   </div>
 
@@ -163,7 +191,7 @@
 (function() {
   const OWNER = 'deltalimaxray';
   const REPO  = 'Cheat-Sheets';
-  const OMIT_EXTS = [ 'md', 'js', 'css'];
+  let isReadOnly = true;
 
   const META = {
     'ad-evolution-lineage.html': '<span class="kw-group">NT 4.0 SAM &rarr; Server 2025</span> evolution &amp; <span class="kw-group">SolarWinds SAM/SNMP</span>',
@@ -197,138 +225,150 @@
   };
 
   function autoLabel(filename) {
-    if (META[filename]) return META[filename];
-    const clean = filename.replace(/\.[^.]+$/, '').replace(/[-_]+/g, ' ');
-    return `<span class="kw-group">${clean}</span> educational reference sheet`;
-  }
-
-    function renderEntries(entries) {
-    const tbody = document.getElementById('dirBody');
-    const filterInput = document.getElementById('dirFilter');
-    const htmlToggle = document.getElementById('htmlOnlyToggle');
-
-    entries
-      .filter(f => f.type === 'file' && f.name.toLowerCase() !== 'index.html' && f.name.toLowerCase() !== 'index-new.html' && !f.name.startsWith('.'))
-      .sort((a, b) => a.name.toLowerCase().localeCompare(b.name.toLowerCase()))
-      .forEach(f => {
-        const ext = (f.name.split('.').pop() || '').toLowerCase();
-        const kb = Math.max(1, Math.round((f.size || 0) / 1024));
-        const tr = document.createElement('tr');
-        tr.setAttribute('data-ext', ext);
-        tr.setAttribute('data-name', f.name);
-        tr.setAttribute('data-size', f.size || 0);
-
-        const tdIcon = document.createElement('td');
-        tdIcon.className = 'icon-col';
-        tdIcon.textContent = '[' + ext.slice(0, 3).toUpperCase() + ']';
-
-        const tdName = document.createElement('td');
-        tdName.className = 'name-col';
-        const link = document.createElement('a');
-        link.href = encodeURI(f.name);
-        link.textContent = f.name;
-        tdName.appendChild(link);
-
-        const tdSize = document.createElement('td');
-        tdSize.className = 'size-col';
-        tdSize.textContent = kb + 'K';
-
-        const tdDesc = document.createElement('td');
-        tdDesc.className = 'desc-col';
-        tdDesc.innerHTML = autoLabel(f.name);
-
-        tr.appendChild(tdIcon);
-        tr.appendChild(tdName);
-        tr.appendChild(tdSize);
-        tr.appendChild(tdDesc);
-        tbody.appendChild(tr);
-      });
-
-    const rows = Array.from(tbody.querySelectorAll('tr')).slice(1);
-
-    const refresh = () => {
-      const q = filterInput.value.toLowerCase().trim();
-      const omit = htmlToggle.checked;
-      let count = 0;
-      rows.forEach(tr => {
-        const ext = tr.getAttribute('data-ext');
-        const hiddenByExt = omit && OMIT_EXTS.indexOf(ext) !== -1;
-        const match = !hiddenByExt && (!q || tr.textContent.toLowerCase().indexOf(q) !== -1);
-        tr.style.display = match ? '' : 'none';
-        if (match) count++;
-      });
-      document.getElementById('itemCount').textContent = count + ' files listed in /' + REPO + '/ (A\u2013Z Sorted)';
-    };
-
-    filterInput.addEventListener('input', refresh);
-    htmlToggle.addEventListener('change', refresh);
-
-    document.querySelectorAll('th[data-sort]').forEach(th => {
-      let asc = true;
-      th.addEventListener('click', () => {
-        const key = th.getAttribute('data-sort');
-        rows.sort((a, b) => {
-          if (key === 'size') {
-            return asc
-              ? parseInt(a.getAttribute('data-size'), 10) - parseInt(b.getAttribute('data-size'), 10)
-              : parseInt(b.getAttribute('data-size'), 10) - parseInt(a.getAttribute('data-size'), 10);
-          }
-          const va = (a.getAttribute('data-' + key) || a.textContent).toLowerCase();
-          const vb = (b.getAttribute('data-' + key) || b.textContent).toLowerCase();
-          return asc ? va.localeCompare(vb) : vb.localeCompare(va);
-        });
-        asc = !asc;
-        rows.forEach(r => tbody.appendChild(r));
-      });
-    });
-
-    refresh();
-  }
-
-    const boot = () => {
-    const host = ['api', 'github', 'com'].join('.');
-    const apiUrl = 'https://' + host + '/repos/' + OWNER + '/' + REPO + '/contents/';
-    const fallback = Object.keys(META).map(name => ({ name, type: 'file', size: 12288 }));
-    let done = false;
-
-    const finish = (list) => {
-      if (done) return;
-      done = true;
-      renderEntries(list);
-      if (window.MooTools && window.Fx && Fx.Tween) {
-        $$('#dirBody tr').each((tr, idx) => {
-          tr.setStyle('opacity', 0);
-          setTimeout(() => tr.tween('opacity', 1), Math.min(idx * 25, 600));
-        });
-      }
-    };
-
-    const timer = setTimeout(() => finish(fallback), 2500);
-
-    if (window.MooTools && window.Request && Request.JSON) {
-      const req = new Request.JSON({
-        url: apiUrl,
-        secure: false,
-        onSuccess: data => {
-          clearTimeout(timer);
-          finish(Array.isArray(data) ? data : fallback);
-        },
-        onFailure: () => {
-          clearTimeout(timer);
-          finish(fallback);
-        }
-      });
-      delete req.headers['X-Requested-With'];
-      req.get();
-    } else {
-      finish(fallback);
-    }
-  };
- if (window.MooTools) {
-    window.addEvent('domready', boot);
-  } else {
-    document.addEventListener('DOMContentLoaded', boot);
-  }
+if (META[filename]) return META[filename];
+const clean = filename.replace(/.[^.]+$/, '').replace(/[-_]+/g, ' ');
+return '' + clean + ' educational reference sheet';
+}
+function renderEntries(entries) {
+const tbody = document.getElementById('dirBody');
+const filterInput = document.getElementById('dirFilter');
+const extContainer = document.getElementById('extContainer');
+const discoveredExts = new Set(['html']);
+const validFiles = entries
+.filter(f => f.type === 'file' && f.name.toLowerCase() !== 'index.html' && f.name.toLowerCase() !== 'index-new.html' && !f.name.startsWith('.'))
+.sort((a, b) => a.name.toLowerCase().localeCompare(b.name.toLowerCase()));
+validFiles.forEach(f => {
+const ext = (f.name.split('.').pop() || '').toLowerCase();
+discoveredExts.add(ext);
+const kb = Math.max(1, Math.round((f.size || 0) / 1024));
+const tr = document.createElement('tr');
+tr.setAttribute('data-ext', ext);
+tr.setAttribute('data-name', f.name);
+tr.setAttribute('data-size', f.size || 0);
+const tdIcon = document.createElement('td');
+tdIcon.className = 'icon-col';
+tdIcon.textContent = '[' + ext.slice(0, 3).toUpperCase() + ']';
+const tdName = document.createElement('td');
+tdName.className = 'name-col';
+const link = document.createElement('a');
+link.href = encodeURI(f.name);
+link.textContent = f.name;
+tdName.appendChild(link);
+const tdSize = document.createElement('td');
+tdSize.className = 'size-col';
+tdSize.textContent = kb + 'K';
+const tdDesc = document.createElement('td');
+tdDesc.className = 'desc-col';
+tdDesc.innerHTML = autoLabel(f.name);
+tr.appendChild(tdIcon);
+tr.appendChild(tdName);
+tr.appendChild(tdSize);
+tr.appendChild(tdDesc);
+tbody.appendChild(tr);
+});
+// Build dynamic format checkboxes (only .html checked by default)
+Array.from(discoveredExts).sort().forEach(ext => {
+const lbl = document.createElement('label');
+lbl.className = 'ext-pill locked';
+const cb = document.createElement('input');
+cb.type = 'checkbox';
+cb.value = ext;
+cb.checked = (ext === 'html');
+cb.disabled = true;
+cb.addEventListener('change', refresh);
+lbl.appendChild(cb);
+lbl.appendChild(document.createTextNode(' .' + ext));
+extContainer.appendChild(lbl);
+});
+const rows = Array.from(tbody.querySelectorAll('tr')).slice(1);
+function refresh() {
+const q = filterInput.value.toLowerCase().trim();
+const allowedExts = Array.from(extContainer.querySelectorAll('input:checked')).map(cb => cb.value);
+let count = 0;
+rows.forEach(tr => {
+const ext = tr.getAttribute('data-ext');
+const extMatch = allowedExts.indexOf(ext) !== -1;
+const textMatch = !q || tr.textContent.toLowerCase().indexOf(q) !== -1;
+const show = extMatch && textMatch;
+tr.style.display = show ? '' : 'none';
+if (show) count++;
+});
+const permLabel = isReadOnly ? 'Public Read-Only (r--)' : 'Write / Filter Mode (rw-)';
+document.getElementById('itemCount').textContent = count + ' files listed in /' + REPO + '/ [' + permLabel + ']';
+}
+// Lock / Unlock Toggle (r-- vs rw-)
+const permBtn = document.getElementById('permToggleBtn');
+permBtn.addEventListener('click', () => {
+isReadOnly = !isReadOnly;
+permBtn.textContent = isReadOnly ? 'MODE: PUBLIC READ-ONLY (r--)' : 'MODE: WRITE / FILTER (rw-)';
+permBtn.classList.toggle('unlocked', !isReadOnly);
+filterInput.disabled = isReadOnly;
+extContainer.querySelectorAll('input').forEach(cb => cb.disabled = isReadOnly);
+extContainer.querySelectorAll('.ext-pill').forEach(pill => pill.classList.toggle('locked', isReadOnly));
+refresh();
+});
+filterInput.addEventListener('input', refresh);
+document.querySelectorAll('th[data-sort]').forEach(th => {
+let asc = true;
+th.addEventListener('click', () => {
+const key = th.getAttribute('data-sort');
+rows.sort((a, b) => {
+if (key === 'size') {
+return asc
+? parseInt(a.getAttribute('data-size'), 10) - parseInt(b.getAttribute('data-size'), 10)
+: parseInt(b.getAttribute('data-size'), 10) - parseInt(a.getAttribute('data-size'), 10);
+}
+const va = (a.getAttribute('data-' + key) || a.textContent).toLowerCase();
+const vb = (b.getAttribute('data-' + key) || b.textContent).toLowerCase();
+return asc ? va.localeCompare(vb) : vb.localeCompare(va);
+});
+asc = !asc;
+rows.forEach(r => tbody.appendChild(r));
+});
+});
+refresh();
+}
+const boot = () => {
+const host = ['api', 'github', 'com'].join('.');
+const apiUrl = 'https://' + host + '/repos/' + OWNER + '/' + REPO + '/contents/';
+const fallback = Object.keys(META).map(name => ({ name, type: 'file', size: 12288 }));
+let done = false;
+const finish = (list) => {
+if (done) return;
+done = true;
+renderEntries(list);
+if (window.MooTools && window.Fx && Fx.Tween) {
+$$('#dirBody tr').each((tr, idx) => {
+tr.setStyle('opacity', 0);
+setTimeout(() => tr.tween('opacity', 1), Math.min(idx * 25, 600));
+});
+}
+};
+const timer = setTimeout(() => finish(fallback), 2500);
+if (window.MooTools && window.Request && Request.JSON) {
+const req = new Request.JSON({
+url: apiUrl,
+secure: false,
+onSuccess: data => {
+clearTimeout(timer);
+finish(Array.isArray(data) ? data : fallback);
+},
+onFailure: () => {
+clearTimeout(timer);
+finish(fallback);
+}
+});
+delete req.headers['X-Requested-With'];
+req.get();
+} else {
+finish(fallback);
+}
+};
+if (window.MooTools) {
+window.addEvent('domready', boot);
+} else {
+document.addEventListener('DOMContentLoaded', boot);
+}
 })();
 </script>
 </body>
