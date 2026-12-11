@@ -201,89 +201,115 @@
     return `<span class="kw-group">${clean}</span> educational reference sheet`;
   }
 
-  function renderEntries(entries) {
+    function renderEntries(entries) {
     const tbody = document.getElementById('dirBody');
     const filterInput = document.getElementById('dirFilter');
     const htmlToggle = document.getElementById('htmlOnlyToggle');
 
     entries
-      .filter(f => f.type === 'file' && f.name.toLowerCase() !== 'index.html' && !f.name.startsWith('.'))
+      .filter(f => f.type === 'file' && f.name.toLowerCase() !== 'index.html' && f.name.toLowerCase() !== 'index-new.html' && !f.name.startsWith('.'))
       .sort((a, b) => a.name.toLowerCase().localeCompare(b.name.toLowerCase()))
       .forEach(f => {
-const ext = (f.name.split('.').pop() || '').toLowerCase();
-const kb = Math.max(1, Math.round((f.size || 0) / 1024));
-const tr = document.createElement('tr');
-tr.setAttribute('data-ext', ext);
-tr.setAttribute('data-name', f.name);
-tr.setAttribute('data-size', f.size || 0);
-tr.innerHTML = `
-[${ext.slice(0, 3).toUpperCase()}]
-${f.name}
-${kb}K
-${autoLabel(f.name)}
-`;
-tbody.appendChild(tr);
-});
-const rows = Array.from(tbody.querySelectorAll('tr')).slice(1);
-const refresh = () => {
-const q = filterInput.value.toLowerCase().trim();
-const omit = htmlToggle.checked;
-let count = 0;
-rows.forEach(tr => {
-const ext = tr.getAttribute('data-ext');
-const hiddenByExt = omit && OMIT_EXTS.indexOf(ext) !== -1;
-const match = !hiddenByExt && (!q || tr.textContent.toLowerCase().indexOf(q) !== -1);
-tr.style.display = match ? '' : 'none';
-if (match) count++;
-});
-document.getElementById('itemCount').textContent = ${count} files listed in /${REPO}/ (A\u2013Z Sorted);
-};
-filterInput.addEventListener('input', refresh);
-htmlToggle.addEventListener('change', refresh);
-document.querySelectorAll('th[data-sort]').forEach(th => {
-let asc = true;
-th.addEventListener('click', () => {
-const key = th.getAttribute('data-sort');
-rows.sort((a, b) => {
-if (key === 'size') {
-return asc
-? parseInt(a.getAttribute('data-size'), 10) - parseInt(b.getAttribute('data-size'), 10)
-: parseInt(b.getAttribute('data-size'), 10) - parseInt(a.getAttribute('data-size'), 10);
-}
-const va = (a.getAttribute('data-' + key) || a.textContent).toLowerCase();
-const vb = (b.getAttribute('data-' + key) || b.textContent).toLowerCase();
-return asc ? va.localeCompare(vb) : vb.localeCompare(va);
-});
-asc = !asc;
-rows.forEach(r => tbody.appendChild(r));
-});
-});
-refresh();
-}
-const boot = () => {
-const apiUrl = 'https://' + 'github.com' + OWNER + '/' + REPO + '/contents/';
-const fallback = Object.keys(META).map(name => ({ name, type: 'file', size: 12288 }));
-if (window.MooTools && window.Request && Request.JSON) {
-new Request.JSON({
-url: apiUrl,
-secure: false,
-onSuccess: data => Array.isArray(data) ? renderEntries(data) : renderEntries(fallback),
-onFailure: () => renderEntries(fallback)
-}).get();
-} else {
-fetch(apiUrl)
-.then(r => r.json())
-.then(data => Array.isArray(data) ? renderEntries(data) : renderEntries(fallback))
-.catch(() => renderEntries(fallback));
-}
-};
-if (window.MooTools) {
-window.addEvent('domready', boot);
-} else {
-document.addEventListener('DOMContentLoaded', boot);
-}
+        const ext = (f.name.split('.').pop() || '').toLowerCase();
+        const kb = Math.max(1, Math.round((f.size || 0) / 1024));
+        const tr = document.createElement('tr');
+        tr.setAttribute('data-ext', ext);
+        tr.setAttribute('data-name', f.name);
+        tr.setAttribute('data-size', f.size || 0);
+
+        const tdIcon = document.createElement('td');
+        tdIcon.className = 'icon-col';
+        tdIcon.textContent = '[' + ext.slice(0, 3).toUpperCase() + ']';
+
+        const tdName = document.createElement('td');
+        tdName.className = 'name-col';
+        const link = document.createElement('a');
+        link.href = encodeURI(f.name);
+        link.textContent = f.name;
+        tdName.appendChild(link);
+
+        const tdSize = document.createElement('td');
+        tdSize.className = 'size-col';
+        tdSize.textContent = kb + 'K';
+
+        const tdDesc = document.createElement('td');
+        tdDesc.className = 'desc-col';
+        tdDesc.innerHTML = autoLabel(f.name);
+
+        tr.appendChild(tdIcon);
+        tr.appendChild(tdName);
+        tr.appendChild(tdSize);
+        tr.appendChild(tdDesc);
+        tbody.appendChild(tr);
+      });
+
+    const rows = Array.from(tbody.querySelectorAll('tr')).slice(1);
+
+    const refresh = () => {
+      const q = filterInput.value.toLowerCase().trim();
+      const omit = htmlToggle.checked;
+      let count = 0;
+      rows.forEach(tr => {
+        const ext = tr.getAttribute('data-ext');
+        const hiddenByExt = omit && OMIT_EXTS.indexOf(ext) !== -1;
+        const match = !hiddenByExt && (!q || tr.textContent.toLowerCase().indexOf(q) !== -1);
+        tr.style.display = match ? '' : 'none';
+        if (match) count++;
+      });
+      document.getElementById('itemCount').textContent = count + ' files listed in /' + REPO + '/ (A\u2013Z Sorted)';
+    };
+
+    filterInput.addEventListener('input', refresh);
+    htmlToggle.addEventListener('change', refresh);
+
+    document.querySelectorAll('th[data-sort]').forEach(th => {
+      let asc = true;
+      th.addEventListener('click', () => {
+        const key = th.getAttribute('data-sort');
+        rows.sort((a, b) => {
+          if (key === 'size') {
+            return asc
+              ? parseInt(a.getAttribute('data-size'), 10) - parseInt(b.getAttribute('data-size'), 10)
+              : parseInt(b.getAttribute('data-size'), 10) - parseInt(a.getAttribute('data-size'), 10);
+          }
+          const va = (a.getAttribute('data-' + key) || a.textContent).toLowerCase();
+          const vb = (b.getAttribute('data-' + key) || b.textContent).toLowerCase();
+          return asc ? va.localeCompare(vb) : vb.localeCompare(va);
+        });
+        asc = !asc;
+        rows.forEach(r => tbody.appendChild(r));
+      });
+    });
+
+    refresh();
+  }
+
+  const boot = () => {
+    const host = ['api', 'github', 'com'].join('.');
+    const apiUrl = 'https://' + host + '/repos/' + OWNER + '/' + REPO + '/contents/';
+    const fallback = Object.keys(META).map(name => ({ name, type: 'file', size: 12288 }));
+
+    if (window.MooTools && window.Request && Request.JSON) {
+      new Request.JSON({
+        url: apiUrl,
+        secure: false,
+        onSuccess: data => Array.isArray(data) ? renderEntries(data) : renderEntries(fallback),
+        onFailure: () => renderEntries(fallback)
+      }).get();
+    } else {
+      fetch(apiUrl)
+        .then(r => r.json())
+        .then(data => Array.isArray(data) ? renderEntries(data) : renderEntries(fallback))
+        .catch(() => renderEntries(fallback));
+    }
+  };
+
+  if (window.MooTools) {
+    window.addEvent('domready', boot);
+  } else {
+    document.addEventListener('DOMContentLoaded', boot);
+  }
 })();
- <td>
 </script>
 </body>
-</hmtl>
+</html>
