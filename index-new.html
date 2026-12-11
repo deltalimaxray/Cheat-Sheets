@@ -284,32 +284,45 @@
     refresh();
   }
 
-  const boot = () => {
+    const boot = () => {
     const host = ['api', 'github', 'com'].join('.');
     const apiUrl = 'https://' + host + '/repos/' + OWNER + '/' + REPO + '/contents/';
     const fallback = Object.keys(META).map(name => ({ name, type: 'file', size: 12288 }));
+    let done = false;
+
+    const finish = (list) => {
+      if (done) return;
+      done = true;
+      renderEntries(list);
+      if (window.MooTools && window.Fx && Fx.Tween) {
+        $$('#dirBody tr').each((tr, idx) => {
+          tr.setStyle('opacity', 0);
+          setTimeout(() => tr.tween('opacity', 1), Math.min(idx * 25, 600));
+        });
+      }
+    };
+
+    const timer = setTimeout(() => finish(fallback), 2500);
 
     if (window.MooTools && window.Request && Request.JSON) {
-      new Request.JSON({
+      const req = new Request.JSON({
         url: apiUrl,
         secure: false,
-        onSuccess: data => Array.isArray(data) ? renderEntries(data) : renderEntries(fallback),
-        onFailure: () => renderEntries(fallback)
-      }).get();
+        onSuccess: data => {
+          clearTimeout(timer);
+          finish(Array.isArray(data) ? data : fallback);
+        },
+        onFailure: () => {
+          clearTimeout(timer);
+          finish(fallback);
+        }
+      });
+      delete req.headers['X-Requested-With'];
+      req.get();
     } else {
-      fetch(apiUrl)
-        .then(r => r.json())
-        .then(data => Array.isArray(data) ? renderEntries(data) : renderEntries(fallback))
-        .catch(() => renderEntries(fallback));
+      finish(fallback);
     }
   };
-
-  if (window.MooTools) {
-    window.addEvent('domready', boot);
-  } else {
-    document.addEventListener('DOMContentLoaded', boot);
-  }
-})();
 </script>
 </body>
 </html>
