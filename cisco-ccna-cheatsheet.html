@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Cisco CCNA (200-301) IOS CLI, Switching &amp; Routing Cheat Sheet</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 12.5px;
+    line-height: 1.38;
+    color: #1e293b;
+    background-color: #f8fafc;
+    margin: 0;
+    padding: 18px;
+  }
+  .container {
+    max-width: 1260px;
+    margin: 0 auto;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 18px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+  }
+  .header {
+    background-color: #0f172a;
+    color: #ffffff;
+    padding: 12px 18px;
+    border-radius: 6px;
+    margin-bottom: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .header h1 { margin: 0; font-size: 18px; letter-spacing: 0.4px; }
+  .header span { font-size: 11.5px; color: #94a3b8; }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+  }
+  @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+  .card {
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    overflow: hidden;
+    background: #ffffff;
+    margin-bottom: 14px;
+  }
+  .card-title {
+    background-color: #f1f5f9;
+    color: #0f172a;
+    font-weight: 700;
+    font-size: 11.5px;
+    padding: 7px 10px;
+    border-bottom: 1px solid #e2e8f0;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+  }
+  .card-body { padding: 8px 10px; }
+  table { width: 100%; border-collapse: collapse; margin-bottom: 4px; }
+  th {
+    text-align: left;
+    font-size: 11px;
+    color: #475569;
+    border-bottom: 1px solid #cbd5e1;
+    padding: 3px 4px;
+  }
+  td { padding: 3.5px 4px; border-bottom: 1px solid #f1f5f9; vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  code {
+    font-family: "Courier New", Courier, monospace;
+    background-color: #fef2f2;
+    color: #b91c1c;
+    padding: 1px 4px;
+    border-radius: 3px;
+    font-size: 11.5px;
+    font-weight: 600;
+  }
+  pre {
+    font-family: "Courier New", Courier, monospace;
+    background-color: #0f172a;
+    color: #f8fafc;
+    padding: 7px 9px;
+    border-radius: 5px;
+    font-size: 10.8px;
+    line-height: 1.32;
+    margin: 4px 0 0 0;
+    overflow-x: auto;
+  }
+  .note { font-size: 11px; color: #64748b; margin-top: 5px; }
+  .footer {
+    margin-top: 6px;
+    padding-top: 10px;
+    border-top: 1px solid #e2e8f0;
+    text-align: center;
+    font-size: 11.5px;
+    color: #475569;
+  }
+  @media print {
+    @page { size: landscape; margin: 8mm; }
+    body { background: #fff; padding: 0; }
+    .container { border: none; box-shadow: none; padding: 0; max-width: 100%; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <h1>CISCO CCNA (200-301) IOS CLI, SWITCHING &amp; ROUTING CHEAT SHEET</h1>
+    <span>Single-Page Wall Reference &bull; IOS Modes, Subnetting, VLANs, STP, OSPF &amp; ACLs</span>
+  </div>
+
+  <div class="grid">
+    <!-- COLUMN 1 -->
+    <div>
+      <div class="card">
+        <div class="card-title">1. IOS CLI Modes &amp; Base Setup</div>
+        <div class="card-body">
+          <table>
+            <tr><td><code>Router&gt;</code> &rarr; <code>enable</code></td><td>User EXEC to Privileged EXEC (<code>Router#</code>)</td></tr>
+            <tr><td><code>configure terminal</code></td><td>Enter Global Config mode (<code>Router(config)#</code>)</td></tr>
+            <tr><td><code>hostname SW1</code></td><td>Set device hostname</td></tr>
+            <tr><td><code>enable secret Pass123</code></td><td>Encrypted Type 5/8/9 privileged password</td></tr>
+            <tr><td><code>service password-encryption</code></td><td>Encrypt plain-text line passwords in config</td></tr>
+            <tr><td><code>copy run start</code> (<code>wr</code>)</td><td>Save <code>running-config</code> to NVRAM <code>startup-config</code></td></tr>
+            <tr><td><code>do show ip int brief</code></td><td>Run EXEC <code>show</code> command inside config mode</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">2. IPv4 CIDR &amp; Subnetting Quick Reference</div>
+        <div class="card-body">
+          <table>
+            <thead>
+              <tr><th>CIDR</th><th>Subnet Mask</th><th>Usable Hosts</th><th>Block Size</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>/24</code></td><td><code>255.255.255.0</code></td><td>254</td><td>256</td></tr>
+              <tr><td><code>/25</code></td><td><code>255.255.255.128</code></td><td>126</td><td>128</td></tr>
+              <tr><td><code>/26</code></td><td><code>255.255.255.192</code></td><td>62</td><td>64</td></tr>
+              <tr><td><code>/27</code></td><td><code>255.255.255.224</code></td><td>30</td><td>32</td></tr>
+              <tr><td><code>/28</code></td><td><code>255.255.255.240</code></td><td>14</td><td>16</td></tr>
+              <tr><td><code>/29</code></td><td><code>255.255.255.248</code></td><td>6</td><td>8</td></tr>
+              <tr><td><code>/30</code></td><td><code>255.255.255.252</code></td><td>2 <em>(P2P)</em></td><td>4</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- COLUMN 2 -->
+    <div>
+      <div class="card">
+        <div class="card-title">3. Layer 2: VLANs, Trunks &amp; EtherChannel</div>
+        <div class="card-body">
+<pre>vlan 10
+ name STUDIO_AUDIO
+interface range g0/1 - 12
+ switchport mode access
+ switchport access vlan 10
+ spanning-tree portfast
+
+interface g0/24
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ switchport trunk native vlan 99
+ switchport trunk allowed vlan 10,20,99</pre>
+          <div class="note">Verify with <code>show vlan brief</code>, <code>show interfaces trunk</code>, and <code>show etherchannel summary</code> (LACP = <code>mode active</code>).</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">4. Spanning Tree (STP / RSTP) &amp; Port Security</div>
+        <div class="card-body">
+          <table>
+            <tr><td><code>spanning-tree mode rapid-pvst</code></td><td>Enable Rapid Per-VLAN Spanning Tree+</td></tr>
+            <tr><td><code>spanning-tree vlan 10 root primary</code></td><td>Force switch to become Root Bridge</td></tr>
+            <tr><td><code>switchport port-security</code></td><td>Enable MAC address limiting on access port</td></tr>
+            <tr><td><code>... mac-address sticky</code></td><td>Auto-learn and save connected MAC to config</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- COLUMN 3 -->
+    <div>
+      <div class="card">
+        <div class="card-title">5. Layer 3: Static Routes &amp; Single-Area OSPF</div>
+        <div class="card-body">
+          <table>
+            <thead>
+              <tr><th>Route Source</th><th>Code</th><th>Admin Distance</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Connected / Static</td><td><code>C</code> / <code>S</code></td><td><code>0</code> / <code>1</code></td></tr>
+              <tr><td>eBGP / EIGRP</td><td><code>B</code> / <code>D</code></td><td><code>20</code> / <code>90</code></td></tr>
+              <tr><td>OSPF / RIP</td><td><code>O</code> / <code>R</code></td><td><code>110</code> / <code>120</code></td></tr>
+            </tbody>
+          </table>
+<pre>ip route 0.0.0.0 0.0.0.0 192.168.1.1
+router ospf 1
+ router-id 1.1.1.1
+ network 10.10.0.0 0.0.255.255 area 0
+ passive-interface g0/1</pre>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">6. ACLs, NAT/PAT &amp; Essential Show Commands</div>
+        <div class="card-body">
+<pre>access-list 1 permit 10.10.0.0 0.0.255.255
+ip nat inside source list 1 interface g0/0 overload</pre>
+          <table>
+            <tr><td><code>show ip route</code> / <code>show ip ospf neighbor</code></td><td>Verify routing table &amp; OSPF adjacencies</td></tr>
+            <tr><td><code>show cdp neighbors detail</code></td><td>Discover directly connected Cisco devices &amp; IPs</td></tr>
+            <tr><td><code>show mac address-table</code> / <code>show ip arp</code></td><td>Inspect Layer 2 CAM table &amp; Layer 3 ARP cache</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    Cisco CCNA (200-301) Single-Page Reference Sheet &mdash; Powered by Google A.I. &amp; Standalone Offline Archive
+  </div>
+</div>
+</body>
+</html>
