@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Cisco CCNP Enterprise (ENCOR / ENARSI) Routing &amp; Switching Cheat Sheet</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 12.5px;
+    line-height: 1.38;
+    color: #1e293b;
+    background-color: #f8fafc;
+    margin: 0;
+    padding: 18px;
+  }
+  .container {
+    max-width: 1260px;
+    margin: 0 auto;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 18px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+  }
+  .header {
+    background-color: #0f172a;
+    color: #ffffff;
+    padding: 12px 18px;
+    border-radius: 6px;
+    margin-bottom: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .header h1 { margin: 0; font-size: 18px; letter-spacing: 0.4px; }
+  .header span { font-size: 11.5px; color: #94a3b8; }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+  }
+  @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+  .card {
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    overflow: hidden;
+    background: #ffffff;
+    margin-bottom: 14px;
+  }
+  .card-title {
+    background-color: #f1f5f9;
+    color: #0f172a;
+    font-weight: 700;
+    font-size: 11.5px;
+    padding: 7px 10px;
+    border-bottom: 1px solid #e2e8f0;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+  }
+  .card-body { padding: 8px 10px; }
+  table { width: 100%; border-collapse: collapse; margin-bottom: 4px; }
+  th {
+    text-align: left;
+    font-size: 11px;
+    color: #475569;
+    border-bottom: 1px solid #cbd5e1;
+    padding: 3px 4px;
+  }
+  td { padding: 3.5px 4px; border-bottom: 1px solid #f1f5f9; vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  code {
+    font-family: "Courier New", Courier, monospace;
+    background-color: #fef2f2;
+    color: #b91c1c;
+    padding: 1px 4px;
+    border-radius: 3px;
+    font-size: 11.5px;
+    font-weight: 600;
+  }
+  pre {
+    font-family: "Courier New", Courier, monospace;
+    background-color: #0f172a;
+    color: #f8fafc;
+    padding: 7px 9px;
+    border-radius: 5px;
+    font-size: 10.8px;
+    line-height: 1.32;
+    margin: 4px 0 0 0;
+    overflow-x: auto;
+  }
+  .note { font-size: 11px; color: #64748b; margin-top: 5px; }
+  .footer {
+    margin-top: 6px;
+    padding-top: 10px;
+    border-top: 1px solid #e2e8f0;
+    text-align: center;
+    font-size: 11.5px;
+    color: #475569;
+  }
+  @media print {
+    @page { size: landscape; margin: 8mm; }
+    body { background: #fff; padding: 0; }
+    .container { border: none; box-shadow: none; padding: 0; max-width: 100%; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <h1>CISCO CCNP ENTERPRISE (ENCOR / ENARSI) CHEAT SHEET</h1>
+    <span>Single-Page Wall Reference &bull; Multi-Area OSPF, EIGRP, BGP Path Selection, FHRP &amp; Route-Maps</span>
+  </div>
+
+  <div class="grid">
+    <!-- COLUMN 1 -->
+    <div>
+      <div class="card">
+        <div class="card-title">1. Multi-Area OSPF &amp; LSA Types (1&ndash;7)</div>
+        <div class="card-body">
+          <table>
+            <thead>
+              <tr><th>LSA</th><th>Name &amp; Origin</th><th>Flooding Scope</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>Type 1</code></td><td>Router LSA (All routers)</td><td>Intra-area only</td></tr>
+              <tr><td><code>Type 2</code></td><td>Network LSA (DR on multi-access)</td><td>Intra-area only</td></tr>
+              <tr><td><code>Type 3</code></td><td>Summary LSA (ABR)</td><td>Inter-area across backbone</td></tr>
+              <tr><td><code>Type 4</code></td><td>ASBR Summary LSA (ABR)</td><td>Inter-area (locates ASBR)</td></tr>
+              <tr><td><code>Type 5</code></td><td>External LSA (ASBR)</td><td>Domain-wide (except stubs)</td></tr>
+              <tr><td><code>Type 7</code></td><td>NSSA External LSA (NSSA ASBR)</td><td>NSSA only (ABR &rarr; Type 5)</td></tr>
+            </tbody>
+          </table>
+<pre>router ospf 1
+ area 10 stub no-summary    ! Totally Stubby Area
+ area 20 nssa               ! Not-So-Stubby Area
+ area 10 range 10.10.0.0 255.255.0.0</pre>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">2. EIGRP Named Mode &amp; Feasible Successor</div>
+        <div class="card-body">
+<pre>router eigrp CORP
+ address-family ipv4 unicast autonomous-system 100
+  network 10.0.0.0 0.255.255.255
+  af-interface g0/1
+   passive-interface
+  topology base
+   variance 2               ! Unequal-cost load balance</pre>
+          <div class="note"><strong>Feasibility Condition:</strong> Reported Distance (RD) of backup neighbor must be strictly less than current Feasible Distance (FD).</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- COLUMN 2 -->
+    <div>
+      <div class="card">
+        <div class="card-title">3. BGP Path Selection Order (WLLA OMNI)</div>
+        <div class="card-body">
+          <table>
+            <tr><td><code>1. Weight</code></td><td>Highest wins (Cisco local to router only)</td></tr>
+            <tr><td><code>2. Local Pref</code></td><td>Highest wins (AS-wide outbound preference; default 100)</td></tr>
+            <tr><td><code>3. Locally Orig.</code></td><td>Prefer routes originated via <code>network</code> / <code>redistribute</code></td></tr>
+            <tr><td><code>4. AS_PATH</code></td><td>Shortest AS_PATH length wins</td></tr>
+            <tr><td><code>5. Origin</code></td><td>IGP (<code>i</code>) &gt; EGP (<code>e</code>) &gt; Incomplete (<code>?</code>)</td></tr>
+            <tr><td><code>6. MED</code></td><td>Lowest Multi-Exit Discriminator wins (between same AS)</td></tr>
+            <tr><td><code>7. Neighbor</code></td><td>Prefer eBGP over iBGP paths</td></tr>
+            <tr><td><code>8. IGP Metric</code></td><td>Lowest IGP cost to BGP <code>NEXT_HOP</code>, then lowest Router-ID</td></tr>
+          </table>
+<pre>router bgp 65001
+ bgp log-neighbor-changes
+ neighbor 10.1.1.2 remote-as 65002
+ address-family ipv4 unicast
+  network 192.168.10.0 mask 255.255.255.0
+  neighbor 10.1.1.2 route-map SET_LP in</pre>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">4. First-Hop Redundancy (HSRP &amp; VRRP)</div>
+        <div class="card-body">
+<pre>interface vlan 10
+ ip address 10.10.10.2 255.255.255.0
+ standby version 2
+ standby 10 ip 10.10.10.1
+ standby 10 priority 110
+ standby 10 preempt</pre>
+          <div class="note">HSRP v2 virtual MAC: <code>0000.0C9F.Fxxx</code> | VRRP virtual MAC: <code>0000.5E00.01xx</code>.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- COLUMN 3 -->
+    <div>
+      <div class="card">
+        <div class="card-title">5. Route-Maps, Prefix-Lists &amp; Redistribution</div>
+        <div class="card-body">
+<pre>ip prefix-list NETS seq 10 permit 172.16.0.0/16 le 24
+
+route-map OSPF_TO_BGP permit 10
+ match ip address prefix-list NETS
+ set local-preference 200
+ set community 65001:100 additive
+
+router ospf 1
+ redistribute bgp 65001 subnets route-map BGP_TO_OSPF</pre>
+          <div class="note">Always tag redistributed routes (<code>set tag 110</code>) to prevent mutual redistribution routing loops.</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">6. VRF-Lite, GRE Tunnels, SPAN &amp; CoPP</div>
+        <div class="card-body">
+<pre>vrf definition STUDIO_VRF
+ rd 65001:10
+ address-family ipv4
+
+interface Tunnel0
+ ip address 10.255.1.1 255.255.255.252
+ tunnel source g0/0
+ tunnel destination 203.0.113.2
+ tunnel mode gre ip</pre>
+          <table>
+            <tr><td><code>monitor session 1 source int g0/1</code></td><td>SPAN port mirroring to analyzer destination port</td></tr>
+            <tr><td><code>show ip bgp summary</code> / <code>show standby brief</code></td><td>Verify BGP peer state &amp; HSRP active/standby status</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    Cisco CCNP Enterprise (ENCOR / ENARSI) Single-Page Reference Sheet &mdash; Powered by Google A.I. &amp; Standalone Offline Archive
+  </div>
+</div>
+</body>
+</html>
