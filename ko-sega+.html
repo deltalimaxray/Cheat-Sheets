@@ -1,0 +1,49 @@
+<!-- XHTML5 / SVG Blue-Boost & Grey-Removal Filter (Zero Image Redraw) -->
+<div class="ko-clean-frame">
+  <svg viewBox="0 0 800 800" xmlns="http://w3.org" class="ko-svg-stage">
+    <defs>
+      <filter id="de-haze-blue-boost" color-interpolation-filters="sRGB">
+        <!-- Step 1: Strip the subtle grey layer by crushing lifted blacks & increasing contrast -->
+        <feComponentTransfer result="de-greyed">
+          <feFuncR type="linear" slope="1.22" intercept="-0.07" />
+          <feFuncG type="linear" slope="1.15" intercept="-0.08" />
+          <feFuncB type="linear" slope="1.38" intercept="-0.06" />
+        </feComponentTransfer>
+
+        <!-- Step 2: Brighten electric SEGA/WGA blue & preserve warm crimson/orange highlights -->
+        <feColorMatrix in="de-greyed" type="matrix" values="
+          1.08  0.00  0.00  0  0.00
+          0.00  1.05  0.08  0  0.00
+          0.00  0.14  1.42  0  0.04
+          0     0     0     1  0" />
+      </filter>
+    </defs>
+
+    <!-- Renders your existing local image with the grey wash removed & blue brightened -->
+    <image href="./ko-sega.png" width="800" height="800" filter="url(#de-haze-blue-boost)" />
+
+    <!-- Optional: Subtle #401946 Crimson & #00E5FF WGA Corner Reticles -->
+    <path d="M 12 42 L 12 12 L 42 12 M 758 12 L 788 12 L 788 42 M 12 758 L 12 788 L 42 788 M 758 788 L 788 788 L 788 758"
+          fill="none" stroke="#00E5FF" stroke-width="2" />
+  </svg>
+</div>
+
+<style type="text/css">
+  .ko-clean-frame {
+    width: 100%;
+    max-width: 440px;
+    margin: 0 auto;
+    background: #1C0113; /* Palette #401946 Deep Base */
+    border: 1px solid #A30006;
+    border-radius: 5px;
+    padding: 6px;
+  }
+  .ko-svg-stage {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 3px;
+    /* Pure CSS fallback if viewed without inline SVG filter support */
+    filter: contrast(1.18) saturate(1.25) brightness(1.06);
+  }
+</style>
