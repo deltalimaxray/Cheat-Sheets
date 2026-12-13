@@ -1,0 +1,104 @@
+<!-- XHTML5 22-Tile Booklet Jumble Grid (Zero <canvas>, Pure DOM + MooTools) -->
+<div id="booklet-controls" style="margin-bottom: 10px; font-family: monospace;">
+  <button type="button" id="btn-juggle-art">Juggle 22 Booklet Tiles</button>
+  <button type="button" id="btn-reset-art">Order 01..22</button>
+  <span id="art-status" style="color: #22c55e; margin-left: 8px;">[BOOKLET: 22 TILES READY]</span>
+</div>
+
+<div id="booklet-jumble-grid"
+     data-folder="./booklet/"
+     data-ext=".jpg"
+     data-count="22"></div>
+
+<style type="text/css">
+  #booklet-jumble-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+    gap: 8px;
+    padding: 12px;
+    background: #070a0f;
+    border: 1px solid #253047;
+    max-width: 760px;
+  }
+  .booklet-tile {
+    position: relative;
+    aspect-ratio: 1 / 1;
+    border: 1px solid #38bdf8;
+    background: #121722;
+    overflow: hidden;
+    transition: transform 0.25s ease;
+  }
+  .booklet-tile img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .tile-tag {
+    position: absolute;
+    bottom: 2px;
+    right: 4px;
+    background: rgba(7, 10, 15, 0.85);
+    color: #22c55e;
+    font-family: monospace;
+    font-size: 10px;
+    padding: 1px 4px;
+  }
+</style>
+
+<script type="text/javascript">
+//<![CDATA[
+(function() {
+  'use strict';
+
+  var grid   = $('booklet-jumble-grid');
+  var folder = grid.get('data-folder') || './booklet/';
+  var ext    = grid.get('data-ext') || '.jpg';
+  var count  = parseInt(grid.get('data-count'), 10) || 22;
+
+  function buildTiles(orderArr) {
+    grid.empty();
+    orderArr.each(function(num) {
+      var pad = String(num).padStart(2, '0');
+      var tilt = (Math.random() * 6 - 3).toFixed(1); // Subtle -3deg to +3deg jumble tilt
+      var tile = new Element('div', {
+        'class': 'booklet-tile',
+        styles: { transform: 'rotate(' + tilt + 'deg)' }
+      });
+      var img = new Element('img', {
+        src: folder + pad + ext,
+        alt: 'Track ' + pad
+      });
+      var tag = new Element('span', {
+        'class': 'tile-tag',
+        text: '#' + pad
+      });
+      tile.adopt(img, tag);
+      grid.adopt(tile);
+    });
+  }
+
+  var baseOrder = [];
+  for (var i = 1; i <= count; i++) { baseOrder.push(i); }
+  buildTiles(baseOrder);
+
+  // Fisher-Yates Jumble Shuffle
+  $('btn-juggle-art').addEvent('click', function() {
+    var shuffled = baseOrder.slice();
+    for (var i = shuffled.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = shuffled[i];
+      shuffled[i] = shuffled[j];
+      shuffled[j] = tmp;
+    }
+    buildTiles(shuffled);
+    $('art-status').set('text', '[BOOKLET: JUMBLED • ' + count + ' TILES]');
+  });
+
+  $('btn-reset-art').addEvent('click', function() {
+    buildTiles(baseOrder);
+    $('art-status').set('text', '[BOOKLET: ORDERED 01..22]');
+  });
+})();
+//]]>
+</script>
