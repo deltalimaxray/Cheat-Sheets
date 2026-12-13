@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<!DOCTYPE html>
+<html xmlns="http://w3.org" xml:lang="en" lang="en">
+<head>
+  <meta http-equiv="Content-Type" content="application/xhtml+xml; charset=ISO-8859-1" />
+  <title>DISC_MASTER_99M // XHTML5 Ribbon Blink Counter</title>
+  <script type="text/javascript" src="./mootools-core.min.js"></script>
+  <style type="text/css">
+    body {
+      background: #0b0e14;
+      color: #d8e1f0;
+      font-family: "Consolas", "Courier New", monospace;
+      padding: 20px;
+      font-size: 14px;
+    }
+    .hud-ribbon-box {
+      position: relative;
+      display: inline-block;
+      border: 1px solid #253047;
+      background: #070a0f;
+      padding: 12px 16px;
+      line-height: 1.4;
+    }
+    /* Base pre-formatted 25-char line */
+    #hud-base-line {
+      margin: 0;
+      color: #475569;
+      letter-spacing: 2px;
+      font-size: 16px;
+    }
+    /* Parallel overlay ribbon positioned directly over the <pre> line */
+    #hud-ribbon-overlay {
+      position: absolute;
+      top: 12px;
+      left: 16px;
+      margin: 0;
+      color: #38bdf8;
+      letter-spacing: 2px;
+      font-size: 16px;
+      pointer-events: none;
+    }
+    .glyph-flash {
+      background: #22c55e;
+      color: #070a0f;
+      font-weight: bold;
+    }
+    .hud-telemetry {
+      margin-top: 8px;
+      font-size: 11px;
+      color: #22c55e;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- XHTML5 data-* attributes define wait counts, 25-char ribbon width, and word bank -->
+  <div class="hud-ribbon-box"
+       id="ribbon-unit"
+       data-tick-ms="140"
+       data-wait-cycles="6"
+       data-width="25"
+       data-words="PAST |NOW  |NEXT |LOCK |EXIT ">
+
+    <!-- Base Pre-Formatted Text Line (25 chars) -->
+    <pre id="hud-base-line">-------------------------</pre>
+
+    <!-- Parallel Ribbon Layer Directly Over Base Text -->
+    <pre id="hud-ribbon-overlay">                         </pre>
+
+    <div class="hud-telemetry" id="hud-counter-readout">
+      [TICK: 00/25 • WAIT: 0/6 • LAYER: 01]
+    </div>
+  </div>
+
+  <script type="text/javascript">
+  //<![CDATA[
+  (function() {
+    'use strict';
+
+    var unit      = $('ribbon-unit');
+    var baseEl    = $('hud-base-line');
+    var overlayEl = $('hud-ribbon-overlay');
+    var statusEl  = $('hud-counter-readout');
+
+    // Read XHTML5 data-* attributes
+    var tickMs     = parseInt(unit.get('data-tick-ms'), 10) || 140;
+    var waitTarget = parseInt(unit.get('data-wait-cycles'), 10) || 6;
+    var ribbonLen  = parseInt(unit.get('data-width'), 10) || 25;
+    var wordSets   = [
+      "PAST  DECK  SECT  445K OK",
+      "NOW   SPIN  RING  LOOP 22",
+      "NEXT  CRC42 BASE  B42  GO",
+      "LOCK  CP437 BYTE  0255 EX"
+    ];
+
+    var layerIdx  = 0;
+    var cursorPos = 0;
+    var waitCount = 0;
+    var activeBuf = wordSets[0].split('');
+
+    baseEl.set('text', wordSets[0]);
+
+    function renderRibbon(flashIndex) {
+      var htmlOut = [];
+      for (var i = 0; i < ribbonLen; i++) {
+        var ch = activeBuf[i] || ' ';
+        var safeCh = (ch === ' ') ? '&#160;' : ch;
+        if (i === flashIndex) {
+          htmlOut.push('<span class="glyph-flash">' + safeCh + '</span>');
+        } else {
+          htmlOut.push(safeCh);
+        }
+      }
+      overlayEl.set('html', htmlOut.join(''));
+    }
+
+    // Main Blink-Counter Loop
+    setInterval(function() {
+      var nextLayer = (layerIdx + 1) % wordSets.length;
+      var targetStr = wordSets[nextLayer];
+
+      // Replace single character at cursorPos during flash tick
+      activeBuf[cursorPos] = targetStr.charAt(cursorPos) || ' ';
+      renderRibbon(cursorPos);
+
+      statusEl.set('text',
+        '[TICK: ' + String(cursorPos + 1).padStart(2, '0') + '/' + ribbonLen +
+        ' • WAIT: ' + waitCount + '/' + waitTarget +
+        ' • LAYER: 0' + (nextLayer + 1) + ']'
+      );
+
+      cursorPos++;
+
+      // Once all 25 letters finish flashing across the 5 words, run wait counter before next pass
+      if (cursorPos >= ribbonLen) {
+        baseEl.set('text', activeBuf.join(''));
+        waitCount++;
+        if (waitCount >= waitTarget) {
+          waitCount = 0;
+          cursorPos = 0;
+          layerIdx = nextLayer;
+        } else {
+          cursorPos = ribbonLen - 1;
+          renderRibbon(-1);
+        }
+      }
+    }, tickMs);
+  })();
+  //]]>
+  </script>
+</body>
+</html>
