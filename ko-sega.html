@@ -1,0 +1,47 @@
+<!-- XHTML5 / SVG Color-Mapped Overlay Container for Your Local "Ko" Image -->
+<div class="ko-overlay-frame">
+  <svg viewBox="0 0 400 400" xmlns="http://w3.org" class="ko-svg-stage">
+    <defs>
+      <!-- Maps image luminance across the 5 COLOURlovers #401946 stops -->
+      <filter id="palette-401946-map" color-interpolation-filters="sRGB">
+        <feColorMatrix type="matrix" values="
+          0.33 0.33 0.33 0 0
+          0.33 0.33 0.33 0 0
+          0.33 0.33 0.33 0 0
+          0    0    0    1 0" result="gray" />
+        <feComponentTransfer in="gray" result="mapped">
+          <!-- R: #1C (0.11) -> #6B (0.42) -> #A3 (0.64) -> #C2 (0.76) -> #F0 (0.94) -->
+          <feFuncR type="table" tableValues="0.11 0.42 0.64 0.76 0.94" />
+          <!-- G: #01 (0.004) -> #01 (0.004) -> #00 (0.00) -> #1A (0.10) -> #3C (0.24) -->
+          <feFuncG type="table" tableValues="0.004 0.004 0.00 0.10 0.24" />
+          <!-- B: #13 (0.075) -> #03 (0.012) -> #06 (0.024) -> #01 (0.004) -> #02 (0.008) -->
+          <feFuncB type="table" tableValues="0.075 0.012 0.024 0.004 0.008" />
+        </feComponentTransfer>
+      </filter>
+    </defs>
+
+    <!-- Local Repo Image of Ko Filtered Through Palette #401946 -->
+    <image href="./ko-sega.png" width="400" height="400" filter="url(#palette-401946-map)" />
+
+    <!-- SEGA / WGA Corner Bracket Accent -->
+    <path d="M 8 28 L 8 8 L 28 8 M 372 8 L 392 8 L 392 28 M 8 372 L 8 392 L 28 392 M 372 392 L 392 392 L 392 372"
+          fill="none" stroke="#00E5FF" stroke-width="2" />
+  </svg>
+</div>
+
+<style type="text/css">
+  .ko-overlay-frame {
+    width: 320px;
+    border: 1px solid #0089CF;
+    border-radius: 4px;
+    background: #1C0113;
+    padding: 6px;
+    box-shadow: 0 0 0 1px #6B0103;
+  }
+  .ko-svg-stage {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 3px;
+  }
+</style>
