@@ -1,0 +1,38 @@
+/* custom.css — Locks 1280x768 -> 1024x768 -> 800x600 & prevents Bootstrap/MooTools transition clash */
+#ghost-hud-1280 {
+  width: 1280px;
+  height: 768px;
+  margin: 0 auto;
+  background: #0b0e14;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+#bs-frame-1024 {
+  width: 1024px;
+  height: 768px;
+  background: #121722;
+  border-left: 1px solid #253047;
+  border-right: 1px solid #253047;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 16px 0;
+}
+
+#mt-stage-800 {
+  width: 800px;
+  height: 600px;
+  margin: 0 auto;
+  background: #070a0f;
+  border: 1px solid #38bdf8;
+  overflow-y: auto;
+  position: relative;
+}
+
+/* Disable CSS3 transitions on MooTools-animated nodes inside 800x600 */
+#mt-stage-800 .mt-anim {
+  transition: none !important;
+}
