@@ -7,6 +7,47 @@
   <title>Disc Master 99m // ASCII-127 &amp; EXT-255</title>
   <link rel="stylesheet" type="text/css" href="./style.css" />
   <script type="text/javascript" charset="ISO-8859-1" src="./MooTools-Core-1.6.0.js"></script>
+//
+/* Lightweight HUD Ticker & Blink (Zero <canvas> overhead) */
+#hud-ticker-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid #253047;
+  background: #070a0f;
+  padding: 6px 10px;
+  font-family: "Consolas", "Courier New", monospace;
+  font-size: 12px;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.hud-blink {
+  color: #22c55e;
+  font-weight: bold;
+  animation: retro-blink 1.1s steps(2, start) infinite;
+}
+@keyframes retro-blink {
+  to { visibility: hidden; }
+}
+#hud-marquee-track {
+  flex: 1;
+  overflow: hidden;
+  position: relative;
+}
+#hud-marquee-text {
+  display: inline-block;
+  padding-left: 100%;
+  color: #38bdf8;
+  animation: retro-marquee 18s linear infinite;
+}
+#hud-marquee-track:hover #hud-marquee-text {
+  animation-play-state: paused;
+}
+@keyframes retro-marquee {
+  0%   { transform: translateX(0%); }
+  100% { transform: translateX(-100%); }
+}
+-/
 </head>
 <body>
   <div id="disc-shell">
