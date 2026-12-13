@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<!DOCTYPE html>
+<html xmlns="http://w3.org" xml:lang="en" lang="en">
+<head>
+  <meta http-equiv="Content-Type" content="application/xhtml+xml; charset=ISO-8859-1" />
+  <title>Disc Master 99m // 1280x768 -> 1024x768 -> 800x600 Guide</title>
+  <style type="text/css">
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #05070a;
+      color: #d8e1f0;
+      font-family: "Consolas", "Courier New", monospace;
+      font-size: 13px;
+    }
+    /* Tier 1: 1280 x 768 Theme Stage */
+    #theme-stage {
+      width: 1280px;
+      height: 768px;
+      margin: 0 auto;
+      background: #0b0e14;
+      border: 1px solid #1e293b;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    /* Tier 2: 1024 x 768 Frame Around Content (128px left/right theme margins) */
+    #frame-shell {
+      width: 1024px;
+      height: 768px;
+      background: #121722;
+      border-left: 1px solid #253047;
+      border-right: 1px solid #253047;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+    }
+    /* Tier 3: 800 x 600 Content Box (112px left/right, 84px top/bottom frame padding) */
+    #content-box {
+      width: 800px;
+      height: 600px;
+      background: #070a0f;
+      border: 1px solid #38bdf8;
+      padding: 16px;
+      overflow-y: auto;
+    }
+    .dim-tag {
+      position: absolute;
+      top: 10px;
+      left: 14px;
+      font-size: 11px;
+      color: #22c55e;
+    }
+  </style>
+</head>
+<body>
+  <div id="theme-stage" data-res="1280x768">
+    <div id="frame-shell" data-res="1024x768">
+      <span class="dim-tag">[Stage: 1280x768 • Frame: 1024x768 • Content: 800x600]</span>
+      <div id="content-box" data-res="800x600">
+        <!-- Place 25-Char Ribbon, Tracklist Matrix, or Cover Preview Inside Here -->
+        <p><strong>800 x 600 Content Canvas Ready</strong></p>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
