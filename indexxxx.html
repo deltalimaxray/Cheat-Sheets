@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html xmlns="http://w3.org" xml:lang="en" lang="en">
+<head>
+  <meta charset="ISO-8859-1" />
+  <title>XHTML5 // CRC42 Text-Data &amp; Base42 Stream Spec</title>
+</head>
+<body>
+  <!-- Semantic XHTML5 Structural Elements (No Legacy DTD Required) -->
+  <section id="crc42-data-plane"
+           data-stream-type="text/file-data"
+           data-checksum="CRC42"
+           data-group-slots="8">
+    <h1>CRC42 Text &amp; File-Data Layer</h1>
+    <p>Deterministic 42-bit verification for structured tracklist and byte records.</p>
+  </section>
+
+  <aside id="base42-media-plane"
+         data-stream-type="image/sound-stream"
+         data-encoding="Base42"
+         data-collision-buckets="8">
+    <h2>Base42 Image &amp; Sound-Stream Layer</h2>
+    <p>42-glyph radix packing for audio slices, SVG perches, and cover tiles.</p>
+  </aside>
+</body>
+</html>
