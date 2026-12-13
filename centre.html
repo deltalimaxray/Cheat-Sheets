@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<!DOCTYPE html>
+<html xmlns="http://w3.org" xml:lang="en" lang="en">
+<head>
+  <meta http-equiv="Content-Type" content="application/xhtml+xml; charset=ISO-8859-1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DISC_MASTER_99M // Centered Sandbox</title>
+  <script type="text/javascript" src="./mootools-core.min.js"></script>
+  <style type="text/css">
+    :root {
+      --bg: #0c0f14;
+      --surface: #131720;
+      --border: #262e3d;
+      --text: #cbd5e1;
+      --muted: #64748b;
+      --accent: #7dd3fc;
+      --mono: "Consolas", "Courier New", monospace;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--mono);
+      font-size: 12px;
+      line-height: 1.45;
+      padding: 24px 16px;
+    }
+    /* Centered Responsive Sandbox Container (Never Overflows Grid) */
+    #sandbox-center {
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 16px;
+    }
+    .sandbox-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .sandbox-header h1 {
+      font-size: 13px;
+      font-weight: normal;
+      color: var(--accent);
+      letter-spacing: 0.5px;
+    }
+    /* Compact, Low-Profile Buttons (No Bulky Bootstrap Sizing) */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    button {
+      background: #191f2c;
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-family: var(--mono);
+      font-size: 11px;
+      padding: 3px 8px;
+      cursor: pointer;
+    }
+    button:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    /* Responsive Table Wrapper (Prevents Horizontal Blowout) */
+    .grid-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      background: #0a0d12;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11px;
+    }
+    th, td {
+      padding: 5px 8px;
+      border-bottom: 1px solid #1b2230;
+      text-align: left;
+      white-space: nowrap;
+    }
+    th {
+      color: var(--muted);
+      font-weight: normal;
+      background: #0f131b;
+    }
+    .status-strip {
+      margin-top: 12px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      color: var(--muted);
+      font-size: 11px;
+    }
+  </style>
+</head>
+<body>
+  <div id="sandbox-center">
+    <div class="sandbox-header">
+      <h1>DISC_MASTER_99M // CENTERED SANDBOX</h1>
+      <span id="sector-meta" style="color: var(--muted);">[00:00 / 99:00 • 0 SECTORS]</span>
+    </div>
+
+    <div class="btn-row">
+      <button type="button" id="btn-step">Step Ring (+1)</button>
+      <button type="button" id="btn-toggle-ribbon">Toggle Ribbon</button>
+      <button type="button" id="btn-export">Export JSON</button>
+    </div>
+
+    <div class="grid-wrap" id="sandbox-stage">
+      <table>
+        <thead>
+          <tr>
+            <th>No.</th>
+            <th>Artist</th>
+            <th>feat.</th>
+            <th>Song Name</th>
+            <th>Mins</th>
+            <th>BPM</th>
+            <th>Direction</th>
+          </tr>
+        </thead>
+        <tbody id="sandbox-tbody">
+          <tr>
+            <td>01</td>
+            <td>Jadakiss</td>
+            <td>Styles P</td>
+            <td>J-A-D-A (20s Sealed Deck Anchor)</td>
+            <td>4:30</td>
+            <td>86</td>
+            <td>&lt;- PAST</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="status-strip">
+      <span>CP437 • CRC42 / BASE42</span>
+      <span id="crc-display">CRC42: 00000000</span>
+    </div>
+  </div>
+</body>
+</html>
