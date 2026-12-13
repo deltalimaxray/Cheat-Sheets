@@ -1,0 +1,74 @@
+<div id="offline-ring-host" style="font-family: monospace; background: #0b0e14; color: #d8e1f0; padding: 14px; border: 1px solid #253047;">
+  <div style="margin-bottom: 8px; color: #38bdf8;">
+    <strong>OFFLINE RING-BUFFER DECK (22-SLOT LOOP • STATIC HOST EXPORT)</strong>
+  </div>
+  <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px;">
+    <button type="button" id="ring-step">Step Ring Pointer (+1)</button>
+    <button type="button" id="ring-export-json">Export Simulated Static JSON</button>
+    <span id="ring-status" style="color: #22c55e; align-self: center;">[RING HEAD: SLOT 01 / 22]</span>
+  </div>
+  <pre id="ring-preview" style="background: #070a0f; padding: 10px; border: 1px solid #253047; overflow-x: auto; font-size: 12px;"></pre>
+</div>
+
+<script>
+(function() {
+  'use strict';
+
+  var RING_CAP = 22;
+  var STORAGE_KEY = 'offline_ring_deck_v1';
+
+  // Initialize or load 22-slot fixed circular ring buffer
+  function loadRing() {
+    var raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      try { return JSON.parse(raw); } catch (e) {}
+    }
+    var slots = [];
+    for (var i = 0; i < RING_CAP; i++) {
+      slots.push({
+        slot: i + 1,
+        chapter: i < 7 ? '<- PAST' : (i < 14 ? '<-> PRESENT' : (i < 21 ? 'FUTURE ->' : 'EXIT <>')),
+        mins: '4:30',
+        sectors: 20250
+      });
+    }
+    var state = { head: 0, cap: RING_CAP, slots: slots };
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    return state;
+  }
+
+  function renderRing(state) {
+    var active = state.slots[state.head];
+    $('ring-status').set('text', '[RING HEAD: SLOT ' + String(active.slot).padStart(2, '0') + ' / ' + state.cap + ' • ' + active.chapter + ']');
+    $('ring-preview').set('text', JSON.stringify(active, null, 2));
+  }
+
+  var ringState = loadRing();
+  renderRing(ringState);
+
+  // Circular wrap-around step (modulo 22 loop for offline operation)
+  $('ring-step').addEvent('click', function() {
+    ringState.head = (ringState.head + 1) % RING_CAP;
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(ringState));
+    renderRing(ringState);
+  });
+
+  // Export simulated static JSON for plain hosting (GitHub Pages / static web root)
+  $('ring-export-json').addEvent('click', function() {
+    var staticPayload = {
+      mode: 'offline-static-simulation',
+      total_slots: RING_CAP,
+      total_sectors: RING_CAP * 20250,
+      ring_head: ringState.head + 1,
+      slots: ringState.slots
+    };
+    var blob = new Blob([JSON.stringify(staticPayload, null, 2)], { type: 'application/json' });
+    var url = URL.createObjectURL(blob);
+    var a = new Element('a', { href: url, download: 'deck.json' });
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function() { URL.revokeObjectURL(url); }, 1000);
+  });
+})();
+</script>
