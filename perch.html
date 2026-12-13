@@ -1,0 +1,225 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<!DOCTYPE html>
+<html xmlns="http://w3.org" xml:lang="en" lang="en">
+<head>
+  <meta http-equiv="Content-Type" content="application/xhtml+xml; charset=ISO-8859-1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DISC_MASTER_99M // Canopy SVG Perch Sandbox</title>
+  <script type="text/javascript" src="./mootools-core.min.js"></script>
+  <style type="text/css">
+    :root {
+      --bg: #0b0f0d;
+      --surface: #111714;
+      --border: #24332b;
+      --text: #cbd5d0;
+      --muted: #6c8277;
+      --accent: #7ec49b;
+      --mono: "Consolas", "Courier New", monospace;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--mono);
+      font-size: 12px;
+      line-height: 1.45;
+      padding: 24px 16px;
+    }
+    /* Centered Sandbox with Tighter 5px Curve Borders */
+    #canopy-sandbox {
+      width: 100%;
+      max-width: 920px;
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 16px;
+      position: relative;
+      overflow: hidden;
+    }
+    /* Top SVG Perch & Perched Bird Motif */
+    .perch-header {
+      position: relative;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+    }
+    .perch-svg {
+      width: 100%;
+      height: 44px;
+      display: block;
+    }
+    /* Word Flow Along the Branch */
+    .branch-flow {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 4px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .branch-flow h1 {
+      font-size: 13px;
+      font-weight: normal;
+      color: var(--accent);
+      letter-spacing: 0.5px;
+    }
+    /* Tight-Radius Micro Buttons (3px Curve) */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    button {
+      background: #16201b;
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      color: var(--text);
+      font-family: var(--mono);
+      font-size: 11px;
+      padding: 3px 9px;
+      cursor: pointer;
+    }
+    button:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    /* Inner Grid Box (4px Tight Curve) */
+    .grid-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      background: #090d0b;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11px;
+    }
+    th, td {
+      padding: 5px 8px;
+      border-bottom: 1px solid #19241e;
+      text-align: left;
+      white-space: nowrap;
+    }
+    th {
+      color: var(--muted);
+      font-weight: normal;
+      background: #0e1411;
+    }
+    /* Subtle Bird Bounce Animation Triggered on Sound/Step */
+    @keyframes perch-bounce {
+      0%, 100% { transform: translateY(0px); }
+      40%      { transform: translateY(-4px); }
+      70%      { transform: translateY(1px); }
+    }
+    .bird-active {
+      animation: perch-bounce 0.35s ease;
+    }
+    .status-strip {
+      margin-top: 12px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      color: var(--muted);
+      font-size: 11px;
+    }
+  </style>
+</head>
+<body>
+  <div id="canopy-sandbox">
+    <div class="perch-header">
+      <!-- Inline SVG: Canopy Vine Perch, Leaves, Perched Bird & Acoustic Bounce Wave -->
+      <svg class="perch-svg" viewBox="0 0 880 44" xmlns="http://w3.org">
+        <!-- Main Horizontal Branch Perch -->
+        <path d="M 4 34 Q 220 28, 440 33 T 876 31" fill="none" stroke="#364f42" stroke-width="2" />
+        <path d="M 140 31 Q 165 22, 195 24" fill="none" stroke="#364f42" stroke-width="1.5" />
+        <!-- Minimal Canopy Leaf Motifs -->
+        <path d="M 195 24 Q 208 16, 218 23 Q 207 29, 195 24 Z" fill="#294235" />
+        <path d="M 690 32 Q 704 22, 716 29 Q 704 36, 690 32 Z" fill="#294235" />
+        <!-- Perched Bird Silhouette (Bounces on Audio/Ring Step) -->
+        <g id="perched-bird">
+          <path d="M 78 31 C 76 22, 84 15, 92 17 C 96 18, 99 22, 98 26 L 104 24 L 98 28 C 95 32, 85 33, 78 31 Z" fill="#7ec49b" />
+          <path d="M 78 29 L 68 35 L 75 31 Z" fill="#528c6b" />
+          <circle cx="93" cy="20" r="1.1" fill="#0b0f0d" />
+        </g>
+        <!-- Acoustic Bounce Ripple Lines -->
+        <path id="sound-wave" d="M 110 21 Q 115 25, 110 29 M 115 18 Q 122 25, 115 32" fill="none" stroke="#7ec49b" stroke-width="1.2" opacity="0.45" />
+      </svg>
+
+      <div class="branch-flow">
+        <h1>DISC_MASTER_99M // CANOPY PERCH SANDBOX</h1>
+        <span id="perch-readout" style="color: var(--muted);">[SLOT 01/22 • 445,500 SECTORS]</span>
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <button type="button" id="btn-bounce-step">Bounce Perch (+1 Slot)</button>
+      <button type="button" id="btn-pulse-wave">Pulse Acoustic Wave</button>
+      <button type="button" id="btn-export-json">Export JSON</button>
+    </div>
+
+    <div class="grid-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>No.</th>
+            <th>Artist</th>
+            <th>feat.</th>
+            <th>Song Name</th>
+            <th>Mins</th>
+            <th>BPM</th>
+            <th>Direction</th>
+          </tr>
+        </thead>
+        <tbody id="canopy-tbody">
+          <tr>
+            <td>01</td>
+            <td>Jadakiss</td>
+            <td>Styles P</td>
+            <td>J-A-D-A (20s Sealed Deck Anchor)</td>
+            <td>4:30</td>
+            <td>86</td>
+            <td>&lt;- PAST</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="status-strip">
+      <span>CP437 • XHTML5 • ZERO-CANVAS SVG</span>
+      <span id="crc-meta">CRC42: 00000000</span>
+    </div>
+  </div>
+
+  <script type="text/javascript">
+  //<![CDATA[
+  (function() {
+    'use strict';
+    var slot = 1;
+    var bird = $('perched-bird');
+    var wave = $('sound-wave');
+
+    function triggerBounce() {
+      bird.removeClass('bird-active');
+      void bird.offsetWidth;
+      bird.addClass('bird-active');
+      wave.setStyle('opacity', '1');
+      setTimeout(function() { wave.setStyle('opacity', '0.45'); }, 350);
+    }
+
+    $('btn-bounce-step').addEvent('click', function() {
+      slot = (slot % 22) + 1;
+      $('perch-readout').set('text', '[SLOT ' + String(slot).padStart(2, '0') + '/22 • 445,500 SECTORS]');
+      triggerBounce();
+    });
+
+    $('btn-pulse-wave').addEvent('click', triggerBounce);
+  })();
+  //]]>
+  </script>
+</body>
+</html>
