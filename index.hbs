@@ -1,0 +1,17 @@
+{{!< default}}
+
+<section class="deck-shell">
+  <header>
+    <h1>{{@site.title}}</h1>
+    <p>{{@site.description}}</p>
+  </header>
+
+  {{> "ring-deck"}}
+
+  {{#foreach posts}}
+    <article class="entry-row">
+      <h2><a href="{{url}}">{{title}}</a></h2>
+      <time datetime="{{date format="YYYY-MM-DD"}}">{{date format="DD MMM YYYY"}}</time>
+    </article>
+  {{/foreach}}
+</section>
