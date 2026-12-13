@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Static JSON Press — Offline Ring-Buffer Reader</title>
+  <script src="https://cloudflare.com"></script>
+  <style>
+    :root {
+      --bg: #0b0e14;
+      --panel: #121722;
+      --border: #253047;
+      --text: #d8e1f0;
+      --muted: #7f8ea8;
+      --accent: #38bdf8;
+      --green: #22c55e;
+      --mono: "Consolas", "Monaco", "Courier New", monospace;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 20px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--mono);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+    .wrap { max-width: 1040px; margin: 0 auto; }
+    .box {
+      border: 1px solid var(--border);
+      background: var(--panel);
+      padding: 14px 18px;
+      margin-bottom: 14px;
+    }
+    h1, h2 { margin: 0 0 8px 0; color: var(--accent); font-size: 15px; }
+    .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    button, input[type="file"] {
+      background: #192234;
+      border: 1px solid var(--accent);
+      color: var(--text);
+      font-family: var(--mono);
+      font-size: 12px;
+      padding: 6px 10px;
+      cursor: pointer;
+    }
+    button:hover { background: #22304a; }
+    .post-card {
+      border-top: 1px dashed var(--border);
+      padding: 12px 0;
+    }
+    .post-card:first-child { border-top: none; }
+    .meta { color: var(--muted); font-size: 11px; margin-bottom: 6px; }
+    .ring-badge { color: var(--green); font-size: 12px; }
+  </style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="box">
+    <h1>STATIC JSON PRESS // ZERO-SQL • ZERO-PHP • PURE HTML/CSS/JS</h1>
+    <div class="controls">
+      <button id="btn-fetch-default">Load ./ghost-export.json</button>
+      <input type="file" id="file-json" accept=".json" />
+      <button id="btn-ring-next">Ring Step (+1)</button>
+      <button id="btn-export-static">Save Offline Ring Snapshot (.json)</button>
+      <span class="ring-badge" id="ring-indicator">[RING: 0 / 0]</span>
+    </div>
+    <div id="status-msg" class="meta" style="margin-top: 8px;">Ready. Drop a Ghost JSON export or click Load ./ghost-export.json.</div>
+  </div>
+
+  <div class="box" id="active-slot-box" style="display: none;">
+    <h2>ACTIVE RING SLOT (OFFLINE LOOP VIEW)</h2>
+    <div id="active-slot-content"></div>
+  </div>
+
+  <div class="box">
+    <h2>ALL PARSED ENTRIES (STATIC DATASET)</h2>
+    <div id="entries-list" class="meta">No dataset loaded yet.</div>
+  </div>
+
+</div>
+
+<script>
+(function() {
+  'use strict';
+
+  var entries = [];
+  var ringIndex = 0;
+
+  // Parses both native Ghost Labs JSON exports (db[0].data.posts) & custom deck.json arrays
+  function ingestJson(rawObj) {
+    var parsed = [];
+    if (rawObj && rawObj.db && rawObj.db[0] && rawObj.db[0].data && rawObj.db[0].data.posts) {
+      rawObj.db[0].data.posts.each(function(p) {
+        if (p.status === 'published' || !p.status) {
+          parsed.push({
+            title: p.title || 'Untitled',
+            slug: p.slug || '',
+            date: p.published_at || p.created_at || '',
+            html: p.html || p.plaintext || ''
+          });
+        }
+      });
+    } else if (rawObj && Array.isArray(rawObj.tracks || rawObj.slots || rawObj)) {
+      var arr = rawObj.tracks || rawObj.slots || rawObj;
+      arr.each(function(item, idx) {
+        parsed.push({
+          title: item.song || item.title || ('Slot #' + (idx + 1)),
+          slug: item.artist || '',
+          date: item.dir || item.chapter || '',
+          html: '<pre>' + JSON.stringify(item, null, 2) + '</pre>'
+        });
+      });
+    }
+
+    entries = parsed;
+    ringIndex = 0;
+    localStorage.setItem('cheap_press_cache', JSON.stringify(entries));
+    renderAll();
+  }
+
+  function renderAll() {
+    var listEl = $('entries-list');
+    if (!entries.length) {
+      $('ring-indicator').set('text', '[RING: 0 / 0]');
+      $('active-slot-box').setStyle('display', 'none');
+      listEl.set('text', 'Dataset contains 0 entries.');
+      return;
+    }
+
+    $('ring-indicator').set('text', '[RING: ' + (ringIndex + 1) + ' / ' + entries.length + ']');
+    $('active-slot-box').setStyle('display', 'block');
+
+    var cur = entries[ringIndex];
+    $('active-slot-content').set('html',
+      '<div class="meta">SLOT ' + (ringIndex + 1) + ' • ' + cur.slug + ' • ' + cur.date + '</div>' +
+      '<div><strong>' + cur.title + '</strong></div>' +
+      '<div style="margin-top: 6px;">' + cur.html + '</div>'
+    );
+
+    listEl.empty();
+    entries.each(function(item, i) {
+      var card = new Element('div', { 'class': 'post-card' });
+      card.set('html',
+        '<div class="meta">#' + (i + 1) + ' • ' + item.slug + ' • ' + item.date + '</div>' +
+        '<div><strong>' + item.title + '</strong></div>' +
+        '<div>' + item.html + '</div>'
+      );
+      listEl.adopt(card);
+    });
+  }
+
+  // Load local ./ghost-export.json hosted alongside index.html
+  $('btn-fetch-default').addEvent('click', function() {
+    $('status-msg').set('text', 'Fetching ./ghost-export.json...');
+    new Request.JSON({
+      url: './ghost-export.json',
+      method: 'get',
+      onSuccess: function(data) {
+        ingestJson(data);
+        $('status-msg').set('text', 'Loaded ' + entries.length + ' entries from ./ghost-export.json.');
+      },
+      onFailure: function() {
+        $('status-msg').set('text', 'Could not fetch ./ghost-export.json (if opening via file://, use the file picker instead).');
+      }
+    }).send();
+  });
+
+  // Offline File Picker (Works via file:// with zero local server)
+  $('file-json').addEvent('change', function(e) {
+    var file = e.target.files[0];
+    if (!file) return;
+    var reader = new FileReader();
+    reader.onload = function(evt) {
+      try {
+        var json = JSON.parse(evt.target.result);
+        ingestJson(json);
+        $('status-msg').set('text', 'Ingested ' + entries.length + ' entries from ' + file.name + ' (Offline Mode).');
+      } catch (err) {
+        $('status-msg').set('text', 'Invalid JSON file.');
+      }
+    };
+    reader.readAsText(file);
+  });
+
+  // Circular Ring-Buffer Step
+  $('btn-ring-next').addEvent('click', function() {
+    if (!entries.length) return;
+    ringIndex = (ringIndex + 1) % entries.length;
+    renderAll();
+  });
+
+  // Export clean offline snapshot
+  $('btn-export-static').addEvent('click', function() {
+    var blob = new Blob([JSON.stringify({ ring_head: ringIndex, entries: entries }, null, 2)], { type: 'application/json' });
+    var url = URL.createObjectURL(blob);
+    var a = new Element('a', { href: url, download: 'ghost-export.json' });
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function() { URL.revokeObjectURL(url); }, 1000);
+  });
+
+  // Restore cached offline dataset if present
+  var cached = localStorage.getItem('cheap_press_cache');
+  if (cached) {
+    try {
+      entries = JSON.parse(cached);
+      renderAll();
+      $('status-msg').set('text', 'Restored ' + entries.length + ' cached entries from offline localStorage.');
+    } catch (e) {}
+  }
+})();
+</script>
+</body>
+</html>
