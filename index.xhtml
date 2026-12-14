@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html xmlns="http://w3.org" xml:lang="en" lang="en">
+<head>
+  <meta charset="ISO-8859-1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DISC_MASTER_99M // Bootstrap Grid + Element + Vue + MooTools (XHTML5)</title>
+
+  <!-- Layer 3: Bootstrap Grid-Only (Centered Layout, Zero Bulky BS Buttons) -->
+  <link rel="stylesheet" type="text/css" href="./lib/bootstrap-grid.min.css" />
+  <!-- Layer 4: Element Plus / Element UI Component Skin (Crisp 2003-Era Controls) -->
+  <link rel="stylesheet" type="text/css" href="./lib/element-plus.min.css" />
+
+  <style type="text/css">
+    :root {
+      --bg-deep: #1C0113;      /* Palette #401946 Deep Base */
+      --bg-panel: #12040E;
+      --border-crimson: #A30006;
+      --accent-flame: #F03C02;
+      --sega-cyan: #00E5FF;    /* WGA Phosphor Cyan Accent */
+      --text-silver: #E2E8F0;
+      --mono: "Consolas", "Courier New", monospace;
+    }
+    body {
+      background: var(--bg-deep);
+      color: var(--text-silver);
+      font-family: var(--mono);
+      font-size: 12px;
+      margin: 0;
+      padding: 20px 12px;
+    }
+    /* Outer Shell Controlled by MooTools 1.6.0 */
+    #mootools-hud-shell {
+      max-width: 960px;
+      margin: 0 auto;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-crimson);
+      border-radius: 5px;
+      padding: 14px;
+    }
+    /* Override Element variables to lock into #401946 + WGA Cyan */
+    .el-button--small {
+      --el-button-bg-color: #2A030B;
+      --el-button-border-color: var(--border-crimson);
+      --el-button-text-color: var(--text-silver);
+      --el-button-hover-border-color: var(--sega-cyan);
+      --el-button-hover-text-color: var(--sega-cyan);
+      border-radius: 3px !important;
+      font-family: var(--mono);
+      font-size: 11px;
+      padding: 4px 10px;
+      height: auto;
+    }
+    .el-table {
+      --el-table-bg-color: #0D0209;
+      --el-table-tr-bg-color: #0D0209;
+      --el-table-header-bg-color: #1F020F;
+      --el-table-border-color: #3D0712;
+      --el-table-text-color: var(--text-silver);
+      --el-table-header-text-color: var(--sega-cyan);
+      font-family: var(--mono);
+      font-size: 11px;
+    }
+    .mt-pulse-bar {
+      height: 3px;
+      width: 100%;
+      background: var(--accent-flame);
+      border-radius: 2px;
+      margin-bottom: 10px;
+    }
+  </style>
+
+  <!-- Layer 1: MooTools 1.6.0 Core (Outer HUD Physics & Byte Engine) -->
+  <script type="text/javascript" src="./lib/mootools-core.min.js"></script>
+  <!-- Layer 2: Vue 3 & Element Plus Runtime -->
+  <script type="text/javascript" src="./lib/vue.global.prod.js"></script>
+  <script type="text/javascript" src="./lib/element-plus.min.js"></script>
+</head>
+<body>
+
+  <!-- LAYER 1: MooTools Outer HUD Wrapper -->
+  <section id="mootools-hud-shell" class="container">
+    <div id="mt-energy-strip" class="mt-pulse-bar"></div>
+
+    <!-- LAYER 2 & 4: Vue + Element UI Reactive Sandbox -->
+    <div id="vue-deck-root">
+      <div class="row align-items-center mb-2">
+        <div class="col-md-7">
+          <strong style="color: #00E5FF;">DISC_MASTER_99M // ELEMENT + VUE + MOOTOOLS</strong>
+        </div>
+        <div class="col-md-5 text-md-end">
+          <span style="color: #F03C02;">[SLOTS: {{ tracks.length }}/22 • {{ totalMins }} / 99:00]</span>
+        </div>
+      </div>
+
+      <!-- Element UI Compact Micro-Controls -->
+      <div class="row mb-3">
+        <div class="col-12">
+          <el-button size="small" @click="stepRingAndPulse">Step Ring (+1) + MooTools Pulse</el-button>
+          <el-button size="small" @click="addBlankSlot">+ Add Slot</el-button>
+          <el-button size="small" @click="exportSnapshot">Export CP437 JSON</el-button>
+        </div>
+      </div>
+
+      <!-- Element UI Data Table Inside Bootstrap Grid -->
+      <div class="row">
+        <div class="col-12">
+          <el-table :data="tracks" border="border" size="small" style="width: 100%">
+            <el-table-column prop="no" label="No." width="52" />
+            <el-table-column prop="artist" label="Artist" width="140" />
+            <el-table-column prop="feat" label="feat." width="140" />
+            <el-table-column prop="song" label="Song Name" />
+            <el-table-column prop="mins" label="Mins" width="70" />
+            <el-table-column prop="bpm" label="BPM" width="75" />
+            <el-table-column prop="dir" label="Direction" width="115" />
+          </el-table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script type="text/javascript">
+  //<![CDATA[
+  (function() {
+    'use strict';
+
+    // 1. MooTools 1.6.0 Outer Physics Controller
+    var pulseStrip = $('mt-energy-strip');
+    var pulseFx = new Fx.Tween(pulseStrip, {
+      property: 'opacity',
+      duration: 260,
+      transition: Fx.Transitions.Quad.easeOut
+    });
+
+    window.triggerMooToolsPulse = function() {
+      pulseFx.start(1, 0.25).chain(function() {
+        pulseFx.start(0.25, 1);
+      });
+    };
+
+    // 2. Vue 3 + Element Plus Reactive State (Mounted Cleanly Inside #vue-deck-root)
+    var createApp = Vue.createApp;
+    var app = createApp({
+      data: function() {
+        return {
+          ringHead: 0,
+          tracks: [
+            { no: '01', artist: 'Jadakiss', feat: 'Styles P', song: 'J-A-D-A (20s Sealed Deck Anchor)', mins: '4:30', bpm: '86', dir: '<- PAST' },
+            { no: '02', artist: 'Dr. Dre', feat: '', song: "Keep Their Heads Ringin'", mins: '4:30', bpm: '88', dir: '<- PAST' }
+          ]
+        };
+      },
+      computed: {
+        totalMins: function() {
+          var totalSec = 0;
+          this.tracks.forEach(function(t) {
+            var p = String(t.mins || '0:00').split(':');
+            totalSec += (parseInt(p[0], 10) || 0) * 60 + (parseInt(p[1], 10) || 0);
+          });
+          var m = Math.floor(totalSec / 60);
+          var s = totalSec % 60;
+          return String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+        }
+      },
+      methods: {
+        stepRingAndPulse: function() {
+          if (this.tracks.length > 0) {
+            this.ringHead = (this.ringHead + 1) % this.tracks.length;
+          }
+          // Hands off visual physics directly to MooTools 1.6.0
+          window.triggerMooToolsPulse();
+        },
+        addBlankSlot: function() {
+          var nextNo = String(this.tracks.length + 1).padStart(2, '0');
+          this.tracks.push({
+            no: nextNo,
+            artist: 'New Artist',
+            feat: '',
+            song: 'Untitled Cut',
+            mins: '4:30',
+            bpm: '90',
+            dir: '<-> PRESENT'
+          });
+          window.triggerMooToolsPulse();
+        },
+        exportSnapshot: function() {
+          var blob = new Blob([JSON.stringify(this.tracks, null, 2)], { type: 'application/json' });
+          var url = URL.createObjectURL(blob);
+          var a = new Element('a', { href: url, download: 'disc_sandwich.json' });
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(function() { URL.revokeObjectURL(url); }, 1000);
+        }
+      }
+    });
+
+    app.use(ElementPlus);
+    app.mount('#vue-deck-root');
+  })();
+  //]]>
+  </script>
+</body>
+</html>
