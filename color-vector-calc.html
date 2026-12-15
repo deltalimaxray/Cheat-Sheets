@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html xmlns="http://w3.org" xml:lang="en" lang="en">
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hex Color &amp; Complementary Vector Calculator</title>
+  <style type="text/css">
+    body {
+      background: #0c0f14;
+      color: #e2e8f0;
+      font-family: "Consolas", "Courier New", monospace;
+      font-size: 13px;
+      padding: 24px 16px;
+      margin: 0;
+    }
+    .calc-box {
+      max-width: 680px;
+      margin: 0 auto;
+      background: #131720;
+      border: 1px solid #262e3d;
+      border-radius: 5px;
+      padding: 16px;
+    }
+    h1 {
+      font-size: 14px;
+      color: #00E5FF;
+      margin: 0 0 12px 0;
+    }
+    .controls {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    input[type="text"] {
+      background: #090c10;
+      border: 1px solid #38bdf8;
+      border-radius: 3px;
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 13px;
+      padding: 5px 8px;
+      width: 110px;
+    }
+    button {
+      background: #1e293b;
+      border: 1px solid #38bdf8;
+      border-radius: 3px;
+      color: #e2e8f0;
+      font-family: inherit;
+      font-size: 12px;
+      padding: 5px 10px;
+      cursor: pointer;
+    }
+    .swatch-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .swatch-card {
+      border: 1px solid #262e3d;
+      border-radius: 4px;
+      background: #0a0d12;
+      padding: 10px;
+      text-align: center;
+    }
+    .swatch-block {
+      height: 54px;
+      border-radius: 3px;
+      border: 1px solid #334155;
+      margin-bottom: 8px;
+    }
+    .label { color: #94a3b8; font-size: 11px; }
+    .hex-val { font-weight: bold; font-size: 13px; margin-top: 2px; }
+  </style>
+</head>
+<body>
+  <div class="calc-box">
+    <h1>HEX COLOR &amp; COMPLEMENTARY VECTOR CALCULATOR</h1>
+    <div class="controls">
+      <label for="hex-input">Base Hex:</label>
+      <input type="text" id="hex-input" value="#1C0113" maxlength="7" />
+      <button type="button" id="btn-calc">Calculate Vector</button>
+    </div>
+
+    <div class="swatch-row">
+      <div class="swatch-card">
+        <div class="swatch-block" id="swatch-base"></div>
+        <div class="label">1. BASE COLOR</div>
+        <div class="hex-val" id="val-base">#1C0113</div>
+      </div>
+
+      <div class="swatch-card">
+        <div class="swatch-block" id="swatch-vector"></div>
+        <div class="label">2. DELTA VECTOR (XOR)</div>
+        <div class="hex-val" id="val-vector">#FFFFFF</div>
+      </div>
+
+      <div class="swatch-card">
+        <div class="swatch-block" id="swatch-comp"></div>
+        <div class="label">3. COMPLEMENTARY TARGET</div>
+        <div class="hex-val" id="val-comp">#E3FEEC</div>
+      </div>
+    </div>
+  </div>
+
+  <script type="text/javascript">
+  (function() {
+    function parseHex(str) {
+      var clean = String(str || '').replace(/[^0-9A-Fa-f]/g, '');
+      if (clean.length === 3) {
+        clean = clean.split('').map(function(c) { return c + c; }).join('');
+      }
+      if (clean.length !== 6) return 0x1C0113;
+      return parseInt(clean, 16) & 0xFFFFFF;
+    }
+
+    function toHex(num) {
+      return '#' + (num & 0xFFFFFF).toString(16).toUpperCase().padStart(6, '0');
+    }
+
+    function updateCalculator() {
+      var baseInt = parseHex(document.getElementById('hex-input').value);
+      // True RGB complementary color (255 - R, 255 - G, 255 - B)
+      var compInt = (~baseInt) & 0xFFFFFF;
+      // XOR Vector required to step from Base to Complement
+      var vectorInt = (baseInt ^ compInt) & 0xFFFFFF;
+
+      var baseHex = toHex(baseInt);
+      var vecHex  = toHex(vectorInt);
+      var compHex = toHex(compInt);
+
+      document.getElementById('swatch-base').style.backgroundColor = baseHex;
+      document.getElementById('val-base').textContent = baseHex;
+
+      document.getElementById('swatch-vector').style.backgroundColor = vecHex;
+      document.getElementById('val-vector').textContent = vecHex;
+
+      document.getElementById('swatch-comp').style.backgroundColor = compHex;
+      document.getElementById('val-comp').textContent = compHex;
+    }
+
+    document.getElementById('btn-calc').addEventListener('click', updateCalculator);
+    updateCalculator();
+  })();
+  </script>
+</body>
+</html>
